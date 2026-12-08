@@ -1,10 +1,10 @@
 {
-  "version": 3,
-  "weights": "output/yolo/palace-v3-web/weights/best.pt",
-  "model_sha256": "6baac2e932c32e5634319f19cd8e5da189c47abaf92bffcec5f7f37bb05734af",
+  "version": 5,
+  "weights": "output/yolo/palace-v5/weights/best.pt",
+  "model_sha256": "89bea7774003475f349f58cfb9070232bc175a83c1b05260019aca93313ce396",
   "image_size": 320,
   "preprocessing": "RGB; resize entire image 320x320; float tensor [0,1]",
-  "min_probability": 0.98,
+  "min_probability": 0.85,
   "min_margin": 0.5,
   "enabled_checkpoints": [
     "bunker",
@@ -13,15 +13,15 @@
     "reception",
     "rooftop"
   ],
-  "dataset_fingerprint": "5cf69ca41022",
-  "intended_use": "Small Palace demo with abstention. Confidence is not a calibrated probability of correctness.",
+  "dataset_fingerprint": "f7ffdefe004b",
+  "intended_use": "Palace v5 recognition with conservative abstention. Confidence is not a calibrated probability.",
   "validation_support": {
-    "reception": 2,
-    "rooftop": 3,
-    "cabinet": 1,
-    "bunker": 1,
-    "facade": 3,
-    "other": 5
+    "bunker": 6,
+    "cabinet": 5,
+    "rooftop": 7,
+    "reception": 5,
+    "facade": 7,
+    "other": 18
   },
   "policy_frozen_before_test": true
 }
