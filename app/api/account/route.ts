@@ -2,6 +2,7 @@ import { supabaseServer, currentAccount } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { checkOrigin, gameError, gameResponse, guestId } from "@/lib/palace/http";
 import { claimGuest, GameError, hasGuestProgress, saveProfile } from "@/lib/palace/store";
+import { coversGuides, isGuideIntro, mergeGuides } from "@/lib/guides";
 
 export async function GET() {
   try {
@@ -41,6 +42,18 @@ export async function POST(request: Request) {
       if (error) throw new GameError("Chưa đăng xuất được. Thử lại. / Could not sign out. Please retry.", 503);
       await guestId(true);
       return gameResponse({ user: null });
+    }
+    if (body.action === "guides") {
+      // Record that this member has seen the tour or a checkpoint introduction, on any device.
+      const user = await currentAccount();
+      if (!user) throw new GameError("Hãy đăng nhập. / Please sign in.", 401);
+      const update = { tour: body.tour === true ? true as const : undefined, intro: isGuideIntro(body.intro) ? body.intro : undefined };
+      if (!update.tour && !update.intro) throw new GameError("Yêu cầu không hợp lệ. / Invalid request.");
+      if (coversGuides(user.guides, update)) return gameResponse({ guides: user.guides });
+      const guides = mergeGuides(user.guides, update);
+      const { error } = await client.auth.updateUser({ data: { guides } });
+      if (error) throw new GameError("Chưa lưu được. / Could not save.", 503);
+      return gameResponse({ guides });
     }
     if (body.action !== "signin" && body.action !== "signup") throw new GameError("Yêu cầu không hợp lệ. / Invalid action.");
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";

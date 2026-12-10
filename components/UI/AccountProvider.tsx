@@ -1,13 +1,16 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { HCMUS_PROGRESS_STORAGE_KEY, readHcmusProgress } from "@/lib/hcmus/progress";
+import { coversGuides, mergeGuides, type GuideUpdate, type Guides } from "@/lib/guides";
+import { connectAccountGuides } from "./guide-memory";
 
-type AccountUser = { id: string; name: string; email: string };
+type AccountUser = { id: string; name: string; email: string; guides: Guides };
 type Session = { user: AccountUser } | null;
 type AccountContext = {
   data: Session; ready: boolean; configured: boolean; error: string;
   authenticate: (action: "signin" | "signup", email: string, password: string, name: string) => Promise<void>;
   signOut: () => Promise<void>;
+  markGuide: (update: GuideUpdate) => void;
 };
 const Context = createContext<AccountContext | null>(null);
 async function request(body?: unknown) {
@@ -20,6 +23,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Session>(null);
   const [ready, setReady] = useState(false), [configured, setConfigured] = useState(false), [error, setError] = useState("");
   const revision = useRef(0);
+  const guideWrites = useRef<Promise<unknown>>(Promise.resolve());
   const refresh = useCallback(async () => {
     const current = ++revision.current;
     try { const result = await request(); if (revision.current === current) { setData(result.user ? { user: result.user } : null); setConfigured(result.configured); setError(""); } }
@@ -57,7 +61,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     revision.current++; setData({ user: result.user }); setError(""); broadcast();
   }
   async function signOut() { await request({ action: "signout" }); revision.current++; setData(null); broadcast(); }
-  return <Context.Provider value={{ data, ready, configured, error, authenticate, signOut }}>{children}</Context.Provider>;
+  const user = data?.user;
+  const markGuide = useCallback((update: GuideUpdate) => {
+    if (!user || coversGuides(user.guides, update)) return;
+    // Show it as seen at once; the account copy is best-effort and the browser copy stays.
+    setData(current => current && { user: { ...current.user, guides: mergeGuides(current.user.guides, update) } });
+    // One at a time, so each write builds on the previous one rather than racing it.
+    guideWrites.current = guideWrites.current.then(() => request({ action: "guides", ...update })).catch(() => undefined);
+  }, [user]);
+  useEffect(() => {
+    if (ready) connectAccountGuides(user?.guides ?? null, user ? markGuide : null);
+  }, [ready, user, markGuide]);
+  return <Context.Provider value={{ data, ready, configured, error, authenticate, signOut, markGuide }}>{children}</Context.Provider>;
 }
 export function useAccount() {
   const context = useContext(Context);

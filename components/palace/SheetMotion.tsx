@@ -6,15 +6,8 @@ import { Check, CircleAlert, Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/components/UI/LanguageProvider";
 import "./sheet-motion.css";
 
-const introKey = "culture-hunt:sheet-intro-seen:";
-
-export function hasSeenSheetIntro(runId: string, checkpoint: string) {
-  try { return localStorage.getItem(`${introKey}${runId}:${checkpoint}`) === "yes"; } catch { return false; }
-}
-
-export function rememberSheetIntro(runId: string, checkpoint: string) {
-  try { localStorage.setItem(`${introKey}${runId}:${checkpoint}`, "yes"); } catch { /* Optional preference. */ }
-}
+/** A checkpoint's introduction plays the first time a player reaches it, not again on later runs. */
+export { hasSeenIntro as hasSeenSheetIntro, rememberIntro as rememberSheetIntro } from "@/components/UI/guide-memory";
 
 export function useSheetNavigation(
   region: RefObject<HTMLDivElement | null>,

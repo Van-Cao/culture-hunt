@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { supabaseConfigured } from "./config";
+import { readGuides } from "@/lib/guides";
 
 export async function supabaseServer() {
   if (!supabaseConfigured) return null;
@@ -21,5 +22,5 @@ export async function currentAccount() {
   const { data, error } = await client.auth.getUser();
   if (error && error.name !== "AuthSessionMissingError" && (!error.status || error.status >= 500)) throw new Error("Authentication unavailable");
   const user = data.user;
-  return user ? { id: user.id, name: String(user.user_metadata?.display_name || user.email?.split("@")[0] || "Nhà thám hiểm"), email: user.email || "" } : null;
+  return user ? { id: user.id, name: String(user.user_metadata?.display_name || user.email?.split("@")[0] || "Nhà thám hiểm"), email: user.email || "", guides: readGuides(user.user_metadata?.guides) } : null;
 }

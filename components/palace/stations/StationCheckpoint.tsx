@@ -66,9 +66,9 @@ export default function StationCheckpoint({ checkpointId, runId, visit, busy, re
   const whole = complete && flipping === null;
   const showIntro = ready && !introSeen && open.length === 0;
   useEffect(() => {
-    if (showIntro) rememberSheetIntro(runId, checkpointId);
+    if (showIntro) rememberSheetIntro(checkpointId);
   }, [runId, checkpointId, showIntro]);
-  function finishIntro() { rememberSheetIntro(runId, checkpointId); setIntroSeen(true); }
+  function finishIntro() { rememberSheetIntro(checkpointId); setIntroSeen(true); }
   const game = active === null ? null : station.minigames[active];
   const solved = Boolean(game && passed.has(game.id) && !((crafted || game.type === "blueprint_passcode_input") && submitting));
   const knowledge = useRef<HTMLElement>(null);
@@ -104,7 +104,7 @@ export default function StationCheckpoint({ checkpointId, runId, visit, busy, re
     let saved: string[] = [], warning = false;
     try { const raw: unknown = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(raw)) saved = raw.filter((id): id is string => typeof id === "string" && station.minigames.some(g => g.id === id)); }
     catch { warning = true; }
-    const seen = hasSeenSheetIntro(runId, checkpointId);
+    const seen = hasSeenSheetIntro(checkpointId);
     queueMicrotask(() => { setRevealed(saved); setReady(true); setIntroSeen(seen); setStorageWarning(warning); });
   }, [key, station, checkpointId, runId]);
   function persist(next: string[]) {

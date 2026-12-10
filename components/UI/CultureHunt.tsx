@@ -51,6 +51,7 @@ const CampusExperience = dynamic(() => import("./CampusExperience"));
 const PalaceExperience = dynamic(() => import("@/components/palace/PalaceExperience"));
 const PalacePassport = dynamic(() => import("@/components/passport/PalacePassport"));
 import { useExplorerProgress } from "./useExplorerProgress";
+import { hasSeenTour, rememberTour } from "./guide-memory";
 import "./game.css";
 import "./refinements.css";
 import "./editorial.css";
@@ -263,23 +264,20 @@ type GameProps = {
 };
 
 function Game(props: GameProps) {
-  const { data: session } = useAccount();
+  const { data: session, ready } = useAccount();
   const [guideRequest, setGuideRequest] = useState(0);
-  // Preserve the existing trigger while guest/member frequency is being decided.
-  const tutorialKey = `culture-hunt-tutorial-v1:${session?.user.id || "guest"}`;
+  const decided = useRef(false);
+  // The tour starts by itself once per account for members (any device), and on every new visit
+  // for guests until they sign in. It is marked seen as it starts, so a reload mid-tour or signing
+  // in afterwards never repeats it; the help button replays it on request.
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = localStorage.getItem("onboarding_completed") === "true" || localStorage.getItem(tutorialKey) === "seen";
-      // Reserve the automatic introduction immediately, including a reload in
-      // the middle of the tour. Explicit replay remains available in the menu.
-      localStorage.setItem("onboarding_completed", "true");
-    } catch { /* Storage is optional. */ }
-    if (!seen) queueMicrotask(() => setGuideRequest(request => request + 1));
-  }, [tutorialKey]);
-  function markGuideSeen() {
-    try { localStorage.setItem(tutorialKey, "seen"); localStorage.setItem("onboarding_completed", "true"); } catch { /* Storage is optional. */ }
-  }
+    if (!ready || decided.current) return;
+    decided.current = true;
+    if (hasSeenTour(session?.user.guides ?? null)) return;
+    rememberTour();
+    queueMicrotask(() => setGuideRequest(request => request + 1));
+  }, [ready, session]);
+  function markGuideSeen() { rememberTour(); }
   return <SpotlightProvider request={guideRequest} onSeen={markGuideSeen}>
     <GameContent {...props} onGuide={() => setGuideRequest(request => request + 1)} />
   </SpotlightProvider>;

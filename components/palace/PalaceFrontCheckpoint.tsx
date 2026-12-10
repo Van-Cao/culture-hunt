@@ -58,11 +58,11 @@ export default function PalaceFrontCheckpoint({ runId, visit, busy, onAnswer, on
   const showIntro = ready && !draft.introSeen && revealed.length === 0;
   useEffect(() => {
     let saved = freshDraft(); let warning = false;
-    try { saved = restoreDraft(localStorage.getItem(key)); saved.introSeen = hasSeenSheetIntro(runId, "facade"); } catch { warning = true; }
+    try { saved = restoreDraft(localStorage.getItem(key)); saved.introSeen = hasSeenSheetIntro("facade"); } catch { warning = true; }
     queueMicrotask(() => { setDraft(saved); setLoadedKey(key); setStorageWarning(warning); });
   }, [key, runId]);
   useEffect(() => {
-    if (showIntro) rememberSheetIntro(runId, "facade");
+    if (showIntro) rememberSheetIntro("facade");
   }, [runId, showIntro]);
   useEffect(() => {
     if (!ready) return;
@@ -90,7 +90,7 @@ export default function PalaceFrontCheckpoint({ runId, visit, busy, onAnswer, on
     setActive(next);
   }
   const navigate = useSheetNavigation(scrollRegion, active, selectTask);
-  function finishIntro() { rememberSheetIntro(runId, "facade"); update({ introSeen: true }); }
+  function finishIntro() { rememberSheetIntro("facade"); update({ introSeen: true }); }
   function update(patch: Partial<FacadeDraft>) { setDraft(d => ({ ...d, ...patch })); }
   const submit = useCallback(async (answer: QuestionAnswer) => {
     if (active === null || busy || inFlight.current) return null;
