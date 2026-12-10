@@ -1,0 +1,41 @@
+.source-details { display: grid; gap: 8px; margin: 12px 0 0; }
+.source-details > div { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr); align-items: baseline; gap: 12px; }
+.source-details dt { font-weight: 650; }
+.source-details dd { margin: 0; overflow-wrap: anywhere; }
+.culture-app .source-details a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #295746; text-decoration: underline; text-underline-offset: 3px; }
+.culture-app .source-directory { margin-block: 20px; }
+.source-directory > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--ch-text-18); font-weight: 650; cursor: pointer; }
+.source-directory > summary::after { content: "+"; margin-inline-start: auto; }
+.source-directory[open] > summary::after { content: "−"; }
+.culture-app .source-directory > p { margin-block: 8px 20px; }
+.source-directory section + section { margin-block-start: 24px; }
+.source-directory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; padding: 0; margin-block: 10px 0; list-style: none; }
+.source-directory-entry { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 12px; padding: 12px; border: 1px solid #d9dfd1; border-radius: 10px; }
+.source-directory-entry h4 { margin: 0; font-size: var(--ch-text-14); }
+.source-directory-entry .source-details { font-size: var(--ch-text-12); }
+.source-directory-thumb { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
+.source-directory-thumb > img { object-fit: cover; }
+.station-source-frame,
+.station-zoomable,
+.terminal-card,
+.heritage-plate { position: relative; }
+.palace-kit-photo { min-height: 75px; }
+.palace-photo-confirmation { display: inline-flex; align-items: center; gap: 6px; }
+
+.culture-app .palace-capture-copy > .palace-photo-controls { margin-block-start: 12px; }
+
+/* Keep the source file intact; frame the radio equipment below the top overlay. */
+[data-radio-crop] { position: relative; overflow: hidden; }
+[data-radio-crop] > img {
+  position: absolute;
+  inset: auto 0 0 !important;
+  width: 100% !important;
+  height: 112% !important;
+  object-fit: cover !important;
+  object-position: center bottom !important;
+}
+.station-image[data-radio-crop] { aspect-ratio: 760 / 450; }
+
+@media (max-width: 600px) {
+  .source-directory-entry { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
+}

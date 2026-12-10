@@ -42,6 +42,8 @@ export async function prepareImage(buffer: Buffer) {
   } catch {
     throw new GameError(
       "Ảnh không đọc được. Chọn JPG, PNG hoặc WebP từ 64px trở lên. / Choose a readable JPG, PNG or WebP image, at least 64px.",
+      400,
+      "bad_format",
     );
   }
 }
@@ -99,6 +101,7 @@ export async function identifyPhoto(
       status: "matched",
       checkpointId: ranked[0].id,
       mode: "reference",
+      reason_code: null,
       reason:
         "Ảnh khớp ảnh tham chiếu đã lưu. / Photo matches a saved reference image.",
     };
@@ -111,6 +114,7 @@ export async function identifyPhoto(
         status: "unknown",
         checkpointId: null,
         mode: "reference",
+        reason_code: "ai_unavailable",
         reason:
           "AI tạm thời chưa kết nối được. Hãy thử lại hoặc dùng bộ ảnh mẫu. / AI is unavailable. Retry or use the reference photo kit.",
       };
@@ -120,8 +124,9 @@ export async function identifyPhoto(
     status: "unknown",
     checkpointId: null,
     mode: "reference",
+    reason_code: "no_match",
     reason:
-      "Chưa khớp ảnh tham chiếu. Thử ảnh mẫu hoặc cấu hình AI để nhận diện góc chụp mới. / No reference match. Try a sample or configure AI for new viewpoints.",
+      "Chưa khớp ảnh tham chiếu. / No reference match.",
   };
 }
 
@@ -220,6 +225,7 @@ export async function identifyWithAI(
     status: parsed.status,
     checkpointId: parsed.status === "matched" ? parsed.checkpointId : null,
     mode: "openai",
+    reason_code: parsed.status === "matched" ? null : parsed.status === "ambiguous" ? "ambiguous" : "no_match",
     reason: parsed.reason.slice(0, 600),
   };
 }

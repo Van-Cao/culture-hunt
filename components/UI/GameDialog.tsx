@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import { useSpotlight } from "./SpotlightGuide";
 
 export default function GameDialog({
   children,
@@ -21,6 +22,8 @@ export default function GameDialog({
   className?: string;
 }) {
   const { t } = useLanguage();
+  const reducedMotion = useReducedMotion();
+  const { mode: guideMode } = useSpotlight();
   const panel = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   useEffect(() => {
@@ -32,6 +35,7 @@ export default function GameDialog({
     document.body.style.overflow = "hidden";
     panel.current?.focus();
     const keydown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
       if (event.key === "Escape") {
         // A native photo viewer owns Escape even if its React handler has just closed it.
         if (event.target instanceof Element && event.target.closest("dialog")) return;
@@ -48,17 +52,18 @@ export default function GameDialog({
       }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      const outside = !focusRoot?.contains(document.activeElement);
       if (
         event.shiftKey &&
         (document.activeElement === first ||
-          document.activeElement === panel.current)
+          document.activeElement === panel.current || outside)
       ) {
         event.preventDefault();
         last.focus();
       } else if (
         !event.shiftKey &&
         (document.activeElement === last ||
-          document.activeElement === panel.current)
+          document.activeElement === panel.current || outside)
       ) {
         event.preventDefault();
         first.focus();
@@ -71,6 +76,10 @@ export default function GameDialog({
       previous?.focus();
     };
   }, []);
+  useEffect(() => {
+    // A scanner, quiz or story can replace the button that held focus.
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus({ preventScroll: true });
+  }, [className]);
   return (
     <motion.div
       className="dialog-backdrop"
@@ -82,22 +91,22 @@ export default function GameDialog({
       <motion.div
         ref={panel}
         role="dialog"
-        aria-modal="true"
+        aria-modal={guideMode === "tour" || guideMode === "collection" ? undefined : true}
         aria-label={label}
         tabIndex={-1}
         className={`game-dialog ${wide ? "dialog-wide" : ""} ${className}`}
         onClick={(event) => event.stopPropagation()}
-        initial={animateEntry ? { y: 70, opacity: 0, scale: 0.97 } : false}
+        initial={animateEntry ? { y: reducedMotion ? 0 : 18, opacity: 0, scale: reducedMotion ? 1 : 0.99 } : false}
         animate={{ y: 0, opacity: 1, scale: 1 }}
-        exit={{ y: 35, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 260, damping: 28 }}
+        exit={{ y: reducedMotion ? 0 : 10, opacity: 0 }}
+        transition={{ duration: reducedMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
       >
         <button
           className="icon-button dialog-close"
           aria-label={t("Đóng cửa sổ", "Close dialog")}
           onClick={onClose}
         >
-          <X size={19} />
+          <X aria-hidden="true" size={19} />
         </button>
         {children}
       </motion.div>

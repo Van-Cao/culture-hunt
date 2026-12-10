@@ -27,9 +27,19 @@ export type PalaceState = {
   xp: number;
   aiAvailable: boolean;
 };
+export type RecognitionReasonCode =
+  | "no_match"
+  | "other_checkpoint"
+  | "ambiguous"
+  | "ai_unavailable"
+  | "too_large"
+  | "bad_format"
+  | "rate_limited";
+
 export type RecognitionResult = {
   status: "matched" | "mismatch" | "ambiguous" | "unknown";
   checkpointId: CheckpointId | null;
   mode: RecognitionMode;
   reason: string;
+  reason_code: RecognitionReasonCode | null;
 };

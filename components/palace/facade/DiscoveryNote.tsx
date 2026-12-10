@@ -1,0 +1,13 @@
+import { Sparkles, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/components/UI/LanguageProvider";
+import { facadeQuestions } from "@/lib/palace/facade-content";
+const stories = [
+  ["Chuẩn xác! KTS Ngô Viết Thụ đã khéo léo lồng ghép 6 chữ Khẩu (口) – Trung (中) – Tam (三) – Vương (王) – Chủ (主) – Hưng (興) lên mặt tiền Dinh. Riêng chữ Cát (吉) được ông giấu trong mặt bằng tổng thể chứ không nằm ở mặt đứng.", "Exactly! Architect Ngô Viết Thụ skilfully composed six characters — Khẩu (口), Trung (中), Tam (三), Vương (王), Chủ (主) and Hưng (興) — through the Palace façade. Cát (吉), meaning good fortune, belongs to the overall floor plan rather than the elevation."],
+  ["Không ngờ đúng không! Nhìn thanh thoát và mềm mại như những đốt trúc vậy thôi, nhưng cấu kiện rèm hoa đá này thực chất là bê tông đúc nặng tới khoảng 400 ký đấy! Thiết kế này vừa giúp che nắng gắt phương Nam, vừa đón gió tự nhiên vào bên trong tòa nhà.", "Quite a surprise! Delicate and supple as bamboo joints may look, this cast-concrete screen element weighs about 400 kilograms. Its design shades the building from the fierce southern sun while welcoming natural breezes inside."],
+  ["Bạn vừa đi qua hành trình hơn một thế kỷ của mặt tiền này! Từ Dinh Norodom đến diện mạo mới của Ngô Viết Thụ, hai công trình cùng nối tiếp một câu chuyện trên chính nền đất cũ.", "You have just travelled through more than a century of this façade’s history! From Norodom Palace to Ngô Viết Thụ’s new design, two buildings continue one story on the same site."],
+  ["Chuẩn không cần chỉnh! Ngày 30/4/1975 và số hiệu 390 đã đi thẳng vào ký ức của bao thế hệ. Đứng trước bãi cỏ hình oval rộng lớn và mặt tiền Dinh hôm nay, khoảng không gian mở này cũng giúp công trình ‘thở’ cùng thiên nhiên Sài Gòn và làm dịu đi sự bề thế của khối kiến trúc chính.", "Spot on! The date 30 April 1975 and tank number 390 have become part of generations’ collective memory. Standing before the broad oval lawn and the Palace façade today, notice how this open space lets the building breathe with Saigon’s greenery, softening the imposing presence of its main architectural mass."],
+];
+export default function DiscoveryNote({index}:{index:number}){
+ const {t}=useLanguage();
+ return <aside className="pf-discovery-note" aria-label={t("Thẻ kiến thức", "Discovery card")}><span className="pf-note-eyebrow"><Sparkles aria-hidden="true" size={14}/>{t("MỘT ĐIỀU VỪA SÁNG TỎ", "A DISCOVERY TO KEEP")}</span><p>{t(stories[index][0],stories[index][1])}</p><a href={facadeQuestions[index].learning!.sourceUrl} target="_blank" rel="noreferrer">{t("Theo dấu tư liệu", "Follow the source")}<ArrowUpRight aria-hidden="true" size={12}/></a></aside>;
+}

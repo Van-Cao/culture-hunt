@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
-import { Expand, ExternalLink, X } from "lucide-react";
+import { ExternalLink, X, ZoomIn } from "lucide-react";
 import { useLanguage } from "@/components/UI/LanguageProvider";
 import assets from "@/content/palace/learning-assets.json";
 import type { LearningReveal, QuestionText } from "@/lib/palace/question-types";
@@ -19,7 +19,8 @@ export default function LearningPhoto({ asset, caption, crop, reveal, revealed =
   const viewer = useRef<HTMLDialogElement>(null);
   const photo = learningAsset(asset);
   const frame = crop || [0, 0, 100, 100];
-  const artwork = (full = false) => <div className={`learning-photo-stage ${revealed ? "is-revealed" : ""} ${reveal?.kind || ""}`} style={{ aspectRatio: `${photo.width * frame[2]} / ${photo.height * frame[3]}` }}>
+  const photoRatio = (photo.width * frame[2]) / (photo.height * frame[3]);
+  const artwork = (full = false) => <div className={`learning-photo-stage ${revealed ? "is-revealed" : ""} ${reveal?.kind || ""}`} style={{ aspectRatio: photoRatio }}>
     <div className="learning-photo-layer" style={{ width: `${10000 / frame[2]}%`, height: `${10000 / frame[3]}%`, left: `${-100 * frame[0] / frame[2]}%`, top: `${-100 * frame[1] / frame[3]}%` }}>
       <Image src={photo.src} alt={caption[locale]} fill unoptimized loading={full ? "lazy" : "eager"} sizes="100vw" />
     </div>
@@ -37,13 +38,13 @@ export default function LearningPhoto({ asset, caption, crop, reveal, revealed =
     {revealed && reveal?.kind === "painting" && <span className="learning-photo-discovery painting-label">Văn Lang</span>}
   </div>;
   return <figure className="learning-photo">
-    <div className="learning-photo-shell">{artwork()}<button type="button" className="learning-expand" onClick={() => viewer.current?.showModal()} aria-label={t("Phóng to ảnh tư liệu", "Enlarge the reference image")}><Expand size={17} /><span>{t("Phóng to", "Enlarge")}</span></button></div>
-    <figcaption><span>{caption[locale]}</span><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}<ExternalLink size={11} /></a></figcaption>
+    <div className="learning-photo-shell palace-image-frame palace-image-frame--observation" style={{ "--learning-photo-ratio": photoRatio } as CSSProperties}>{artwork()}<button type="button" className="palace-image-expand" data-spotlight="evidence-zoom" onClick={() => viewer.current?.showModal()} aria-label={t("Phóng to ảnh tư liệu", "Enlarge the reference image")}><ZoomIn aria-hidden="true" size={18} /><span>{t("Phóng to", "Enlarge")}</span></button></div>
+    <figcaption>{caption[locale]}</figcaption>
     <dialog ref={viewer} className="learning-image-viewer" onClick={event => { if (event.target === event.currentTarget) viewer.current?.close(); }} onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); viewer.current?.close(); } }} aria-label={t("Ảnh tư liệu phóng lớn", "Enlarged reference photograph")}>
-      <button className="learning-viewer-close" onClick={() => viewer.current?.close()} autoFocus><X size={20} />{t("Đóng ảnh", "Close image")}</button>
+      <button className="learning-viewer-close" onClick={() => viewer.current?.close()} autoFocus><X aria-hidden="true" size={20} />{t("Đóng ảnh", "Close image")}</button>
       {artwork(true)}
-      <p>{caption[locale]} · {photo.credit}</p>
-      <a href={photo.src} target="_blank" rel="noreferrer">{t("Mở ảnh gốc để xem chi tiết", "Open the full-resolution image")}<ExternalLink size={13} /></a>
+      <p>{caption[locale]}</p>
+      <a href={photo.src} target="_blank" rel="noreferrer">{t("Mở ảnh gốc để xem chi tiết", "Open the full-resolution image")}<ExternalLink aria-hidden="true" size={13} /></a>
     </dialog>
   </figure>;
 }

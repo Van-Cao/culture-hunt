@@ -27,7 +27,7 @@ export default function JourneyTutorial({ onDone }: { onDone?: () => void }) {
       title: t("Chọn trạm đầu tiên", "Pick your first stop"),
       instructions: [
         t("Mở Khám phá và chọn Dinh Độc Lập hoặc ĐH Khoa học Tự nhiên.", "Open Explore and choose Independence Palace or the University of Science."),
-        t("Tại Dinh, chạm “Mặt tiền Dinh” trên sơ đồ rồi chọn “Bắt đầu nhiệm vụ”.", "At the Palace, tap “The Palace façade” on the map, then “Start this mission”."),
+        t("Tại Dinh, chọn “Mặt tiền Dinh” trên sơ đồ rồi bấm “Khám phá điểm này” trong thẻ trạm.", "At the Palace, select “The Palace façade” on the map, then “Explore this checkpoint” in its card."),
         t("Hoàn thành trạm hiện tại để mở trạm có ổ khóa kế tiếp.", "Finish your current stop to unlock the next one."),
       ],
     },
@@ -77,7 +77,7 @@ export default function JourneyTutorial({ onDone }: { onDone?: () => void }) {
         </div>
         <div className={`tutorial-example example-${step}`}>
           <div className="tutorial-image">
-            <Image src="/images/palace-exterior.webp" fill sizes="(max-width: 800px) 95vw, 600px"
+            <Image src="/images/palace-exterior.webp" fill loading="eager" sizes="(max-width: 800px) 95vw, 600px"
               alt={t("Mặt tiền Dinh Độc Lập nhìn qua thảm cỏ tròn có đài phun nước ở giữa", "The Palace façade beyond a circular lawn with a fountain at its centre")} />
             {step === 1 && <span className="tutorial-frame" aria-hidden="true"><i /><i /><i /><i /></span>}
             {step === 3 && <span className="tutorial-stamp"><Trophy size={30} />+150 XP</span>}

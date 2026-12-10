@@ -1,0 +1,10 @@
+import type { BaseGame } from "./types";
+export type SlidingGame = BaseGame & { type: "sliding_puzzle"; assets: { puzzleImage: string; fallbackNote: string }; config: { gridSize: number; shuffleMoves: number; showReferenceThumbnail: boolean; showDemoSolveButton: boolean } };
+export type TimingGame = BaseGame & { type: "timing_pointer_stop"; config: { values: number[]; pointerMode: string; targetCenterLabel: string; speedMsPerStep: number; allowRetry: boolean } };
+export type OrderedGame = BaseGame & { type: "ordered_card_flip"; config: { totalCards: number; shufflePositions: boolean; wrongRevealDelayMs: number; resetAllOnWrongOrder: boolean }; cards: { order: number; timeLabel: string; title: string; description: string; image: string }[] };
+type Options = { id: string; label: string }[];
+export type AircraftGame = BaseGame & { type: "aircraft_jigsaw_quiz"; config: { mode: string; instruction: string }; assets: { targetAircraftImage: string }; options: Options };
+export type BlueprintGame = BaseGame & { type: "blueprint_passcode_input"; clues: { slot: string; prompt: string }[]; config: { codeLength: number } };
+export type MorseGame = BaseGame & { type: "morse_visual_decode"; morseConfig: { audioEnabled: boolean; visualLedBlink: boolean; encodedWord: string; morseCode: string; referenceTable: { char: string; code: string }[] } };
+export type PhotoGame = BaseGame & { type: "photo_verify_with_demo"; config: { targetObjectName: string; keepCameraUploadAndDemoSample: boolean; demoSampleImage: string; demoButtonLabel: string } };
+export type TerminalGame = SlidingGame | TimingGame | OrderedGame | AircraftGame | BlueprintGame | MorseGame | PhotoGame;

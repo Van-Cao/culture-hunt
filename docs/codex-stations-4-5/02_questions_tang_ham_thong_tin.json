@@ -1,0 +1,211 @@
+{
+  "stationId": "thong-tin-duoi-ham",
+  "stationOrder": 5,
+  "title": "Thông Tin Dưới Hầm",
+  "subtitle": "Trung tâm chỉ huy & liên lạc kiên cố dưới lòng Dinh",
+  "xpReward": 150,
+  "xpAwardPolicy": "once_per_station",
+  "audioEnabled": false,
+  "entryFlow": {
+    "reuseFromStation": "mat-tien-dinh",
+    "keepCameraAndSamplePhotoModal": true,
+    "disableOnboardingSpotlightIfAlreadySeen": true,
+    "hubLayout": "2x2_puzzle_cover",
+    "coverImage": "/images/stations/tang-ham/panorama.jpg"
+  },
+  "minigames": [
+    {
+      "pieceIndex": 1,
+      "id": "th-m1-blueprint-passcode",
+      "pieceLabel": "01. Mật mã",
+      "type": "blueprint_passcode_input",
+      "question": "Bạn cần nhập đúng mật mã gồm 5 chữ số [ A - B - C - D - E ] dựa trên bản vẽ thiết kế gốc của kỹ sư Phan Văn Điển:",
+      "clues": [
+        {
+          "slot": "A",
+          "prompt": "Số khu vực chức năng chính cấu thành nên toàn bộ hệ thống hầm ngầm kiên cố."
+        },
+        {
+          "slot": "B",
+          "prompt": "Độ dày lớp thép bọc tường bên trong hầm (tính theo đơn vị milimét - mm)."
+        },
+        {
+          "slot": "C",
+          "prompt": "Sức chịu đựng tối đa của khu vực hầm trú ẩn sâu nhất (tính theo đơn vị tấn)."
+        },
+        {
+          "slot": "D - E",
+          "prompt": "Hai chữ số cuối trong tên dòng xe công vụ Mercedes-Benz đậu tại gara dưới hầm (Mercedes 200 W1__)."
+        }
+      ],
+      "blueprintReferenceCard": {
+        "title": "HỒ SƠ BẢN VẼ KỸ THUẬT — KS. PHAN VĂN ĐIỂN",
+        "specs": [
+          "Cấu trúc tổng thể: Gồm 2 khu vực chức năng chính (Khu chỉ huy – tác chiến & Khu trú ẩn sâu).",
+          "Gia cố nội thất: Tường bê tông cốt thép bọc thêm lớp thép dày 5 mm bên trong.",
+          "Độ kiên cố tối đa: Khu vực hầm trú ẩn sâu nhất chịu được sức công phá bom lên tới 2 tấn.",
+          "Phương tiện di tản tại gara hầm: Xe công vụ Mercedes-Benz 200 W110."
+        ]
+      },
+      "config": {
+        "codeLength": 5,
+        "inputMode": "numeric"
+      },
+      "correctCode": "25210",
+      "onWrong": {
+        "message": "Mật mã chưa khớp! Hãy mở lại tờ Bản vẽ kỹ thuật để đối chiếu từng thông số A-B-C-D-E nhé.",
+        "allowRetry": true
+      },
+      "knowledgeCard": {
+        "title": "Mật mã hệ thống hầm ngầm: 25210",
+        "body": "Hệ thống hầm ngầm do kỹ sư Phan Văn Điển thiết kế gồm 2 khu vực chính, tường bọc thép dày 5mm, khu trú ẩn sâu nhất chịu được bom 2 tấn và có gara đậu xe Mercedes 200 W110."
+      }
+    },
+    {
+      "pieceIndex": 2,
+      "id": "th-m2-rotary-dials",
+      "pieceLabel": "02. Thông số",
+      "type": "dual_rotary_dial",
+      "question": "Xoay hai núm điều chỉnh về đúng thông số kỹ thuật của hệ thống hầm ngầm Dinh Độc Lập.",
+      "dials": [
+        {
+          "id": "tunnel_length",
+          "label": "Tổng chiều dài hệ thống hầm ngầm",
+          "options": [
+            "45,0 m",
+            "60,5 m",
+            "72,5 m",
+            "85,0 m",
+            "100 m"
+          ],
+          "initialIndex": 0,
+          "correctValue": "72,5 m"
+        },
+        {
+          "id": "bomb_limit_zone_1",
+          "label": "Giới hạn chịu bom của khu vực 1",
+          "options": [
+            "100 kg",
+            "250 kg",
+            "500 kg",
+            "1.000 kg",
+            "2.000 kg"
+          ],
+          "initialIndex": 0,
+          "correctValue": "500 kg"
+        }
+      ],
+      "onWrong": {
+        "message": "Chưa khớp thông số kỹ thuật! Hãy xoay lại cả hai núm đến đúng giá trị rồi xác nhận nhé.",
+        "allowRetry": true
+      },
+      "knowledgeCard": {
+        "title": "Thông số hầm ngầm: 72,5 m & 500 kg",
+        "body": "Toàn bộ hệ thống hầm ngầm dưới Dinh Độc Lập dài 72,5 m; riêng khu vực 1 có khả năng chịu được sức công phá của bom 500 kg."
+      }
+    },
+    {
+      "pieceIndex": 3,
+      "id": "th-m3-morse-visual-decode",
+      "pieceLabel": "03. Tín hiệu",
+      "type": "morse_visual_decode",
+      "question": "Tháng 4/1975, hệ thống liên lạc trong Dinh Độc Lập đang phải hoạt động liên tục. Một đường truyền quan trọng vừa bị gián đoạn. Hãy giải đoạn tín hiệu Morse hiển thị bên dưới và chọn thiết bị từng được sử dụng trong hệ thống thông tin liên lạc dưới hầm.",
+      "morseConfig": {
+        "audioEnabled": false,
+        "visualLedBlink": true,
+        "encodedWord": "RADIO",
+        "morseCode": ".-.  .-  -..  ..  ---",
+        "referenceTable": [
+          {
+            "char": "R",
+            "code": ".-."
+          },
+          {
+            "char": "A",
+            "code": ".-"
+          },
+          {
+            "char": "D",
+            "code": "-.."
+          },
+          {
+            "char": "I",
+            "code": ".."
+          },
+          {
+            "char": "O",
+            "code": "---"
+          },
+          {
+            "char": "S",
+            "code": "..."
+          },
+          {
+            "char": "T",
+            "code": "-"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Máy đánh chữ cơ học"
+        },
+        {
+          "id": "B",
+          "label": "Máy vô tuyến điện"
+        },
+        {
+          "id": "C",
+          "label": "Máy chiếu phim 35mm"
+        },
+        {
+          "id": "D",
+          "label": "Loa phát thanh cầm tay"
+        }
+      ],
+      "correctOptionId": "B",
+      "onWrong": {
+        "message": "Chưa đúng thiết bị rồi! Gợi ý: đoạn Morse giải ra từ 'RADIO' — thiết bị nào chuyên dùng thu phát sóng và mã Morse?",
+        "allowRetry": true
+      },
+      "knowledgeCard": {
+        "title": "Máy vô tuyến điện thu phát Morse",
+        "body": "Máy vô tuyến điện là thiết bị dùng để thu phát mã Morse và giữ đường truyền liên lạc khẩn cấp dưới hầm Dinh Độc Lập."
+      }
+    },
+    {
+      "pieceIndex": 4,
+      "id": "th-m4-photo-capture-radio",
+      "pieceLabel": "04. Hiện vật",
+      "type": "photo_verify_with_demo",
+      "question": "Hãy chụp thiết bị có tên sau: Máy vô tuyến điện quân sự",
+      "config": {
+        "targetObjectName": "Máy vô tuyến điện quân sự",
+        "keepCameraUploadAndDemoSample": true,
+        "demoSampleImage": "/images/stations/tang-ham/m4-may-vo-tuyen-demo.jpg",
+        "demoButtonLabel": "Dùng ảnh mẫu (Demo)"
+      },
+      "onWrong": {
+        "message": "Chưa nhận diện được máy vô tuyến điện quân sự rồi. Bạn thử di chuyển lại gần khu vực trưng bày thiết bị liên lạc, lấy rõ toàn bộ cụm máy và chụp lại nhé!",
+        "allowRetry": true
+      },
+      "knowledgeCard": {
+        "title": "Máy vô tuyến điện quân sự",
+        "body": "Xác thực thành công! Bạn đã tìm đúng chiếc máy vô tuyến điện quân sự – thiết bị từng đảm nhiệm việc truyền nhận thông tin liên lạc khẩn cấp dưới hầm."
+      }
+    }
+  ],
+  "completion": {
+    "panoramaImage": "/images/stations/tang-ham/panorama.jpg",
+    "storyTitle": "Câu chuyện Tầng hầm Dinh Độc Lập",
+    "storyParagraphs": [
+      "Bạn đã khám phá thành công tầng hầm Dinh Độc Lập – nơi từng là trung tâm chỉ huy và liên lạc của chính quyền Việt Nam Cộng hòa. Những căn phòng kiên cố, tấm bản đồ tác chiến và thiết bị truyền tin vẫn lưu giữ dấu tích của những giờ phút căng thẳng trong thời chiến.",
+      "Dù hôm nay tầng hầm đã im tiếng, nơi đây vẫn như một nhân chứng thầm lặng, kể lại câu chuyện về những ngày cuối cùng trước bước ngoặt lịch sử 30/4/1975."
+    ],
+    "actions": {
+      "readStoryLabel": "Đọc câu chuyện",
+      "continueLabel": "Tiếp tục"
+    }
+  }
+}

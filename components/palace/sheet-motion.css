@@ -1,0 +1,128 @@
+:root {
+  --ch-motion-quick: 80ms;
+  --ch-motion-out: 130ms;
+  --ch-motion-celebrate: 1s;
+  --ch-danger-ink: #8a302c;
+}
+
+.culture-app .minigame-action-sheet :is(button, a[href], summary, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
+.culture-app .minigame-action-sheet :is(button, a[href], summary):not(:disabled, [aria-disabled="true"]) {
+  touch-action: manipulation;
+  transition: scale var(--ch-motion-quick) ease-out;
+}
+.culture-app .minigame-action-sheet :is(button, a[href], summary):not(:disabled, [aria-disabled="true"]):active {
+  scale: .97;
+}
+
+:root[data-sheet-slide="next"] { --sheet-slide-offset: 20px; }
+:root[data-sheet-slide="back"] { --sheet-slide-offset: -20px; }
+:root[data-sheet-slide] .minigame-action-sheet .pf-scroll-region { view-transition-name: palace-sheet; }
+:root[data-sheet-slide]::view-transition { pointer-events: none; }
+:root[data-sheet-slide]::view-transition-group(root) { display: none; }
+:root[data-sheet-slide]::view-transition-group(palace-sheet) { animation: none; overflow: clip; }
+:root[data-sheet-slide]::view-transition-old(palace-sheet) {
+  animation: sheet-switched-out var(--ch-motion-out) ease-in both;
+}
+:root[data-sheet-slide]::view-transition-new(palace-sheet) {
+  animation: sheet-switched-in var(--ch-motion-base) ease-out both;
+}
+@keyframes sheet-switched-in {
+  from { opacity: .4; transform: translateX(var(--sheet-slide-offset)); }
+}
+@keyframes sheet-switched-out {
+  to { opacity: 0; transform: translateX(calc(-1 * var(--sheet-slide-offset))); }
+}
+
+.culture-app .palace-front .sheet-feedback {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ch-space-8);
+  min-width: 0;
+  padding: var(--ch-space-8) var(--ch-space-12);
+  border: 1px solid currentColor;
+  border-radius: var(--ch-radius-medium);
+  background: var(--ch-paper);
+  font-size: var(--ch-text-14);
+}
+.palace-front > .sheet-feedback { margin: var(--ch-space-8) var(--ch-space-16); }
+.sheet-feedback-message { display: flex; align-items: start; gap: var(--ch-space-8); }
+.sheet-feedback-message > svg { flex: none; }
+.sheet-feedback-message p { margin: var(--ch-space-4) 0 0; }
+.sheet-feedback > button { width: var(--ch-touch-target); height: var(--ch-touch-target); flex: none; display: grid; place-items: center; }
+.sheet-feedback.is-wrong { color: var(--ch-danger-ink); animation: sheet-wrong var(--ch-motion-base) ease-out; }
+.sheet-feedback.is-correct { color: var(--ch-ink); }
+.sheet-feedback.is-correct .sheet-feedback-message { animation: sheet-correct var(--ch-motion-base) ease-out; }
+.sheet-sparkle {
+  position: absolute;
+  inset: var(--ch-space-8) var(--ch-space-16) auto auto;
+  color: var(--ch-brass-ink);
+  pointer-events: none;
+  animation: sheet-spark var(--ch-motion-celebrate) ease-out both;
+}
+@keyframes sheet-wrong {
+  30% { transform: translateX(-3px); }
+  65% { transform: translateX(3px); }
+}
+@keyframes sheet-correct { 55% { transform: scale(1.018); } }
+@keyframes sheet-spark {
+  0% { opacity: 0; transform: scale(.65); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-12px) scale(1.15); }
+}
+
+.sheet-opening { position: relative; min-height: 120px; }
+.sheet-skeleton {
+  position: relative;
+  display: block;
+  min-height: var(--ch-space-32);
+  overflow: hidden;
+  border-radius: var(--ch-radius-medium);
+  background: color-mix(in srgb, var(--ch-paper) 86%, var(--ch-ink));
+  opacity: 0;
+  animation: sheet-fade var(--ch-motion-fast) 1s ease-out forwards;
+}
+.sheet-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--ch-paper) 50%, transparent 70%);
+  animation: sheet-shimmer 1.4s 1s ease-in-out infinite;
+}
+.palace-loading > .sheet-skeleton { width: min(78%, 220px); }
+.pf-reveal-intro > .sheet-skeleton { position: absolute; inset: 0; }
+@keyframes sheet-fade { to { opacity: 1; } }
+.culture-app .palace-front .pf-reveal-intro[data-loaded="true"] {
+  animation: sheet-intro-out var(--ch-motion-slow) 720ms ease-in both;
+}
+.pf-reveal-intro[data-loaded="true"] .pf-intro-master { visibility: hidden; }
+.pf-intro-fragment {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: sheet-intro-split 720ms var(--ch-ease) both;
+}
+@keyframes sheet-intro-split {
+  0%, 18% { transform: none; }
+  100% { transform: translate(var(--fragment-x), var(--fragment-y)) rotate(var(--fragment-turn)); }
+}
+@keyframes sheet-intro-out { to { opacity: 0; } }
+@keyframes sheet-feedback-fade { from { opacity: .65; } }
+@keyframes sheet-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .culture-app .minigame-action-sheet :is(button, a[href], summary):active { scale: 1; }
+  .culture-app .palace-front .sheet-feedback.is-wrong,
+  .culture-app .palace-front .sheet-feedback.is-correct .sheet-feedback-message { animation: sheet-feedback-fade var(--ch-motion-fast) ease-out !important; }
+  .culture-app .palace-front .sheet-skeleton { animation: sheet-fade var(--ch-motion-fast) 1s ease-out forwards !important; }
+  .pf-intro-fragment { animation: none; }
+  .sheet-sparkle { display: none; animation: none; }
+  .sheet-skeleton::after { animation: none; }
+}

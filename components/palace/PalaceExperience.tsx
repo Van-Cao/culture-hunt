@@ -1,12 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
-  Clock3,
   Compass,
   Flag,
   History,
@@ -17,7 +16,6 @@ import {
   ScanLine,
   Sparkles,
   Trophy,
-  X,
   Zap,
 } from "lucide-react";
 import {
@@ -26,27 +24,36 @@ import {
   PALACE_XP,
   type CheckpointId,
 } from "@/lib/palace/checkpoints";
-import type { JourneyRun, RecognitionResult } from "@/lib/palace/types";
+import type { JourneyRun } from "@/lib/palace/types";
 import { useAccount } from "@/components/UI/AccountProvider";
 import { useLanguage } from "@/components/UI/LanguageProvider";
 import JourneyHeader from "@/components/UI/JourneyHeader";
 import GameDialog from "@/components/UI/GameDialog";
+import { useSpotlight, useSpotlightStep } from "@/components/UI/SpotlightGuide";
+import HeritagePassport from "./HeritagePassport";
 import CheckpointStory from "./CheckpointStory";
 import PalaceLearningQuiz from "./PalaceLearningQuiz";
+import PalaceFrontCheckpoint from "./PalaceFrontCheckpoint";
+import StationCheckpoint from "./stations/StationCheckpoint";
+import { isPuzzleStation } from "@/lib/palace/stations";
 import type { QuestionAnswer } from "@/lib/palace/question-types";
 import PalaceMap from "./PalaceMap";
 import PalaceRoomStudy from "./PalaceRoomStudy";
 import PalaceCapture from "./PalaceCapture";
-import type { PalaceGame } from "./usePalaceJourney";
+import CheckpointPreview from "./CheckpointPreview";
+import type { PalaceGame, RecognitionFailure } from "./usePalaceJourney";
 import "./palace.css";
+import { SheetSkeleton } from "./SheetMotion";
 import "./checkpoint-sheet.css";
 
 type Stage =
+  | "choose"
   | "brief"
   | "capture"
   | "story"
   | "quiz"
   | "visit"
+  | "passport"
   | "restart"
   | null;
 function doneIds(run: JourneyRun | undefined) {
@@ -58,24 +65,27 @@ export default function PalaceExperience({
   mode = "map",
   onJournal,
   onMap,
+  onCityMap,
   sound = true,
 }: {
   game: PalaceGame;
   mode?: "map" | "journal";
   onJournal: () => void;
   onMap?: () => void;
+  onCityMap?: () => void;
   sound?: boolean;
 }) {
   const { locale, t } = useLanguage();
+  const guide = useSpotlight();
   const { data: accountSession } = useAccount();
   const [picked, setPicked] = useState<CheckpointId | null>(null);
   const [stage, setStage] = useState<Stage>(null);
   const [notice, setNotice] = useState("");
-  const [recognition, setRecognition] = useState<RecognitionResult | null>(
-    null,
-  );
+  const [scanFailure, setScanFailure] = useState<RecognitionFailure | null>(null);
+  const [failedScans, setFailedScans] = useState({ runId: "", checkpointId: "", count: 0 });
   const [journalRunId, setJournalRunId] = useState("all");
   const [storyReward, setStoryReward] = useState<number | null>(null);
+  const checkpointPanel = useRef<HTMLElement>(null);
   const checkpoints = getCheckpoints(locale);
   const state = game.state;
   const currentRun =
@@ -93,12 +103,33 @@ export default function PalaceExperience({
       : completed;
   const actor = completed.at(-1) || "facade";
   const visit = currentRun?.visits[selectedId];
+  // A journal review may refer to a completed visit in an older run while a
+  // new run is already active. Never replace that review with an unplayed quiz.
+  const puzzleReviewRun = mode === "journal"
+    ? journalRun?.visits[selectedId]?.completedAt ? journalRun : state?.runs.find(run => run.visits[selectedId]?.completedAt)
+    : undefined;
+  const puzzleRun = puzzleReviewRun || currentRun;
   const quiz = visit?.quiz.length ? visit.quiz : checkpoint.questions;
   const isDone = Boolean(visit?.completedAt);
   const index = checkpointIds.indexOf(selectedId);
   const unlocked =
     index === 0 ||
     checkpointIds.slice(0, index).every((id) => completed.includes(id));
+  const needsSelection = Boolean(nextId && selectedId !== nextId);
+  useSpotlightStep(mode === "map" && state && (stage === null || stage === "choose") ? nextId ? {
+    id: needsSelection ? "select-open-checkpoint" : "begin-checkpoint",
+    target: needsSelection ? '[data-spotlight="checkpoint-next"]' : stage === "choose" ? '.palace-dialog-choose [data-spotlight="checkpoint-begin"]' : '.palace-inline-checkpoint [data-spotlight="checkpoint-begin"]',
+    number: 2, priority: 10,
+    title: needsSelection ? t("Tiếp tục trạm đang mở", "Find your open checkpoint") : visit?.recognizedAt ? t("Tiếp tục từ nơi bạn dừng lại", "Pick up where you left off") : t("Bắt đầu tại trạm này", "Start at this checkpoint"),
+    description: needsSelection ? t("Chọn trạm đang mở trên bản đồ để viết tiếp hành trình. Những dấu ấn trước vẫn được giữ.", "Select the open stop to continue your journey. Your earlier discoveries stay saved.") : visit?.recognizedAt ? t("Ảnh của trạm đã được xác nhận. Bạn sẽ tiếp tục nhiệm vụ còn lại, không cần nhận diện lại.", "This stop is already identified. Continue the remaining tasks without identifying it again.") : t("Trạm đang mở đã sẵn sàng. Bấm Khám phá điểm này để chọn ảnh; hoàn thành nhiệm vụ sẽ mở trạm kế tiếp.", "This checkpoint is ready. Choose Explore this checkpoint to select a photo. Finish its tasks to unlock the next stop."),
+    instruction: needsSelection ? t("Chọn trạm đang mở", "Select the open stop") : t("Bấm nút đang được làm sáng", "Choose the highlighted button"),
+  } : {
+    id: "completed-journey", target: '[data-spotlight="collection"]', number: 4, priority: 10,
+    title: t("Hành trình đã có đủ dấu ấn", "Your journey is complete"),
+    description: t("Mở Dấu ấn để xem con dấu, câu chuyện và nhật ký đã lưu. Bạn có thể chia sẻ hộ chiếu của mình tại đó.", "Open Collection to revisit stamps, stories and saved runs, or share your passport."),
+    instruction: t("Chọn Dấu ấn để mở hộ chiếu", "Choose Collection to open your passport"),
+    button: t("Đã hiểu", "Got it"), action: "finish", finishOnTarget: true,
+  } : null);
   const localMessage = (message: string) => {
     const parts = message.split(" / ");
     return parts.length > 1 ? parts[locale === "vi" ? 0 : 1] : message;
@@ -129,13 +160,14 @@ export default function PalaceExperience({
     }
     setPicked(id);
     setStoryReward(null);
-    setRecognition(null);
+    setScanFailure(null);
     setNotice("");
-    setStage(
-      mode === "journal" || currentRun?.visits[id]?.completedAt
-        ? "visit"
-        : "brief",
-    );
+    if (mode === "journal") setStage("visit");
+    else if (window.matchMedia("(max-width: 900px)").matches) setStage("choose");
+    else {
+      setStage(null);
+      requestAnimationFrame(() => checkpointPanel.current?.focus({ preventScroll: true }));
+    }
   }
   async function begin() {
     if (!unlocked || game.busy) return;
@@ -147,7 +179,7 @@ export default function PalaceExperience({
       if (!response) return;
       activeRun = response.state.runs.find(run => run.id === response.state.activeRunId);
     }
-    setRecognition(null);
+    setScanFailure(null);
     const activeVisit = activeRun?.visits[selectedId];
     if (activeVisit?.recognizedAt && !activeVisit.completedAt) {
       setStage("quiz");
@@ -157,10 +189,30 @@ export default function PalaceExperience({
     if (!currentRun) return;
     const response = await game.recognize(currentRun.id, selectedId, photo);
     if (!response) return;
-    setRecognition(response.recognition);
-    if (response.recognition.status === "matched") setStage("quiz");
+    if ("recognition" in response && response.recognition.status === "matched") {
+      setFailedScans({ runId: "", checkpointId: "", count: 0 });
+      setScanFailure(null);
+      setStage("quiz");
+      return;
+    }
+    const failure: RecognitionFailure = "failure" in response ? response.failure : {
+      code: response.recognition.reason_code ?? "no_match",
+      checkpointId: response.recognition.checkpointId,
+    };
+    setScanFailure(failure);
+    if (failure.code !== "rate_limited" && failure.code !== "checkpoint_unavailable") {
+      setFailedScans((previous) => ({
+        runId: currentRun.id,
+        checkpointId: selectedId,
+        count: previous.runId === currentRun.id && previous.checkpointId === selectedId
+          ? previous.count + 1
+          : 1,
+      }));
+    }
   }
   function finishStory() {
+    if (mode === "map" && storyReward !== null) guide.discoverySaved();
+    if (mode !== "journal" && completed.length === 5 && currentRun) { setStage("passport"); setStoryReward(null); return; }
     setStage(null);
     setStoryReward(null);
     if (mode !== "journal" && completed.length === 5) onJournal();
@@ -181,7 +233,7 @@ export default function PalaceExperience({
       if (mode === "journal") onMap?.();
       setPicked("facade");
       setStage(null);
-      setRecognition(null);
+      setScanFailure(null);
       setNotice(
         t(
           "Lượt mới đã bắt đầu. Dấu ấn và lượt cũ vẫn được giữ.",
@@ -192,8 +244,9 @@ export default function PalaceExperience({
   }
   function close() {
     if (!game.busy) {
+      if (mode === "map" && storyReward !== null) guide.discoverySaved();
       setStage(null);
-      setRecognition(null);
+      setScanFailure(null);
       setStoryReward(null);
     }
   }
@@ -204,7 +257,7 @@ export default function PalaceExperience({
         className="palace-loading"
         role={game.error ? "alert" : "status"}
       >
-        <Compass size={32} />
+        <Compass aria-hidden="true" size={32} />
         <h2>{t("Đang mở sa bàn di sản…", "Opening your heritage atlas…")}</h2>
         {game.error ? (
           <>
@@ -214,7 +267,7 @@ export default function PalaceExperience({
             </button>
           </>
         ) : (
-          <LoaderCircle className="spin" size={20} />
+          <SheetSkeleton />
         )}
       </section>
     );
@@ -229,32 +282,39 @@ export default function PalaceExperience({
       return entry ? [{ run, entry }] : [];
     });
   const allComplete = state.discovered.length === checkpointIds.length;
+  const checkpointPreview = <CheckpointPreview
+    checkpoint={checkpoint} index={index} completed={isDone}
+    earned={state.discovered.includes(selectedId)} continuing={Boolean(visit)}
+    busy={game.busy} locked={!unlocked}
+    onBegin={() => { if (isDone) setStage("visit"); else void begin(); }}
+    onDetails={() => setStage(isDone ? "visit" : "brief")}
+  />;
   return (
     <section
       className="palace-experience"
       aria-label={t("Hành trình Dinh Độc Lập", "Independence Palace journey")}
     >
       <JourneyHeader
-        chapter={mode === "journal" ? "CULTURE HUNT / MY HERITAGE ATLAS" : "CHAPTER 01 / THE INDEPENDENCE PALACE"}
+        chapter={mode === "journal" ? t("CULTURE HUNT / DẤU ẤN CỦA TÔI", "CULTURE HUNT / MY HERITAGE ATLAS") : t("CHƯƠNG 01 / DINH ĐỘC LẬP", "CHAPTER 01 / THE INDEPENDENCE PALACE")}
         edition="01"
         heading={mode === "journal" ? "h2" : "h1"}
         title={mode === "journal" ? t("Bản đồ những dấu ấn.", "An atlas of your discoveries.") : <>{t("Giải mã ", "Decoding ")}<em>{t("Dinh Độc Lập.", "the Palace.")}</em></>}
         description={mode === "journal" ? t("Mỗi điểm sáng là một câu chuyện bạn đã chạm tới.", "Every illuminated stop holds a story you discovered.") : t("Năm điểm dừng. Một chuyến đi từ tò mò đến khám phá.", "Five stops. One journey from curiosity to discovery.")}
       >
         <span>
-          <Flag size={16} />
+          <Flag aria-hidden="true" size={16} />
           <strong>
             {mode === "journal" ? state.discovered.length : completed.length}
             <small>/5</small>
           </strong>
-          {t("đã khai mở", "uncovered")}
+          {t("trạm hoàn thành", "stops complete")}
         </span>
         <span>
-          <Zap size={16} />
+          <Zap aria-hidden="true" size={16} />
           <strong>{state.xp}</strong>XP
         </span>
         <span>
-          <History size={16} />
+          <History aria-hidden="true" size={16} />
           <strong>{state.runs.length}</strong>
           {t("lượt chơi", "runs")}
         </span>
@@ -283,7 +343,7 @@ export default function PalaceExperience({
       {mode === "journal" && (
         <div className="palace-journal-toolbar">
           <label htmlFor="palace-run">
-            <History size={16} />
+            <History aria-hidden="true" size={16} />
             {t("Xem lịch sử", "View history")}
           </label>
           <select
@@ -313,6 +373,11 @@ export default function PalaceExperience({
       <div
         className={`palace-play-layout ${mode === "journal" ? "palace-journal-layout" : ""}`}
       >
+        {mode !== "journal" && (
+          <aside ref={checkpointPanel} tabIndex={-1} className="palace-quest-panel palace-inline-checkpoint" aria-label={t("Trạm đã chọn", "Selected checkpoint")}>
+            <div key={selectedId} className="checkpoint-preview-enter">{checkpointPreview}</div>
+          </aside>
+        )}
         <PalaceMap
           completed={mapCompleted}
           recognized={
@@ -327,70 +392,6 @@ export default function PalaceExperience({
           journal={mode === "journal"}
           onSelect={select}
         />
-        {mode !== "journal" && (
-          <aside className="palace-quest-panel">
-            <div className="palace-quest-photo">
-              <Image
-                src={checkpoint.photo}
-                alt={checkpoint.name}
-                fill
-                sizes="(max-width: 800px) 100vw, 320px"
-                loading="eager"
-              />
-              <span>CHECKPOINT {String(index + 1).padStart(2, "0")} / 05</span>
-            </div>
-            <div className="palace-quest-copy">
-              <span className="palace-overline">
-                <MapPin size={12} />
-                {checkpoint.floor}
-              </span>
-              <h3>{checkpoint.name}</h3>
-              <p>{checkpoint.clue}</p>
-              <div className="palace-quest-reward">
-                <span>
-                  <Zap size={14} />
-                  {state.discovered.includes(selectedId)
-                    ? t("XP đã ghi nhận", "XP already earned")
-                    : `+${PALACE_XP} XP`}
-                </span>
-                <span>
-                  <Clock3 size={13} />
-                  {checkpoint.questions.length} {t("nhiệm vụ khám phá", "discovery tasks")}
-                </span>
-              </div>
-              <button
-                className="palace-button"
-                disabled={game.busy || !unlocked}
-                onClick={() => (isDone ? setStage("visit") : begin())}
-              >
-                {game.busy ? (
-                  <LoaderCircle className="spin" size={17} />
-                ) : isDone ? (
-                  <BookOpen size={17} />
-                ) : (
-                  <ScanLine size={17} />
-                )}
-                {isDone
-                  ? t("Xem dấu ấn", "View discovery")
-                  : visit
-                    ? t("Tiếp tục bộ câu hỏi", "Continue quiz")
-                    : t("Khám phá điểm này", "Explore this checkpoint")}
-                <ArrowRight size={16} />
-              </button>
-              <button
-                className="palace-text-button"
-                onClick={() => {
-                  setPicked(selectedId);
-                  setStage("capture");
-                  setRecognition(null);
-                }}
-                disabled={!currentRun || !unlocked || isDone || game.busy}
-              >
-                {t("Mở bộ ảnh tham chiếu", "Open reference photo kit")}
-              </button>
-            </div>
-          </aside>
-        )}
       </div>
 
       <div className="palace-legend">
@@ -415,6 +416,8 @@ export default function PalaceExperience({
       </div>
       {mode !== "journal" ? (
         <>
+          <details className="palace-route-directory">
+          <summary>{t("Danh sách 5 trạm khám phá", "All 5 checkpoints")}<span>{completed.length}/5 {t("đã hoàn thành", "completed")}</span></summary>
           <div
             className="palace-route-list"
             aria-label={t("Danh sách checkpoint", "Checkpoint list")}
@@ -433,9 +436,9 @@ export default function PalaceExperience({
                 >
                   <span>
                     {done ? (
-                      <Check size={17} />
+                      <Check aria-hidden="true" size={17} />
                     ) : locked ? (
-                      <LockKeyhole size={15} />
+                      <LockKeyhole aria-hidden="true" size={15} />
                     ) : (
                       String(i + 1).padStart(2, "0")
                     )}
@@ -452,9 +455,10 @@ export default function PalaceExperience({
               );
             })}
           </div>
+          </details>
           <div className="palace-bottom-actions">
             <p>
-              <Sparkles size={16} />
+              <Sparkles aria-hidden="true" size={16} />
               {t(
                 "Hoàn thành 5 điểm để nhận huy hiệu Nhà thám hiểm Dinh.",
                 "Complete all five stops to earn your Palace Explorer badge.",
@@ -466,7 +470,7 @@ export default function PalaceExperience({
                 onClick={() => setStage("restart")}
                 disabled={game.busy}
               >
-                <RotateCcw size={14} />
+                <RotateCcw aria-hidden="true" size={14} />
                 {t("Bắt đầu lượt mới", "Start a new run")}
               </button>
             )}
@@ -477,7 +481,7 @@ export default function PalaceExperience({
           {allComplete && (
             <div className="palace-completion-banner">
               <span className="palace-medal">
-                <Trophy size={33} strokeWidth={1.3} />
+                <Trophy aria-hidden="true" size={33} strokeWidth={1.3} />
               </span>
               <div>
                 <span className="palace-overline">
@@ -491,7 +495,7 @@ export default function PalaceExperience({
                   )}
                 </p>
               </div>
-              <Check size={25} />
+              <Check aria-hidden="true" size={25} />
             </div>
           )}
           <div className="palace-journal-heading">
@@ -520,16 +524,16 @@ export default function PalaceExperience({
                   </small>
                 </span>
                 {mapCompleted.includes(cp.id) ? (
-                  <Check size={18} />
+                  <Check aria-hidden="true" size={18} />
                 ) : (
-                  <LockKeyhole size={16} />
+                  <LockKeyhole aria-hidden="true" size={16} />
                 )}
               </button>
             ))}
           </div>
           <div className="palace-journal-heading">
             <h3>{t("Nhật ký hành trình", "Journey log")}</h3>
-            <History size={18} />
+            <History aria-hidden="true" size={18} />
           </div>
           {state.runs.length ? (
             <div className="palace-run-list">
@@ -541,9 +545,9 @@ export default function PalaceExperience({
                 >
                   <span className="palace-run-icon">
                     {run.status === "completed" ? (
-                      <Trophy size={20} />
+                      <Trophy aria-hidden="true" size={20} />
                     ) : (
-                      <Flag size={20} />
+                      <Flag aria-hidden="true" size={20} />
                     )}
                   </span>
                   <span>
@@ -563,7 +567,7 @@ export default function PalaceExperience({
                           : t("Đã lưu", "Saved")}
                     </small>
                   </span>
-                  <ArrowUpRight size={18} />
+                  <ArrowUpRight aria-hidden="true" size={18} />
                 </button>
               ))}
             </div>
@@ -587,35 +591,28 @@ export default function PalaceExperience({
               onClick={() => setStage("restart")}
               disabled={game.busy}
             >
-              <RotateCcw size={14} />
+              <RotateCcw aria-hidden="true" size={14} />
               {t("Chơi lượt mới", "Play a new run")}
             </button>
           </div>
         </>
       )}
-      <p className="palace-credit">
-        {t(
-          "Ảnh tham chiếu: Di tích Dinh Độc Lập. Chế độ demo không xác thực có mặt tại địa điểm.",
-          "Reference photos: Independence Palace. This demo does not verify physical attendance.",
-        )}{" "}
-        <a href={checkpoint.source} target="_blank" rel="noreferrer">
-          {t("Xem nguồn", "View source")}
-          <ArrowUpRight size={12} />
-        </a>
-      </p>
 
+      <AnimatePresence>
       {stage && (
         <GameDialog
+          key="checkpoint-dialog"
           onClose={close}
           label={
             stage === "restart"
               ? t("Bắt đầu lượt mới", "Start a new run")
               : checkpoint.name
           }
-          wide={stage === "capture" || stage === "story" || stage === "brief" || stage === "visit" || stage === "quiz"}
-          className={`palace-dialog-${stage}`}
+          wide={stage === "passport" || stage === "capture" || stage === "story" || stage === "brief" || stage === "visit" || stage === "quiz"}
+          className={`palace-dialog-${stage}${stage === "quiz" ? " minigame-action-sheet" : ""}${stage === "quiz" && (selectedId === "facade" || isPuzzleStation(selectedId)) ? " palace-dialog-facade" : ""}${stage === "quiz" && isPuzzleStation(selectedId) ? " palace-dialog-station" : ""}`}
         >
           <div className="palace-modal">
+            {stage === "choose" && <div className="palace-quest-panel palace-checkpoint-sheet">{checkpointPreview}</div>}
             {game.error && (
               <p className="palace-alert" role="alert">
                 {localMessage(game.error)}
@@ -645,9 +642,9 @@ export default function PalaceExperience({
                         <section>
                           <h3>{t("Các bước nhiệm vụ", "Mission steps")}</h3>
                           <ol className="checkpoint-steps">
-                            <li><ScanLine size={20} />{t("Nhận diện checkpoint", "Identify the checkpoint")}</li>
-                            <li><Trophy size={20} />{t("Giải bộ câu hỏi", "Solve the quiz")}</li>
-                            <li><BookOpen size={20} />{t("Mở câu chuyện", "Unlock the story")}</li>
+                            <li><ScanLine aria-hidden="true" size={20} />{t("Nhận diện checkpoint", "Identify the checkpoint")}</li>
+                            <li><Trophy aria-hidden="true" size={20} />{selectedId === "facade" ? t("Giải bốn mảnh khám phá", "Solve the four discovery pieces") : t("Giải bộ câu hỏi", "Solve the quiz")}</li>
+                            <li><BookOpen aria-hidden="true" size={20} />{t("Mở câu chuyện", "Unlock the story")}</li>
                           </ol>
                         </section>
                       </div>
@@ -659,7 +656,7 @@ export default function PalaceExperience({
                             {records.map(({ run, entry }) => (
                               <article key={run.id}>
                                 <span>
-                                  <Check size={16} />
+                                  <Check aria-hidden="true" size={16} />
                                   {entry.completedAt
                                     ? t("Đã khai mở", "Completed")
                                     : t(
@@ -676,18 +673,11 @@ export default function PalaceExperience({
                                   {entry.legacyGameMoves !== undefined ? `${entry.legacyGameMoves} ${t("thao tác ở lượt cũ", "legacy moves")} · ` : ""}{entry.attempts.length} {t("lần trả lời", "answers")}
                                 </small>
                                 <small>{entry.quiz.length ? `${new Set(entry.attempts.filter(a => a.correct && entry.quiz.some(q => q.id === a.questionId)).map(a => a.questionId)).size}/${entry.quiz.length} ${t("câu đã giải", "questions solved")}` : t("Lịch sử lượt chơi cũ", "Earlier visit history")}</small>
-                                <small>
-                                  {entry.mode === "openai"
-                                    ? t("Nhận diện bằng AI", "AI recognition")
-                                    : entry.mode === "sample"
-                                      ? t(
-                                          "Chơi bằng ảnh mẫu",
-                                          "Played with a sample photo",
-                                        )
-                                      : t(
-                                          "Ảnh tải lên khớp tham chiếu",
-                                          "Uploaded photo matched a reference",
-                                        )}
+                                <small className="palace-photo-confirmation">
+                                  <Check size={14} aria-hidden="true" />
+                                  {entry.mode === "sample"
+                                    ? t("Chơi bằng ảnh mẫu", "Played with a sample photo")
+                                    : t("Đã xác nhận ảnh", "Photo confirmed")}
                                 </small>
                               </article>
                             ))}
@@ -707,68 +697,55 @@ export default function PalaceExperience({
                 <footer className="checkpoint-action">
                   {stage === "brief" ? (
                     <button className="palace-button" onClick={begin} disabled={game.busy}>
-                      {game.busy ? <LoaderCircle className="spin" size={20} /> : <Compass size={20} />}
+                      {game.busy ? <LoaderCircle aria-hidden="true" className="spin" size={20} /> : <Compass aria-hidden="true" size={20} />}
                       {t("Bắt đầu nhiệm vụ", "Start this mission")}
                     </button>
                   ) : (
                     <button className="palace-button" onClick={() => setStage("story")}>
-                      <BookOpen size={20} />
+                      <BookOpen aria-hidden="true" size={20} />
                       {t("Đọc câu chuyện của điểm này", "Read this checkpoint’s story")}
                     </button>
                   )}
                 </footer>
               </div>
             )}
+            {stage === "passport" && currentRun && <HeritagePassport run={currentRun} onReview={() => { setPicked("facade"); setStage("visit"); }} onMap={() => { setStage(null); (onCityMap || onMap || onJournal)(); }}/> }
             {stage === "capture" && (
-              <>
-                <PalaceCapture
-                  key={selectedId}
-                  checkpoint={checkpoint}
-                  busy={game.busy}
-                  aiAvailable={state.aiAvailable}
-                  onAnalyze={analyze}
-                />
-                {recognition && recognition.status !== "matched" && (
-                  <div className="palace-recognition-result" role="status">
-                    <X size={20} />
-                    <div>
-                      <strong>
-                        {recognition.status === "mismatch"
-                          ? t("Chưa đúng checkpoint", "A different checkpoint")
-                          : recognition.status === "ambiguous"
-                            ? t(
-                                "Cần thêm một góc nhìn",
-                                "Another angle would help",
-                              )
-                            : t("Chưa nhận diện được", "Not identified yet")}
-                      </strong>
-                      <p>{localMessage(recognition.reason)}</p>
-                      {recognition.checkpointId && (
-                        <span>
-                          {t("Ảnh có thể thuộc: ", "Possible location: ")}
-                          {
-                            checkpoints.find(
-                              (cp) => cp.id === recognition.checkpointId,
-                            )?.name
-                          }
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </>
+              <PalaceCapture
+                key={`${currentRun?.id}-${selectedId}`}
+                checkpoint={checkpoint}
+                busy={game.busy}
+                onAnalyze={analyze}
+                failure={scanFailure}
+                retrySeconds={game.retrySeconds}
+                preferSample={failedScans.runId === currentRun?.id &&
+                  failedScans.checkpointId === selectedId && failedScans.count >= 2}
+                onPhotoChange={() => setScanFailure(null)}
+                onBack={() => { close(); void game.reload(); }}
+              />
             )}
             {stage === "story" && <CheckpointStory
               key={`${selectedId}-${locale}`} checkpointId={selectedId}
               unlocked={isDone || state.discovered.includes(selectedId)} sound={sound}
               reviewing={mode === "journal"} onContinue={finishStory}
               reward={storyReward}
+              onReview={selectedId === "facade" || isPuzzleStation(selectedId) ? () => setStage("quiz") : undefined}
               summary={selectedId === "bunker" && completed.length === 5 && mode !== "journal" ? {
                 tasks: checkpointIds.reduce((sum, id) => sum + (currentRun?.visits[id]?.quiz.length || 0), 0),
-                demo: checkpointIds.some(id => currentRun?.visits[id]?.mode !== "openai"),
+                demo: checkpointIds.some(id => currentRun?.visits[id]?.mode !== "openai" || currentRun?.visits[id]?.attempts.some(attempt => attempt.correct && attempt.answer === "demo")),
               } : undefined}
             />}
-            {stage === "quiz" && <PalaceLearningQuiz
+            {stage === "quiz" && selectedId === "facade" && currentRun && <PalaceFrontCheckpoint
+              key={`${currentRun.id}-facade`} runId={currentRun.id} visit={visit}
+              busy={game.busy} onAnswer={submit} reward={storyReward}
+              onStory={() => setStage("story")} onContinue={finishStory}
+            />}
+            {stage === "quiz" && isPuzzleStation(selectedId) && puzzleRun && <StationCheckpoint
+              key={`${puzzleRun.id}-${selectedId}`} checkpointId={selectedId} runId={puzzleRun.id} visit={puzzleRun.visits[selectedId]}
+              busy={game.busy} onAnswer={submit} reward={storyReward}
+              onStory={() => setStage("story")} onContinue={finishStory}
+            />}
+            {stage === "quiz" && selectedId !== "facade" && !isPuzzleStation(selectedId) && <PalaceLearningQuiz
               key={`${currentRun?.id}-${selectedId}`}
               checkpointId={selectedId} checkpointName={checkpoint.name} checkpointNumber={index + 1}
               quiz={quiz} visit={visit} busy={game.busy} onAnswer={submit}
@@ -776,7 +753,7 @@ export default function PalaceExperience({
             />}
             {stage === "restart" && (
               <div className="palace-restart">
-                <RotateCcw size={34} />
+                <RotateCcw aria-hidden="true" size={34} />
                 <h2>{t("Một góc nhìn mới?", "A fresh perspective?")}</h2>
                 <p>
                   {t(
@@ -790,9 +767,9 @@ export default function PalaceExperience({
                   disabled={game.busy}
                 >
                   {game.busy ? (
-                    <LoaderCircle className="spin" size={17} />
+                    <LoaderCircle aria-hidden="true" className="spin" size={17} />
                   ) : (
-                    <Flag size={17} />
+                    <Flag aria-hidden="true" size={17} />
                   )}
                   {t("Bắt đầu lượt mới", "Start a new run")}
                 </button>
@@ -808,6 +785,7 @@ export default function PalaceExperience({
           </div>
         </GameDialog>
       )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -56,13 +56,13 @@ button:disabled {
   background: #0b100f;
 }
 .loading-screen > span {
-  font-size: 50px;
+  font-size: var(--ch-text-32);
 }
 .loading-screen strong {
   letter-spacing: 5px;
-  font-size: 17px;
+  font-size: var(--ch-text-18);
 }
 .loading-screen p {
   color: #a1af94;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
 }

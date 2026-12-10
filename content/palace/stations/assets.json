@@ -1,0 +1,279 @@
+{
+  "/images/stations/phong-khanh-tiet/panorama.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Independence_Palace_(36992717822).jpg",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Independence_Palace_(36992717822).jpg?width=3840",
+    "credit": "Terrazzo · CC BY 2.0 · 2017",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 3840,
+    "height": 2161,
+    "sha256": "73e1446ff683b09d6c6861986dde487e1cdb25320cb046443c5182f5d99f499d",
+    "note": "Local JPEG conversion; no upscaling"
+  },
+  "/images/stations/phong-khanh-tiet/m1-sanh-chinh.png": {
+    "source": "attachment:PhongKhanhTiet.pdf#page=2",
+    "credit": "Original question document / supplied illustration",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "d5fe6ee649505ecd44aa4763dbab1be1703d065b9eeffceee1384abf3406e95b",
+    "note": "Exact embedded original artwork; no generated replacement"
+  },
+  "/images/stations/phong-khanh-tiet/m1-sanh-chinh-answer.png": {
+    "source": "attachment:PhongKhanhTiet.pdf#page=2",
+    "credit": "Original question document / supplied illustration",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "c110535196363a771101131c918b22f26b223a244eeaa6c30501ed00b1349ad3",
+    "note": "Exact embedded original artwork; no generated replacement"
+  },
+  "/images/stations/phong-khanh-tiet/m3-den.png": {
+    "source": "attachment:local-clue-illustration",
+    "credit": "Culture Hunt",
+    "width": 400,
+    "height": 390,
+    "sha256": "55c3ae5e632732b1722c231db8d49d73dc39e17b678ccc185553aa37afd30c9e",
+    "note": "Single desk lamp illustration; the complete chandelier is revealed only after solving the rebus."
+  },
+  "/images/stations/phong-khanh-tiet/m3-chum-nho.svg": {
+    "source": "attachment:local-clue-illustration",
+    "credit": "Culture Hunt · Minh họa chùm nho",
+    "width": 400,
+    "height": 390,
+    "sha256": "05695f9d1b90aed938cf8e3eef09affae3d7a9873066f288610c244ebe9e1bb6"
+  },
+  "/images/stations/phong-khanh-tiet/m3-den-chum-pha-le.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Independence_Palace_(36992717822).jpg",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Independence_Palace_(36992717822).jpg?width=3840",
+    "credit": "Terrazzo · CC BY 2.0 · 2017",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 680,
+    "height": 460,
+    "sha256": "9469482bed3d2aa309bc89303d28de4f289d072240a24a3f2ff91695422d97d8",
+    "note": "Crystal chandelier detail cropped from the Reception Hall photograph · CC BY 2.0"
+  },
+  "/images/stations/phong-khanh-tiet/m4-viet-nam-quoc-to.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG?width=3840",
+    "credit": "Diego Delso, delso.photo · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 3840,
+    "height": 1875,
+    "sha256": "36baa654b2a3a09fad97440a449223deb472ef344c92f1fd6c950881a05b9c24",
+    "note": "Local JPEG conversion; no upscaling"
+  },
+  "/images/stations/phong-khanh-tiet/m4-van-lang-zoom.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG?width=3840",
+    "credit": "Diego Delso, delso.photo · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 450,
+    "height": 350,
+    "sha256": "2422c5ee15173a73703d65c46cb42aae1d2434789eefe8df23e7d1327cba709f",
+    "note": "Văn Lang inscription on the scroll below and right of the king, not the raised pen · CC BY-SA 3.0"
+  },
+  "/images/stations/phong-khanh-tiet/m4-crop-chu.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG?width=3840",
+    "credit": "Diego Delso, delso.photo · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 450,
+    "height": 350,
+    "sha256": "2422c5ee15173a73703d65c46cb42aae1d2434789eefe8df23e7d1327cba709f",
+    "note": "Inscription crop · CC BY-SA 3.0"
+  },
+  "/images/stations/phong-khanh-tiet/m4-crop-dau.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG?width=3840",
+    "credit": "Diego Delso, delso.photo · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 240,
+    "height": 285,
+    "sha256": "86954f4199f08a73840a23d92b0422544718036efe1e50413022b92d77fd6dd7",
+    "note": "Artist seal and signature crop · CC BY-SA 3.0"
+  },
+  "/images/stations/phong-khanh-tiet/m4-crop-khung.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG",
+    "download": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_11.JPG?width=3840",
+    "credit": "Diego Delso, delso.photo · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 650,
+    "height": 650,
+    "sha256": "edd6941d89e6e05aef1b4768d5de114b7fad702801b76657951fa10ebbd1cfd1",
+    "note": "Attendants crop · CC BY-SA 3.0"
+  },
+  "/images/stations/phong-noi-cac/panorama.jpg": {
+    "source": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+    "download": "https://dinhdoclap.gov.vn/wp-content/uploads/2025/12/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong-9976-16.jpg",
+    "credit": "Di tích Dinh Độc Lập",
+    "width": 2000,
+    "height": 1277,
+    "sha256": "372b301dba2017854c58aa1c68386cf9c529e6a8799d68de55c2683aa6db3498",
+    "note": "Local JPEG conversion; no upscaling"
+  },
+  "/images/stations/phong-noi-cac/m1-ban-hop-micro.jpg": {
+    "source": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+    "download": "https://dinhdoclap.gov.vn/wp-content/uploads/2025/12/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong-9976-16.jpg",
+    "credit": "Di tích Dinh Độc Lập",
+    "width": 2000,
+    "height": 1277,
+    "sha256": "372b301dba2017854c58aa1c68386cf9c529e6a8799d68de55c2683aa6db3498",
+    "note": "Local JPEG conversion; no upscaling"
+  },
+  "/images/stations/phong-noi-cac/m2-bo-cuc-phong.jpg": {
+    "source": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+    "download": "https://dinhdoclap.gov.vn/wp-content/uploads/2025/12/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong-9976-16.jpg",
+    "credit": "Di tích Dinh Độc Lập",
+    "width": 2000,
+    "height": 1277,
+    "sha256": "372b301dba2017854c58aa1c68386cf9c529e6a8799d68de55c2683aa6db3498",
+    "note": "Local JPEG conversion; no upscaling"
+  },
+  "/images/stations/phong-noi-cac/m3-ban-bau-duc.jpg": {
+    "source": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+    "download": "https://dinhdoclap.gov.vn/wp-content/uploads/2025/12/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong-9976-16.jpg",
+    "credit": "Di tích Dinh Độc Lập",
+    "width": 2000,
+    "height": 1277,
+    "sha256": "372b301dba2017854c58aa1c68386cf9c529e6a8799d68de55c2683aa6db3498",
+    "note": "Local JPEG conversion; no upscaling"
+  },
+  "/images/stations/phong-noi-cac/m1-ban-hop-10-micro-marked.jpg": {
+    "source": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+    "download": "https://dinhdoclap.gov.vn/wp-content/uploads/2025/12/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong-9976-16.jpg",
+    "credit": "Di tích Dinh Độc Lập",
+    "width": 2000,
+    "height": 1277,
+    "sha256": "e7491a3febf296f164268e85198f4ca1b708a18243375209e92c9529d1320e05",
+    "note": "Ten numbered microphone bases, hand-checked against this exact photograph"
+  },
+  "/images/stations/san-thuong/bell-xh40-original.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bell_XH-40.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bell_XH-40.jpg",
+    "credit": "U.S. Army · Public domain · XH-40, nguyên mẫu UH-1",
+    "width": 783,
+    "height": 600,
+    "sha256": "d8ab33a10ef02980dbe7c5c55fde70b13e9113fa3dde576f47de81bf6e0afd9b"
+  },
+  "/images/stations/san-thuong/card-1-1959-uh1.png": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 513,
+    "height": 202,
+    "sha256": "28bfe7df6a9bc994930c2ca983f061b2892f08ab3012050800f9e5ccca7437aa"
+  },
+  "/images/stations/san-thuong/card-2-1962-vietnam.png": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 2048,
+    "height": 1323,
+    "sha256": "f91b1e7292187d83c658d51946fef90a2b1f1cf65d0baf7ba3800c8464376ce6"
+  },
+  "/images/stations/san-thuong/card-3-1966-rooftop-panorama.png": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 960,
+    "height": 640,
+    "sha256": "a02a1300cebe671889ec3569251a8246eec7e8d0dd45da4d23e676e1afd366a6"
+  },
+  "/images/stations/san-thuong/card-4-1975-bomb-mark.png": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "1f3c03db3c05d75593945e533b84226762dbbe6747d39c2fc2cbfb59c9ae9e77"
+  },
+  "/images/stations/san-thuong/card-5-1975-tank.png": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 870,
+    "height": 582,
+    "sha256": "6e5310f318d3511f6327abdd15d7d69ee5bd539c143f31ff413c284813fc5fef"
+  },
+  "/images/stations/san-thuong/card-6-present-uh1.png": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 650,
+    "height": 452,
+    "sha256": "697b8652f387f0214f6fec4abb48b975521bb18fc0ae438507b7f99b43dd02e6"
+  },
+  "/images/stations/san-thuong/m1-nguyen-thanh-trung.jpg": {
+    "source": "https://nhandan.vn/special/AH-Nguyen-Thanh-Trung/",
+    "download": "https://nhandan.vn/special/AH-Nguyen-Thanh-Trung/assets/1TqIZ4NhiG/dat-22-4096x2621.jpg",
+    "credit": "Báo Nhân Dân · Chân dung phi công Nguyễn Thành Trung",
+    "width": 4096,
+    "height": 2621,
+    "sha256": "cf6120849595712108ac1b911c85d51c80329afea13855b8978c369c87a7bf77"
+  },
+  "/images/stations/tang-ham/m4-may-vo-tuyen-demo.jpg": {
+    "source": "https://kienthuc.net.vn/di-san/dia-dao-tru-an-cua-chop-bu-che-do-sai-gon-gio-the-nao-321866.html",
+    "download": "https://cdn.kienthuc.net.vn/images/fWldtoDiQgVBHgoZSUIZIYmhakxmMAJ_NXA1p5jGmXGGcQCG46u4g4g0i6ksMugViooH6gbycYqKt0abbMNJgtx8u0LGQA-UKyZQ-BVyOUL6mFstpo51cjIWlGmxIQTI-6MNmn02QPzpM7GW6Q5WvA/giai-ma-dia-dao-tru-an-bi-mat-trong-dinh-doc-lap-Hinh-11.jpg.avif",
+    "credit": "Kiến Thức · Phòng chứa đài phát vô tuyến, tầng hầm Dinh Độc Lập · Giữ nguyên watermark",
+    "width": 760,
+    "height": 506,
+    "sha256": "783c85eb7abe9c24f77dac7381004027b83353b6920138233245a39cfef2efba"
+  },
+  "/images/stations/tang-ham/panorama.webp": {
+    "src": "/images/palace/learning/bunker.webp",
+    "width": 2000,
+    "height": 1255,
+    "originalWidth": 2000,
+    "originalHeight": 1255,
+    "source": "https://dinhdoclap.gov.vn/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong/",
+    "download": "https://dinhdoclap.gov.vn/wp-content/uploads/2025/12/anh-dinh-doc-lap-noi-luu-giu-dau-an-sau-50-nam-giai-phong-9976-22.jpg",
+    "credit": "Di tích Dinh Độc Lập",
+    "sha256": "908141f67e07d2ee48870d6438ef25b37f784cc15d2667cf33541eae13af9451"
+  },
+  "/images/stations/san-thuong/card-1-1959-uh1.webp": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 513,
+    "height": 202,
+    "sha256": "30865b0ff5e7c528f3a2a19b2ed1b6dc1d4a1f504e7b106b8434e962f75eab57"
+  },
+  "/images/stations/san-thuong/card-2-1962-vietnam.webp": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 1280,
+    "height": 827,
+    "sha256": "e441a598c37ddf4b433af7a02e02b868ce679b42747588680342811e0bd41da6"
+  },
+  "/images/stations/san-thuong/card-3-1966-rooftop-panorama.webp": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 960,
+    "height": 640,
+    "sha256": "067602651664dd0bafa0fe68eaa1c17bde3664ff856bdb50898327147ea7d090"
+  },
+  "/images/stations/san-thuong/card-4-1975-bomb-mark.webp": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 1280,
+    "height": 1280,
+    "sha256": "4f7e4d1f1f1178a790cacc4f45cb239327a36ebf2130f9bb14ad0c55cb4ba596"
+  },
+  "/images/stations/san-thuong/card-5-1975-tank.webp": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 870,
+    "height": 582,
+    "sha256": "5432e3dc6743791b708a8fcb1d5d0352a94444ce4b8cdb9e76349b16d82a855b"
+  },
+  "/images/stations/san-thuong/card-6-present-uh1.webp": {
+    "source": "attachment:culture-hunt-codex-stations-4-5/assets",
+    "credit": "Tư liệu do người dùng cung cấp",
+    "note": "Ảnh hiện vật minh họa các mốc lịch sử; mốc thời gian trên thẻ không phải ngày chụp ảnh.",
+    "width": 650,
+    "height": 452,
+    "sha256": "a98fed8734808927348497849ed66f88df2a1078cb6cdc709d3b05c09fcd0e98"
+  }
+}

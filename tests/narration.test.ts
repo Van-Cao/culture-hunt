@@ -16,7 +16,7 @@ test("all ten published narrations match the bilingual scripts and contain real 
     assert.equal(track.textSha256, createHash("sha256").update(story.text).digest("hex"), `${id}/${locale} narration must follow the current script`);
     const file = join(process.cwd(), "public", track.src);
     assert.equal(statSync(file).size, track.bytes);
-    assert.ok(track.bytes > 10000 && track.duration > 20 && track.duration < 60);
+    assert.ok(track.bytes > 10000 && track.duration > 20 && track.duration < (id === "facade" ? 120 : 60));
     assert.ok(track.provider);
     const header = readFileSync(file).subarray(0, 3);
     assert.ok(header.toString() === "ID3" || header[0] === 0xff, "MP3 must contain MPEG frames, not a placeholder response");

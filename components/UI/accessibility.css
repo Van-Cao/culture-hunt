@@ -1,0 +1,69 @@
+/* Keep the hit area independent of an icon's visual size. Inline links in prose
+   are exempt; standalone links in the journey and task sheets are controls. */
+.culture-app :is(button, input:not([type="hidden"]), select, summary, [role="slider"]),
+.culture-app .zoom-viewport[role="button"],
+.culture-spotlight button {
+  min-inline-size: var(--ch-touch-target) !important;
+  min-block-size: var(--ch-touch-target) !important;
+}
+
+.culture-app :is(.palace-modal, .palace-experience, .source-directory) a[href] {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--ch-touch-target);
+  min-block-size: var(--ch-touch-target);
+}
+
+:is(.culture-app, .culture-spotlight)
+  :is(button, a[href], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--ch-focus-width) solid var(--ch-focus-ink) !important;
+  outline-offset: 2px;
+  box-shadow: var(--ch-focus-shadow);
+}
+
+.culture-app .game-dialog:focus-visible,
+.culture-app :is(.zoom-viewport, .terminal-slide-tile, .terminal-jigsaw button):focus-visible {
+  outline-offset: calc(-1 * var(--ch-focus-width));
+}
+
+.culture-app :is(.palace-front, .palace-modal, .palace-experience)
+  :is(button:disabled, button[aria-disabled="true"], input:disabled, select:disabled) {
+  opacity: 1 !important;
+  color: var(--ch-disabled-ink) !important;
+  background-color: var(--ch-disabled-surface) !important;
+  border-color: var(--ch-disabled-border) !important;
+}
+
+.culture-app :is(.pf-language, .learning-language, .mission-language, .sheet-task-buttons,
+  .pf-axis-row, .pf-event-move, .pf-weight-controls, .station-step-ticks, .station-hour-ticks,
+  .station-number-controls, .morse-keys, .morse-tools, .terminal-options, .terminal-dial-controls,
+  .terminal-sliding, .terminal-jigsaw, .terminal-digits, .zoom-image-toolbar, .journey-map-toolbar,
+  .journey-map-stops, .palace-recovery-actions) {
+  gap: var(--ch-space-8);
+}
+
+.culture-app .pf-redesign .pf-header small,
+.culture-app .palace-front .pf-kicker,
+.culture-app .palace-front .pf-section-label,
+.culture-app .terminal-meta {
+  letter-spacing: 0.06em;
+}
+
+.culture-app :is(.palace-front, .palace-learning, .checkpoint-story, .palace-capture)
+  :is(.pf-instruction, .station-prompt, .pf-hint, .sheet-action-hint, .learning-context, .checkpoint-story-transcript) {
+  font-size: var(--ch-text-16);
+  line-height: 1.5;
+}
+
+.culture-app .sheet-actions :is(.pf-primary, .palace-button) { font-size: var(--ch-text-16); }
+.culture-app .zoom-image-toolbar { flex-wrap: wrap; }
+.culture-app .zoom-image-toolbar .zoom-expand > span { flex-wrap: wrap; }
+.culture-app .terminal-digits > label { min-width: 0; }
+
+@media (max-width: 700px) {
+  .culture-app .pf-trackball-panel {
+    flex-wrap: wrap;
+  }
+
+  .culture-app .palace-journey-map .journey-map-toolbar { gap: var(--ch-space-8); }
+}

@@ -12,10 +12,10 @@ export default function PalaceRoomStudy({ checkpoint }: { checkpoint: Checkpoint
     <div className="palace-room-study">
       <div className="room-view-options" role="group" aria-label={t("Góc nhìn checkpoint", "Checkpoint views")}>
         <button type="button" aria-pressed={!model} onClick={() => setModel(false)}>
-          <Photo size={18} />{t("Ảnh thật", "Photo")}
+          <Photo aria-hidden="true" size={18} />{t("Ảnh thật", "Photo")}
         </button>
         <button type="button" aria-pressed={model} onClick={() => setModel(true)}>
-          <Box size={18} />{t("Tiểu cảnh 2.5D", "2.5D diorama")}
+          <Box aria-hidden="true" size={18} />{t("Tiểu cảnh 2.5D", "2.5D diorama")}
         </button>
       </div>
       <figure>

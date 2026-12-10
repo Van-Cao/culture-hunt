@@ -7,6 +7,7 @@ import { useAccount } from "./AccountProvider";
 import { useLanguage } from "./LanguageProvider";
 import type { Place } from "./game-data";
 import JourneyHeader from "./JourneyHeader";
+import { useSpotlightStep } from "./SpotlightGuide";
 import LandmarkModel from "@/components/atlas/LandmarkModels";
 import "@/components/palace/palace.css";
 import "@/components/palace/palace-map.css";
@@ -32,6 +33,14 @@ export default function CampusExperience({
   const mission = place.missions[selected];
   const done = selected < completed;
   const allComplete = completed === total;
+  useSpotlightStep({
+    id: allComplete ? "campus-complete" : "campus-checkpoint", number: allComplete ? 4 : 2, priority: 10,
+    target: allComplete ? '[data-spotlight="collection"]' : done ? '[data-spotlight="campus-continue"]' : '[data-spotlight="campus-begin"]',
+    title: allComplete ? t("Giữ lại dấu ấn của bạn", "Keep your discoveries") : t("Bắt đầu trạm đang mở", "Start your open checkpoint"),
+    description: allComplete ? t("Hành trình đại học đã hoàn thành. Mở Dấu ấn để xem huy hiệu và những câu chuyện đã lưu.", "Your campus journey is complete. Open Collection to revisit your badge and saved stories.") : t("Mỗi trạm có một câu chuyện và câu đố. Khám phá trạm đang mở để tiếp tục hành trình theo thứ tự.", "Each stop has a story and a question. Explore the open checkpoint to continue the journey in order."),
+    instruction: allComplete ? t("Chọn Dấu ấn để xem hộ chiếu", "Choose Collection to see your passport") : t("Bấm nút đang được làm sáng", "Choose the highlighted button"),
+    ...(allComplete ? { button: t("Đã hiểu", "Got it"), action: "finish" as const, finishOnTarget: true } : {}),
+  });
 
   return (
     <section className="palace-experience campus-experience" aria-label={t("Hành trình ĐH Khoa học Tự nhiên", "University of Science journey")}>
@@ -85,7 +94,7 @@ export default function CampusExperience({
           <div className="palace-game-next">
             <span>{allComplete ? <Trophy size={23} /> : <Flag size={23} />}</span>
             <p><strong>{allComplete ? t("Hành trình trọn vẹn!", "Journey complete!") : t("Mỗi khám phá, một dấu ấn.", "Every discovery leaves a mark.")}</strong>{allComplete ? place.badge : t("Theo những điểm dừng để mở câu chuyện của trường.", "Follow the stops to uncover the university’s story.")}</p>
-            <button onClick={() => allComplete ? onAchievement() : onOpenMission(completed)}>{allComplete ? t("Dấu ấn", "Reward") : t("Tiếp tục", "Continue")}<ArrowRight size={15} /></button>
+            <button data-spotlight="campus-continue" onClick={() => allComplete ? onAchievement() : onOpenMission(completed)}>{allComplete ? t("Dấu ấn", "Reward") : t("Tiếp tục", "Continue")}<ArrowRight size={15} /></button>
           </div>
           <p className="palace-map-disclaimer">{t("Sơ đồ hành trình tại cơ sở Nguyễn Văn Cừ; không dùng để chỉ đường trong khuôn viên.", "Journey diagram for the Nguyen Van Cu campus; not a campus navigation map.")}</p>
         </div>
@@ -103,7 +112,7 @@ export default function CampusExperience({
               <span><Zap size={14} />{done ? t("XP đã ghi nhận", "XP already earned") : "+150 XP"}</span>
               <span><BookOpen size={14} />{t("Câu chuyện & câu đố", "Story & quiz")}</span>
             </div>
-            <button className="palace-button" onClick={() => onOpenMission(selected)}>{done ? <BookOpen size={17} /> : <ScanLine size={17} />}{done ? t("Xem dấu ấn", "View discovery") : t("Khám phá điểm này", "Explore this checkpoint")}<ArrowRight size={16} /></button>
+            <button className="palace-button" data-spotlight="campus-begin" onClick={() => onOpenMission(selected)}>{done ? <BookOpen size={17} /> : <ScanLine size={17} />}{done ? t("Xem dấu ấn", "View discovery") : t("Khám phá điểm này", "Explore this checkpoint")}<ArrowRight size={16} /></button>
           </div>
         </aside>
       </div>

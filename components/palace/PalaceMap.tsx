@@ -1,192 +1,228 @@
 "use client";
-import { useEffect, useRef, useState, useId } from "react";
+
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
-import { Check, Compass, LockKeyhole, Minus, Plus, LocateFixed, Camera, Flag, Gem, Trophy, Sparkles } from "lucide-react";
-import { getCheckpoints, type CheckpointId } from "@/lib/palace/checkpoints";
+import { Check, Compass, LocateFixed, LockKeyhole, Map as MapIcon, Maximize2, Minimize2, Minus, Plus } from "lucide-react";
+import { checkpointIds, getCheckpoints, type CheckpointId } from "@/lib/palace/checkpoints";
 import { useLanguage } from "@/components/UI/LanguageProvider";
-import { Explorer, GardenTree, StageScenery } from "./PalaceScenery";
+import { Explorer } from "./PalaceScenery";
+import { PalaceDiorama } from "./PalaceDioramas";
+import PalaceLandscape from "./PalaceLandscape";
+import { cameraForScene, clampCamera, palaceRoutes, palaceScenes, palaceWorld, sceneVisibility } from "./palace-map-scenes";
 import "./palace-map.css";
+import "./palace-journey-map.css";
 
-// Stage positions illustrate the journey, rather than a measured floor plan.
-const positions: Record<CheckpointId, { x: number; y: number }> = {
-  facade: { x: 235, y: 710 }, reception: { x: 700, y: 625 },
-  cabinet: { x: 335, y: 435 }, rooftop: { x: 735, y: 320 }, bunker: { x: 430, y: 180 },
-};
-const routes = [
-  "M235 710C340 800 560 780 635 727S754 676 700 625",
-  "M700 625C570 613 465 651 441 586S200 556 230 491 288 472 335 435",
-  "M335 435C449 374 500 460 603 423S788 392 735 320",
-  "M735 320C651 301 597 338 585 278S486 271 430 180",
-];
-const trees = [[138, 310], [180, 267], [240, 210], [590, 155], [665, 157], [852, 278], [882, 329], [846, 520], [895, 570], [135, 540], [167, 577], [522, 529], [569, 561], [794, 742], [832, 706], [121, 691], [510, 813]];
-const island = "M109 239Q121 150 258 121L398 75Q486 43 578 89L839 172Q913 195 919 286L943 564Q958 682 840 768L641 844Q544 870 441 844L173 780Q74 753 74 660Z";
-
-export default function PalaceMap({ completed, recognized = [], available, selected, actor, journal = false, paused = false, onSelect }: {
+type Props = {
   completed: CheckpointId[]; recognized?: CheckpointId[]; available?: CheckpointId;
-  selected: CheckpointId; actor: CheckpointId; journal?: boolean; paused?: boolean; onSelect: (id: CheckpointId) => void;
-}) {
+  selected: CheckpointId; actor: CheckpointId; journal?: boolean; paused?: boolean;
+  onSelect: (id: CheckpointId) => void;
+};
+
+export default function PalaceMap({ completed, recognized = [], available, selected, actor, journal = false, paused = false, onSelect }: Props) {
   const { locale, t } = useLanguage();
   const checkpoints = getCheckpoints(locale);
+  const currentId = available ?? actor;
+  const currentIndex = checkpointIds.indexOf(currentId);
+  const [focusRequest, setFocusRequest] = useState<{ selection: CheckpointId; current: CheckpointId; id: CheckpointId } | null>(null);
+  const selectionId = completed.includes(selected) || recognized.includes(selected) || selected === currentId ? selected : currentId;
+  const focusId = focusRequest?.selection === selected && focusRequest.current === currentId ? focusRequest.id : selectionId;
+  const focusStop = checkpoints.find(cp => cp.id === focusId)!;
+  const previewId = !journal ? checkpointIds[currentIndex + 1] : undefined;
+  const preview = checkpoints.find(cp => cp.id === previewId);
   const [zoom, setZoom] = useState(1);
-  const [mapWidth, setMapWidth] = useState(1000);
+  const [overview, setOverview] = useState(false);
+  const [size, setSize] = useState({ width: 900, height: 500 });
+  const [fullscreen, setFullscreen] = useState(false);
+  const [canFullscreen, setCanFullscreen] = useState(false);
+  const atlas = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-  const previousActor = useRef(actor);
-  const previousScale = useRef(1);
-  const dragging = useRef<{ x: number; left: number; y: number; top: number } | null>(null);
+  const previousActor = useRef(currentId);
+  const cameraPosition = useRef({ x: 0, y: 0, scale: 1 });
+  const renderedCamera = useRef({ x: 0, y: 0 });
+  const dragging = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const reduced = useReducedMotion();
+  const camera = useAnimationControls();
   const walker = useAnimationControls();
   const uid = useId().replace(/:/g, "");
-  const pos = positions[actor], active = positions[selected];
-  // Maintain 44+ CSS pixel touch targets, even in the mobile overview.
-  const nodeScale = Math.max(1, 660 / Math.max(250, mapWidth * zoom));
-  const completedSet = new Set(completed);
-  const next = checkpoints.find(c => c.id === available);
+  const targetCamera = cameraForScene(focusId, size.width, size.height, zoom, overview);
+  const plaqueScale = 1 / targetCamera.scale;
+  const center = palaceScenes[focusId];
+
+  const moveCamera = useCallback((x: number, y: number, scale: number, smooth = true) => {
+    const target = clampCamera(x, y, scale, size.width, size.height);
+    cameraPosition.current = target;
+    if (smooth && !reduced) void camera.start({ ...target, transition: { duration: .85, ease: [.22, 1, .36, 1] } });
+    else camera.set(target);
+  }, [camera, reduced, size]);
+  const focusCheckpoint = useCallback((id: CheckpointId, showOverview = false) => {
+    const target = cameraForScene(id, size.width, size.height, zoom, showOverview);
+    moveCamera(target.x, target.y, target.scale);
+  }, [moveCamera, size, zoom]);
 
   useEffect(() => {
     const container = viewport.current;
     if (!container) return;
     const observer = new ResizeObserver(entries => {
-      const width = entries[0].contentRect.width;
-      if (width > 0) setMapWidth(width);
+      const { width, height } = entries[0].contentRect;
+      if (width > 0 && height > 0) setSize({ width, height });
+      setCanFullscreen(Boolean(document.fullscreenEnabled));
     });
     observer.observe(container);
-    return () => observer.disconnect();
+    const update = () => setFullscreen(document.fullscreenElement === atlas.current);
+    document.addEventListener("fullscreenchange", update);
+    return () => { observer.disconnect(); document.removeEventListener("fullscreenchange", update); };
   }, []);
   useEffect(() => {
-    const container = viewport.current;
-    if (container) container.scrollTo({
-      left: (active.x / 1000) * container.scrollWidth - container.clientWidth / 2,
-      top: ((active.y + 70) / 970) * container.scrollHeight - container.clientHeight / 2,
-      behavior: reduced ? "instant" : "smooth",
-    });
-  }, [active.x, active.y, zoom, reduced]);
+    if (!paused) focusCheckpoint(focusId, overview);
+  }, [focusCheckpoint, focusId, overview, paused]);
   useEffect(() => {
-    // Wait until the reward dialog closes so the player can see the walk.
     if (paused) return;
-    const ids = ["facade", "reception", "cabinet", "rooftop", "bunker"];
-    const oldIndex = ids.indexOf(previousActor.current), newIndex = ids.indexOf(actor);
-    const path = pathRefs.current[oldIndex];
-    const offsetX = -55 * nodeScale, offsetY = -62 * nodeScale;
-    if (!reduced && previousScale.current === nodeScale && newIndex === oldIndex + 1 && path) {
+    const oldIndex = checkpointIds.indexOf(previousActor.current), newIndex = checkpointIds.indexOf(currentId);
+    const path = pathRefs.current[oldIndex], point = palaceScenes[currentId];
+    if (!reduced && newIndex === oldIndex + 1 && path) {
       const length = path.getTotalLength();
-      const points = Array.from({ length: 45 }, (_, i) => path.getPointAtLength(length * i / 44));
-      void walker.start({ x: points.map(p => p.x + offsetX), y: points.map(p => p.y + offsetY), transition: { duration: 2.1, ease: "easeInOut" } });
-    } else walker.set({ x: pos.x + offsetX, y: pos.y + offsetY });
-    previousActor.current = actor;
-    previousScale.current = nodeScale;
+      const points = Array.from({ length: 50 }, (_, i) => path.getPointAtLength(length * i / 49));
+      void walker.start({ x: points.map(p => p.x - 100), y: points.map(p => p.y - 52), transition: { duration: 2.3, ease: "easeInOut" } });
+    } else walker.set({ x: point.x - 100, y: point.y + 98 });
+    previousActor.current = currentId;
     return () => walker.stop();
-  }, [actor, nodeScale, pos.x, pos.y, reduced, walker, paused]);
+  }, [currentId, paused, reduced, walker]);
 
-  return <div className={`palace-atlas palace-game-atlas ${journal ? "is-journal" : ""}`}>
-    <div className="palace-atlas-bar">
-      <span><Compass size={15} />{t("DINH ĐỘC LẬP", "INDEPENDENCE PALACE")}</span>
-      <span>{t("CHƯƠNG", "CHAPTER")} 01 <i /> {t("5 MÀN KHÁM PHÁ", "5 DISCOVERY STAGES")}</span>
+  function focusCurrent() {
+    setOverview(false);
+    setFocusRequest({ selection: selected, current: currentId, id: journal ? focusId : currentId });
+    focusCheckpoint(journal ? focusId : currentId);
+  }
+  async function chooseStop(id: CheckpointId) {
+    const reachable = completed.includes(id) || recognized.includes(id) || (!journal && id === available);
+    if (reachable) setFocusRequest(null);
+    // Checkpoint dialogs render outside the map's fullscreen element.
+    if (document.fullscreenElement === atlas.current) {
+      try { await document.exitFullscreen(); } catch { /* Selection still uses the existing navigation handler. */ }
+    }
+    onSelect(id);
+  }
+  function changeZoom(delta: number) {
+    setOverview(false);
+    setZoom(z => Math.max(.7, Math.min(1.8, +(z + delta).toFixed(1))));
+  }
+
+  return <div ref={atlas} className={`palace-atlas palace-game-atlas palace-responsive-atlas palace-journey-map ${journal ? "is-journal" : ""}`}>
+    <div className="journey-map-header">
+      <span><Compass aria-hidden="true" size={16} />{t("DINH ĐỘC LẬP", "INDEPENDENCE PALACE")}</span>
+      <span><span className="journey-map-header-label">{t("HÀNH TRÌNH DI SẢN", "HERITAGE JOURNEY")}</span><b>{completed.length} / 5</b></span>
     </div>
-    <div className="palace-game-hud">
-      <div className="palace-game-hud-title"><span><Flag size={17} /></span><div>
-        <small>{journal ? t("NHẬT KÝ KHÁM PHÁ", "YOUR DISCOVERY JOURNAL") : t("HÀNH TRÌNH CỦA BẠN", "YOUR ADVENTURE")}</small>
-        <strong>{journal ? t("Những miền đã mở", "Places you unlocked") : completed.length === 5 ? t("Dinh đã được giải mã!", "The Palace is decoded!") : t("Đánh thức những câu chuyện", "Bring the stories to life")}</strong>
-      </div></div>
-      <div className="palace-game-gems" aria-label={`${completed.length} / 5 ${t("màn hoàn thành", "stages completed")}`}>
-        <span aria-hidden="true">{checkpoints.map(cp => <Gem key={cp.id} size={15} className={completedSet.has(cp.id) ? "gem-earned" : ""} />)}</span>
-        <strong>{completed.length}<small> / 5</small></strong>
-      </div>
-    </div>
-    <div className="palace-map-viewport" ref={viewport}
+    <div className="journey-map-viewport" ref={viewport} tabIndex={0} role="region"
+      aria-label={t("Bản đồ khám phá. Phím mũi tên để kéo; cộng, trừ để thu phóng; Home về trạm hiện tại.", "Discovery map. Arrow keys to pan; plus and minus to zoom; Home for the current stop.")}
+      style={{ touchAction: overview ? "pan-y" : "none" }}
+      onKeyDown={event => {
+        if (event.target !== event.currentTarget) return;
+        const steps: Record<string, [number, number]> = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] };
+        if (steps[event.key]) {
+          event.preventDefault();
+          const [dx, dy] = steps[event.key], pos = cameraPosition.current;
+          moveCamera(pos.x + dx, pos.y + dy, pos.scale);
+        } else if (["+", "=", "-", "Home"].includes(event.key)) {
+          event.preventDefault();
+          if (event.key === "Home") focusCurrent(); else changeZoom(event.key === "-" ? -.1 : .1);
+        }
+      }}
       onPointerDown={event => {
-        if (event.pointerType !== "mouse" || (event.target as Element).closest("button")) return;
-        dragging.current = { x: event.clientX, y: event.clientY, left: event.currentTarget.scrollLeft, top: event.currentTarget.scrollTop };
+        if (event.button !== 0 || (event.target as Element).closest("button, a, [role=button]")) return;
+        camera.stop();
+        dragging.current = { x: event.clientX, y: event.clientY, left: renderedCamera.current.x, top: renderedCamera.current.y };
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
       onPointerMove={event => {
-        if (!dragging.current) return;
-        event.currentTarget.scrollLeft = dragging.current.left - event.clientX + dragging.current.x;
-        event.currentTarget.scrollTop = dragging.current.top - event.clientY + dragging.current.y;
-      }} onPointerUp={() => { dragging.current = null; }} onPointerCancel={() => { dragging.current = null; }}>
-      <svg viewBox="0 -70 1000 970" className="palace-map-svg" style={{ width: `${zoom * 100}%`, minWidth: 0 }} role="group" aria-label={t("Bản đồ hành trình Dinh Độc Lập, 5 checkpoint", "Independence Palace journey map, five checkpoints")}>
+        const drag = dragging.current;
+        if (drag) moveCamera(drag.left + event.clientX - drag.x, drag.top + event.clientY - drag.y, cameraPosition.current.scale, false);
+      }}
+      onPointerUp={() => { dragging.current = null; }} onPointerCancel={() => { dragging.current = null; }} onLostPointerCapture={() => { dragging.current = null; }}>
+      <svg viewBox={`0 0 ${size.width} ${size.height}`} className="journey-world-svg" role="group" aria-label={t("Năm trạm Dinh Độc Lập trong sương khám phá", "Five Palace stops in the discovery mist")}>
         <defs>
-          <radialGradient id={`${uid}-world`} cx="48%" cy="40%" r="68%"><stop stopColor="#699176" /><stop offset="1" stopColor="#234f45" /></radialGradient>
-          <linearGradient id={`${uid}-grass`} x2=".7" y2="1"><stop stopColor="#c0cd9d" /><stop offset=".5" stopColor="#9ab986" /><stop offset="1" stopColor="#7c9e70" /></linearGradient>
-          <linearGradient id={`${uid}-stone`} x2="0" y2="1"><stop stopColor="#b0a67b" /><stop offset="1" stopColor="#6f7756" /></linearGradient>
-          <linearGradient id={`${uid}-road`} x2="0" y2="1"><stop stopColor="#f2d588" /><stop offset="1" stopColor="#bd9254" /></linearGradient>
-          <radialGradient id={`${uid}-halo`}><stop stopColor="#fff0a5" stopOpacity=".75" /><stop offset="1" stopColor="#fff0a5" stopOpacity="0" /></radialGradient>
-          <filter id={`${uid}-shadow`} x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="13" floodColor="#123a32" floodOpacity=".35" /></filter>
-          <pattern id={`${uid}-grain`} width="43" height="37" patternUnits="userSpaceOnUse"><path d="M5 8l3-4m18 21 2-5m8-8 2-3" stroke="#f5efb8" strokeWidth="1.2" opacity=".18" /></pattern>
+          <radialGradient id={`${uid}-reveal`}><stop offset=".55" stopColor="#000" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
+          <radialGradient id={`${uid}-beacon`}><stop stopColor="#ffe4a1" stopOpacity=".65" /><stop offset="1" stopColor="#ffe4a1" stopOpacity="0" /></radialGradient>
+          <filter id={`${uid}-mist-grain`}><feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="2" seed="8" /><feColorMatrix type="saturate" values="0" /></filter>
+          <mask id={`${uid}-fog`} maskUnits="userSpaceOnUse" x={palaceWorld.left} y={palaceWorld.top} width={palaceWorld.width} height={palaceWorld.height}>
+            <rect x={palaceWorld.left} y={palaceWorld.top} width={palaceWorld.width} height={palaceWorld.height} fill="#fff" />
+            {completed.map(id => <ellipse key={id} cx={palaceScenes[id].x} cy={palaceScenes[id].y - 15} rx="400" ry="335" fill={`url(#${uid}-reveal)`} />)}
+            {previewId && <ellipse cx={palaceScenes[previewId].x} cy={palaceScenes[previewId].y - 15} rx="370" ry="330" fill={`url(#${uid}-reveal)`} opacity=".38" />}
+            <motion.ellipse initial={false} animate={{ cx: center.x, cy: center.y - 15 }} transition={{ duration: reduced ? 0 : 1.1 }} rx="470" ry="405" fill={`url(#${uid}-reveal)`} />
+          </mask>
         </defs>
-        <g aria-hidden="true">
-          <rect y="-70" width="1000" height="970" fill={`url(#${uid}-world)`} />
-          <ellipse cx="520" cy="808" rx="409" ry="68" fill="#153e3640" />
-          <g filter={`url(#${uid}-shadow)`}>
-            <path d={island} transform="translate(0 24)" fill="#5b7053" stroke="#456549" strokeWidth="3" />
-            <path d={island} transform="translate(0 12)" fill={`url(#${uid}-stone)`} />
-            <path d={island} fill={`url(#${uid}-grass)`} stroke="#d6d6a4" strokeWidth="3" />
-            <path d={island} fill={`url(#${uid}-grain)`} />
+        <motion.g initial={false} animate={camera} style={{ originX: 0, originY: 0, transformBox: "view-box" }} onUpdate={latest => {
+          if (typeof latest.x === "number" && typeof latest.y === "number") renderedCamera.current = { x: latest.x, y: latest.y };
+        }}>
+          <PalaceLandscape uid={uid} />
+          {palaceRoutes.map((route, index) => <g key={route} aria-hidden="true">
+            <path d={route} stroke="#6c865348" strokeWidth="40" fill="none" transform="translate(0 5)" />
+            <path ref={el => { pathRefs.current[index] = el; }} d={route} fill="none" stroke={completed.includes(checkpointIds[index]) ? "#e6cf99" : "#c8c9a4"} strokeWidth="29" strokeLinecap="round" />
+            <path d={route} fill="none" stroke="#f8efd3" strokeWidth="2" strokeDasharray="2 13" />
+            {index === currentIndex && !journal && <path d={route} className="journey-route-flow" fill="none" stroke="#d6b86c" strokeWidth="5" strokeDasharray="3 15" strokeLinecap="round" />}
+          </g>)}
+          {[...checkpoints].sort((a, b) => palaceScenes[a.id].y - palaceScenes[b.id].y).map(cp => {
+            const scene = palaceScenes[cp.id], visibility = sceneVisibility(cp.id, currentId, completed, journal);
+            const accessible = completed.includes(cp.id) || recognized.includes(cp.id) || (!journal && cp.id === currentId);
+            return <g key={cp.id} transform={`translate(${scene.x} ${scene.y})`} data-scene={cp.id} data-visibility={visibility}
+              className={`journey-scene scene-${visibility} ${cp.id === focusId ? "scene-focused" : ""}`}>
+              {cp.id === focusId && <ellipse cy="55" rx="340" ry="220" fill={`url(#${uid}-beacon)`} aria-hidden="true" />}
+              <g className="journey-scene-model" role={accessible ? "button" : undefined} tabIndex={accessible ? 0 : undefined}
+                aria-label={accessible ? `${cp.name} · ${t("Chọn trạm", "Select stop")}` : undefined}
+                aria-hidden={!accessible || undefined}
+                onClick={accessible ? () => chooseStop(cp.id) : undefined}
+                onKeyDown={accessible ? event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); chooseStop(cp.id); } } : undefined}>
+                <PalaceDiorama id={cp.id} />
+              </g>
+            </g>;
+          })}
+          <g className="journey-fog" mask={`url(#${uid}-fog)`} aria-hidden="true" pointerEvents="none">
+            <rect x={palaceWorld.left} y={palaceWorld.top} width={palaceWorld.width} height={palaceWorld.height} fill="#e2e9dc" opacity=".96" />
+            <rect x={palaceWorld.left} y={palaceWorld.top} width={palaceWorld.width} height={palaceWorld.height} filter={`url(#${uid}-mist-grain)`} opacity=".12" />
           </g>
-          <path d="M143 384Q188 344 231 377T285 416Q253 450 198 433T143 384Z" fill="#719f90" stroke="#c4cbaa" strokeWidth="7" />
-          <path d="M163 389Q197 367 224 390M189 410Q218 422 244 409" stroke="#b5d7bc" strokeWidth="2" fill="none" />
-          <path d="M739 483Q784 446 822 470T846 510Q810 544 762 527T739 483Z" fill="#719f90" stroke="#c4cbaa" strokeWidth="7" />
-          <path d="M774 485Q802 472 821 490M776 513L805 516" stroke="#b5d7bc" strokeWidth="2" fill="none" />
-          <path d="M284 249Q365 210 478 251M160 657Q218 634 283 666M631 820L744 776" stroke="#d4d7af" strokeWidth="7" fill="none" opacity=".6" />
-          {trees.map(([x, y], i) => <GardenTree key={i} x={x} y={y} small={i % 3 === 0} />)}
-          {[[200, 340], [604, 494], [828, 634], [350, 796], [544, 190]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><ellipse rx="18" ry="7" fill="#658858" />{[-9, 0, 9].map(v => <circle key={v} cx={v} cy="-5" r="3" fill={i % 2 ? "#ead29a" : "#e4bdac"} />)}</g>)}
-          <g opacity=".5" fill="none" stroke="#e8ecd1" strokeWidth="2" strokeLinecap="round"><path d="M106 103q7-8 14 0 7-8 14 0M818 92q5-6 10 0 5-6 10 0M866 110q5-6 10 0 5-6 10 0" /></g>
-        </g>
-        {routes.map((route, index) => {
-          const lit = completedSet.has(checkpoints[index + 1].id);
-          const open = !journal && completedSet.has(checkpoints[index].id);
-          return <g key={route} aria-hidden="true" className={`palace-game-road ${lit ? "is-lit" : ""}`}>
-            <path d={route} fill="none" stroke="#3b65444d" strokeWidth="30" transform="translate(0 5)" strokeLinecap="round" />
-            <path d={route} fill="none" stroke={lit || open ? "#ad915b" : "#819477"} strokeWidth="25" strokeLinecap="round" />
-            <path ref={el => { pathRefs.current[index] = el; }} d={route} fill="none" stroke={lit || open ? `url(#${uid}-road)` : "#bdc7a4"} strokeWidth="19" strokeLinecap="round" />
-            <path d={route} fill="none" stroke={lit || open ? "#fff2c2" : "#e2e6cb"} opacity={lit || open ? .9 : .6} strokeWidth="3" strokeDasharray="1 14" strokeLinecap="round" className={open && !lit ? "palace-route-current" : ""} />
-          </g>;
-        })}
-        {checkpoints.map((cp, index) => {
-          const { x, y } = positions[cp.id];
-          const done = completedSet.has(cp.id), identified = recognized.includes(cp.id);
-          const locked = !done && (journal || (!identified && cp.id !== available));
-          return <g key={cp.id} className={`palace-game-stage ${done ? "palace-node-lit" : ""} ${locked ? "stage-locked" : "stage-open"}`}>
-            <g transform={`translate(${x} ${y - 85})`} aria-hidden="true" className="palace-stage-scenery">
-              {done && <ellipse cy="-20" rx="160" ry="100" fill={`url(#${uid}-halo)`} />}
-              <StageScenery id={cp.id} />
-              {locked && <g className="palace-stage-mist" fill="#dde4cd" opacity=".27"><ellipse cx="-18" cy="-20" rx="101" ry="17" /><ellipse cx="43" cy="-48" rx="60" ry="14" /></g>}
-              {done && <g className="palace-stage-sparkles" fill="#fff3bc"><path d="M-88-116l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" /><path d="M84-68l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" /></g>}
-            </g>
-            <g transform={`translate(${x} ${y}) scale(${nodeScale})`}>
-              {done && <ellipse cy="9" rx="47" ry="23" fill="#e8cf7b55" />}
-              {cp.id === available && !done && !journal && <ellipse className="palace-node-pulse" cy="8" rx="46" ry="29" fill="none" stroke="#fff0ae" strokeWidth="2" />}
-              <foreignObject className="palace-node-hit-area" x="-93" y="-37" width="186" height="160">
-                <div className={`palace-map-node ${done ? "is-complete" : locked ? "is-locked" : "is-available"} ${selected === cp.id ? "is-selected" : ""}`}>
-                  <button type="button" onClick={() => onSelect(cp.id)} aria-label={`${index + 1}. ${cp.name} · ${done ? t("Đã khai mở", "Completed") : locked ? t("Chưa mở", "Locked") : t("Khám phá", "Explore")}`} aria-pressed={selected === cp.id} aria-disabled={locked}>
-                    <span className="palace-stage-number">{done ? <Check size={26} strokeWidth={3} /> : identified ? <Camera size={25} /> : String(index + 1).padStart(2, "0")}</span>
-                    {locked && <LockKeyhole className="palace-stage-lock" size={17} />}
-                  </button>
-                  <span>{cp.name}</span>
-                  <small>{done ? <><Gem size={10} />{t("ĐÃ KHAI MỞ", "DISCOVERED")}</> : locked ? <><LockKeyhole size={9} />{t("CHƯA MỞ", "LOCKED")}</> : <><Flag size={10} />{t("CHƠI MÀN NÀY", "PLAY THIS STAGE")}</>}</small>
-                </div>
+          {checkpoints.map((cp, index) => {
+            const visibility = sceneVisibility(cp.id, currentId, completed, journal);
+            if (visibility === "hidden") return null;
+            const scene = palaceScenes[cp.id], done = completed.includes(cp.id), isPreview = visibility === "preview";
+            if (isPreview && !overview) return null;
+            const scale = overview ? 1.15 : plaqueScale;
+            return <g key={cp.id} transform={`translate(${scene.x} ${scene.y + 195}) scale(${scale})`} className={`journey-plaque-anchor ${isPreview ? "is-preview" : ""}`}>
+              {!isPreview && cp.id === currentId && !journal && <ellipse className="journey-beacon" cy="-34" rx="33" ry="12" fill="none" stroke="#c29b4d" strokeWidth="2" />}
+              <path d="M0-27V-6" stroke="#b49a63" strokeWidth="2" aria-hidden="true" />
+              <foreignObject x="-125" y="-5" width="250" height="78">
+                <button type="button" className={`journey-stop-plaque ${done ? "is-done" : isPreview ? "is-locked" : "is-current"}`}
+                  onClick={() => chooseStop(cp.id)} data-spotlight={cp.id === available ? "checkpoint-next" : undefined}
+                  aria-disabled={isPreview || undefined} aria-pressed={cp.id === focusId}>
+                  <span className="journey-stop-number">{done ? <Check aria-hidden="true" size={19} /> : isPreview ? <LockKeyhole aria-hidden="true" size={17} /> : String(index + 1).padStart(2, "0")}</span>
+                  <span><small>{done ? t("ĐÃ KHÁM PHÁ", "DISCOVERED") : isPreview ? t("PHÍA TRƯỚC · CHƯA MỞ", "AHEAD · LOCKED") : t("BẠN ĐANG Ở ĐÂY", "YOU ARE HERE")}</small><strong>{cp.name}</strong></span>
+                </button>
               </foreignObject>
-              {cp.id === available && !done && !journal && <g className="palace-stage-flag" transform="translate(39 -30)" aria-hidden="true"><path d="M0 15V-36" stroke="#f9e9bc" strokeWidth="2" /><path d="M0-36H32L25-25 32-14H0Z" fill="#b96145" stroke="#f8d29b" strokeWidth="1" /><path d="M9-30L17-25 9-20Z" fill="#fff1d1" /></g>}
-            </g>
-          </g>;
-        })}
-        {!journal && <motion.g initial={{ x: pos.x - 55 * nodeScale, y: pos.y - 62 * nodeScale }} animate={walker} aria-hidden="true" className="palace-explorer"><g transform={`scale(${nodeScale * 1.08})`}><Explorer /></g></motion.g>}
-        <g aria-hidden="true" transform="translate(865 805)" fill="none" stroke="#eee4b7"><circle r="29" opacity=".4" /><path d="M0-20L5 0 0 20-5 0Z" fill="#eee4b7" opacity=".8" /><path d="M-20 0H20" opacity=".4" /><text y="-38" textAnchor="middle" fill="#eee4b7" stroke="none" fontSize="13" fontFamily="serif">N</text></g>
+            </g>;
+          })}
+          {!journal && <motion.g initial={{ x: palaceScenes[currentId].x - 100, y: palaceScenes[currentId].y + 98 }} animate={walker} className="palace-explorer" aria-hidden="true"><g transform="scale(.8)"><Explorer /></g></motion.g>}
+        </motion.g>
       </svg>
-    </div>
-    <div className="palace-game-next">
-      <span>{completed.length === 5 ? <Trophy size={18} /> : <Sparkles size={18} />}</span>
-      <p>{journal ? t("Chạm vào điểm sáng để xem lại dấu ấn.", "Tap a bright stage to revisit your discovery.") : next ? <>{t("Màn tiếp theo", "Next stage")} <strong>{String(checkpoints.indexOf(next) + 1).padStart(2, "0")} · {next.name}</strong></> : t("Bạn đã khai mở trọn vẹn hành trình.", "You have unlocked the entire journey.")}</p>
-      {!journal && next && <button onClick={() => onSelect(next.id)} aria-label={`${t("Chơi màn", "Play stage")} ${next.name}`}>{t("Chơi", "Play")} <Flag size={13} /></button>}
-    </div>
-    <div className="palace-map-controls">
-      <span>{t("Kéo để khám phá", "Drag to explore")} <b>· {Math.round(zoom * 100)}%</b></span>
-      <div>
-        <button onClick={() => setZoom(z => Math.max(1, +(z - .2).toFixed(1)))} aria-label={t("Thu nhỏ bản đồ", "Zoom out map")} disabled={zoom <= 1}><Minus size={17} /></button>
-        <button onClick={() => { setZoom(1); viewport.current?.scrollTo({ left: 0, top: 0, behavior: reduced ? "instant" : "smooth" }); }} aria-label={t("Về điểm đang chọn", "Center selected checkpoint")}><LocateFixed size={18} /></button>
-        <button onClick={() => setZoom(z => Math.min(2.4, +(z + .2).toFixed(1)))} aria-label={t("Phóng to bản đồ", "Zoom in map")} disabled={zoom >= 2.4}><Plus size={17} /></button>
+      <div className="journey-map-location" aria-live="polite"><span>{overview ? t("TOÀN CẢNH HÀNH TRÌNH", "JOURNEY OVERVIEW") : `${t("TRẠM", "STOP")} ${String(checkpointIds.indexOf(focusId) + 1).padStart(2, "0")} / 05`}</span><strong>{overview ? t("Những miền đang chờ mở", "Places waiting to unfold") : focusStop.name}</strong></div>
+      {!overview && preview && <div className="journey-mist-hint"><span className="journey-mist-dot" />{t("Trong màn sương", "In the mist")}<strong>{preview.name}</strong><LockKeyhole aria-hidden="true" size={12} /></div>}
+      <div className="journey-compass" aria-hidden="true"><span>N</span><Compass aria-hidden="true" size={26} /></div>
+      <div className="journey-map-toolbar" role="group" aria-label={t("Điều khiển bản đồ", "Map controls")}>
+        <button type="button" onClick={() => setOverview(v => !v)} aria-pressed={overview} aria-label={t("Xem toàn cảnh hành trình", "View journey overview")} title={t("Toàn cảnh", "Overview")}><MapIcon aria-hidden="true" size={18} /></button>
+        <button type="button" onClick={focusCurrent} aria-label={t("Tập trung trạm hiện tại", "Focus current checkpoint")} title={t("Về trạm hiện tại", "Current stop")}><LocateFixed aria-hidden="true" size={18} /></button>
+        <span />
+        <button type="button" onClick={() => changeZoom(-.1)} disabled={!overview && zoom <= .7} aria-label={t("Thu nhỏ bản đồ", "Zoom out map")}><Minus aria-hidden="true" size={18} /></button>
+        <button type="button" onClick={() => changeZoom(.1)} disabled={!overview && zoom >= 1.8} aria-label={t("Phóng to bản đồ", "Zoom in map")}><Plus aria-hidden="true" size={18} /></button>
+        {canFullscreen && <button type="button" onClick={async () => { try { if (document.fullscreenElement === atlas.current) await document.exitFullscreen(); else await atlas.current?.requestFullscreen(); } catch { /* Browser fullscreen can be unavailable in embedded contexts. */ } }} aria-label={fullscreen ? t("Thoát toàn màn hình", "Exit fullscreen") : t("Mở bản đồ toàn màn hình", "Open map fullscreen")} title={t("Toàn màn hình", "Fullscreen")}>{fullscreen ? <Minimize2 aria-hidden="true" size={17} /> : <Maximize2 aria-hidden="true" size={17} />}</button>}
       </div>
+      <span className="journey-pan-hint">{t("Kéo để khám phá", "Drag to explore")} <b>{overview ? t("Toàn cảnh", "Overview") : `${Math.round(zoom * 100)}%`}</b></span>
     </div>
-    <p className="palace-map-disclaimer">{t("Bản đồ minh họa cho trò chơi · Các tiểu cảnh được sắp xếp theo hành trình, không dùng chỉ đường thực địa.", "Illustrative game map · Dioramas are arranged for the journey, not physical navigation.")}</p>
+    <div className="journey-map-footer">
+      <nav className="journey-map-stops" aria-label={t("Năm trạm hành trình", "Five journey stops")}>
+        {checkpoints.map((cp, i) => {
+          const done = completed.includes(cp.id), locked = !done && (journal || (!recognized.includes(cp.id) && cp.id !== available));
+          return <button type="button" key={cp.id} className={`${done ? "is-done" : ""} ${cp.id === currentId && !journal ? "is-current" : ""}`} aria-label={`${String(i + 1).padStart(2, "0")} · ${cp.name}${locked ? ` · ${t("Chưa mở", "Locked")}` : ""}`} title={cp.name} aria-current={cp.id === currentId && !journal ? "step" : undefined} aria-disabled={locked} onClick={() => chooseStop(cp.id)}>{done ? <Check aria-hidden="true" size={16} /> : locked ? <LockKeyhole aria-hidden="true" size={14} /> : String(i + 1).padStart(2, "0")}</button>;
+        })}
+      </nav>
+      {(journal || !available) && <span className="journey-map-finished">{journal ? t("Chọn một dấu ấn để xem lại", "Choose a discovery to revisit") : t("Hành trình đã trọn vẹn", "Journey complete")}</span>}
+    </div>
   </div>;
 }

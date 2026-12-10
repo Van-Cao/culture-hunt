@@ -1,0 +1,93 @@
+.sheet-action-footer {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 10px clamp(14px, 3vw, 28px) calc(10px + env(safe-area-inset-bottom));
+  background: var(--pf-paper, #f8f6ee);
+  border-top: 1px solid var(--pf-line, #d4d8c9);
+  box-shadow: 0 -6px 18px #263a2310;
+  z-index: var(--ch-z-raised);
+}
+.sheet-action-footer:empty { display: none; }
+.sheet-actions {
+  display: grid;
+  gap: var(--ch-space-8);
+  min-width: 0;
+  width: min(100%, 680px);
+  margin-inline: auto;
+}
+.culture-app .sheet-actions .pf-primary,
+.culture-app .sheet-actions .palace-button { width: 100%; min-height: 44px; margin: 0; white-space: normal; }
+.culture-app .sheet-action-hint { color: #435d49; font-size: var(--ch-text-14); line-height: 1.4; }
+.culture-app .sheet-task-progress { gap: 8px; }
+.sheet-task-progress > span { font: 650 var(--ch-text-14)/1.4 system-ui, sans-serif; white-space: nowrap; }
+.sheet-task-buttons { display: flex; justify-content: end; gap: var(--ch-space-8); }
+.culture-app .sheet-task-buttons button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #b9c3ae;
+  border-radius: 8px;
+  background: #faf8ef;
+  color: #234334;
+}
+.culture-app .sheet-task-buttons button[aria-current="step"] {
+  background: #234334;
+  border-color: #234334;
+  color: #fffbed;
+}
+.culture-app .sheet-action-footer :is(.station-options, .terminal-options, .pf-materials) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ch-space-8);
+  margin: 0;
+}
+.culture-app .sheet-action-footer :is(.station-options, .terminal-options, .pf-materials) > button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: var(--ch-text-12);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.culture-app .sheet-action-footer .pf-material svg { width: 33px; height: 33px; }
+.culture-app .station-checkpoint.station-checkpoint .sheet-action-footer .terminal-digits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--ch-space-8);
+  margin: 0;
+}
+.culture-app .station-checkpoint.station-checkpoint .sheet-action-footer .terminal-digits input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+}
+
+.culture-app .game-dialog.minigame-action-sheet:is(.palace-dialog-facade, .palace-dialog-station, .palace-dialog-quiz) {
+  --sheet-height: min(950px, calc(100dvh - 48px));
+  height: var(--sheet-height);
+  min-height: var(--sheet-height);
+  max-height: var(--sheet-height);
+}
+.minigame-action-sheet :is(.pf-scroll-region, .learning-layout) {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 12px;
+}
+.minigame-action-sheet .pf-game-view {
+  min-width: 0;
+  min-height: 100%;
+  align-content: safe center;
+}
+
+@media (max-width: 700px) {
+  .culture-app .dialog-backdrop:has(> .minigame-action-sheet) { padding: 0; }
+  .culture-app .game-dialog.minigame-action-sheet:is(.palace-dialog-facade, .palace-dialog-station, .palace-dialog-quiz) {
+    --sheet-height: 100dvh;
+    width: 100%;
+    border-radius: 0;
+  }
+  .culture-app .game-dialog.minigame-action-sheet :is(.pf-header, .learning-header) { min-height: 58px; padding-block: 7px; }
+  .culture-app .game-dialog.minigame-action-sheet .sheet-task-progress { padding-block: 4px; }
+  .culture-app .game-dialog.minigame-action-sheet .pf-game-title { min-height: 42px; padding-block: 3px; }
+}

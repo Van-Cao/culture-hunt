@@ -7,14 +7,14 @@
   --green: #c1f17d;
   --gold: #e9b24b;
   --ink: #163d42;
-  --muted: #62726e;
+  --muted: var(--ch-muted-ink);
   --border: #dde2d8;
   --paper: #fff;
   --bg: #f6f5ef;
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font-size: 14px;
+  font-size: var(--ch-text-16);
   line-height: 1.6;
   color-scheme: light;
 }
@@ -71,11 +71,6 @@
   line-height: 1.25;
   letter-spacing: -0.6px;
 }
-.culture-app button:focus-visible,
-.culture-app a:focus-visible {
-  outline: 3px solid #17a1bd;
-  outline-offset: 4px;
-}
 .muted {
   color: var(--muted);
 }
@@ -86,7 +81,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1.4px;
   line-height: 1.6;
   font-weight: 650;
@@ -113,9 +108,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--ch-space-12);
   border-radius: 13px;
-  font-size: 13px;
+  font-size: var(--ch-text-14);
   font-weight: 600;
   transition:
     background 0.2s,
@@ -147,9 +142,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: var(--ch-space-8);
   padding: 5px 0 !important;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   font-weight: 500;
   color: var(--accent) !important;
 }
@@ -212,7 +207,7 @@
   );
 }
 .game-brand > span:last-child {
-  font-size: 18px;
+  font-size: var(--ch-text-18);
   font-weight: 750;
   letter-spacing: -0.6px;
   line-height: 1.1;
@@ -236,7 +231,7 @@
   height: 36px;
   min-width: 33px;
   padding: 4px;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   font-weight: 500;
   border-radius: 8px;
   opacity: 0.65;
@@ -273,7 +268,7 @@
 .app-top-actions {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: var(--ch-space-16);
 }
 .app-top-actions .icon-button {
   background: #ffffff0b !important;
@@ -289,7 +284,7 @@
   border: 1px solid #c0e2ee80 !important;
   background: #ffffff13 !important;
   color: #effbff !important;
-  font-size: 17px;
+  font-size: var(--ch-text-18);
   font-weight: 600;
 }
 .home-top {
@@ -309,7 +304,7 @@
   gap: 40px;
 }
 .welcome-eyebrow {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   color: #b8d7e6;
   display: flex;
   align-items: center;
@@ -320,7 +315,7 @@
 }
 .home-welcome h1 {
   font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
-  font-size: 43px;
+  font-size: var(--ch-text-32);
   letter-spacing: -1.1px;
   font-weight: 400;
   margin-top: 11px;
@@ -335,7 +330,7 @@
   align-items: center;
   gap: 5px;
   color: #b7d4e0;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   margin-top: 16px;
 }
 .welcome-city > span {
@@ -368,7 +363,7 @@
 }
 .xp-level > span {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
 }
 .xp-detail {
   flex: 1;
@@ -381,14 +376,14 @@
   gap: 8px;
 }
 .xp-detail strong {
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   font-weight: 500;
 }
 .xp-detail > div:first-child > span {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: #e9d28b;
 }
 .xp-detail b {
@@ -404,7 +399,7 @@
 }
 .xp-detail small {
   display: block;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   color: #abc9d5;
   margin-top: 7px;
 }
@@ -453,11 +448,11 @@
   align-items: center;
   gap: 6px;
   color: #c2ead3;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1.5px;
 }
 .banner-copy > strong {
-  font-size: 31px;
+  font-size: var(--ch-text-32);
   letter-spacing: -0.8px;
   line-height: 1.2;
   display: block;
@@ -468,7 +463,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   margin-top: 17px;
   color: #e0f1e5;
 }
@@ -490,7 +485,7 @@
   background: #1a6e7930;
 }
 .banner-stamp small {
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   line-height: 1.5;
   letter-spacing: 1px;
   text-align: center;
@@ -503,19 +498,19 @@
   margin: 31px 0 18px;
 }
 .section-heading .eyebrow {
-  font-size: 8px;
-  color: #849ba4;
+  font-size: var(--ch-text-12);
+  color: var(--ch-muted-ink);
   letter-spacing: 1.1px;
 }
 .section-heading h2 {
   font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
   font-weight: 400;
-  font-size: 30px;
+  font-size: var(--ch-text-32);
   margin-top: 5px;
   letter-spacing: -0.6px;
 }
 .section-count {
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -528,13 +523,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: var(--ch-space-8);
   padding: 9px 19px !important;
   min-height: 44px;
   border: 1px solid #dbe6ec !important;
   border-radius: 25px;
   background: #fff !important;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   color: var(--muted);
 }
 .destination-filters .filter-active {
@@ -588,7 +583,7 @@
   gap: 5px;
   background: #ffffffed;
   backdrop-filter: blur(4px);
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   font-weight: 600;
   letter-spacing: 0.5px;
   color: #315265;
@@ -607,7 +602,7 @@
   color: #ffdf83;
   background: #073752b3;
   border: 1px solid #f5d77945;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   padding: 4px 9px;
   border-radius: 7px;
 }
@@ -636,19 +631,19 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: var(--muted);
 }
 .discovery-copy h3 {
   font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
   font-weight: 400;
-  font-size: 23px;
+  font-size: var(--ch-text-24);
   line-height: 1.3;
   margin-top: 6px;
   color: var(--ink);
 }
 .discovery-copy > p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   color: var(--muted);
   margin-top: 7px;
   line-height: 1.6;
@@ -663,7 +658,7 @@
   gap: 8px;
 }
 .discovery-card-bottom > span {
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -673,8 +668,8 @@
   min-height: 44px;
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 11px;
+  gap: var(--ch-space-8);
+  font-size: var(--ch-text-12);
   font-weight: 600;
   color: var(--accent);
   padding: 9px 0 9px 8px !important;
@@ -684,7 +679,7 @@
   justify-content: flex-end;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   color: var(--muted);
   margin: 14px 2px 0 !important;
 }
@@ -712,19 +707,19 @@
   flex-shrink: 0;
 }
 .today-quest .eyebrow {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1px;
   color: #536b41;
 }
 .today-quest h2 {
-  font-size: 21px;
+  font-size: var(--ch-text-24);
   letter-spacing: -0.5px;
   color: #344f30;
   margin-top: 5px;
 }
 .today-quest p {
-  font-size: 11px;
-  color: #5e7450;
+  font-size: var(--ch-text-16);
+  color: var(--ch-muted-ink);
   margin-top: 6px;
 }
 .today-quest p > span {
@@ -748,7 +743,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: #506a38;
 }
 .mini-how {
@@ -761,14 +756,14 @@
   justify-content: center;
   align-items: center;
   gap: 7px;
-  color: #96a9b4;
+  color: var(--ch-muted-ink);
   padding: 30px 0 24px;
   margin-top: 20px;
   border-top: 1px solid #e3ebef;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
 }
 .app-footer > small {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   margin-left: auto;
 }
 .bottom-nav {
@@ -786,23 +781,23 @@
   border: 1px solid #dce6eb;
   border-radius: 23px;
   box-shadow: 0 8px 40px #073e6121;
-  z-index: 45;
+  z-index: var(--ch-z-nav);
   padding: 10px 6px 6px;
 }
 .culture-app .checkpoint-scan-heading { padding: 20px 64px 18px 24px; }
-.checkpoint-scan-heading small { color: #566d5e; font: 12px var(--font-geist-mono), monospace; }
-.checkpoint-scan-heading h2 { margin-top: 6px; font-size: clamp(22px, 3vw, 32px); line-height: 1.3; }
-.culture-app .quiz-content h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.35; }
-.culture-app .quiz-answer { min-height: 62px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; text-align: left; }
-.culture-app .quiz-content > .muted, .culture-app .quiz-feedback p, .culture-app .quiz-hint { font-size: 16px; line-height: 1.6; }
+.checkpoint-scan-heading small { color: #566d5e; font: var(--ch-text-12) var(--font-geist-mono), monospace; }
+.checkpoint-scan-heading h2 { margin-top: 6px; font-size: var(--ch-text-24); line-height: 1.3; }
+.culture-app .quiz-content h2 { font-size: var(--ch-text-32); line-height: 1.35; }
+.culture-app .quiz-answer { min-height: 62px; font-size: var(--ch-text-18); line-height: 1.5; text-align: left; }
+.culture-app .quiz-content > .muted, .culture-app .quiz-feedback p, .culture-app .quiz-hint { font-size: var(--ch-text-16); line-height: 1.6; }
 .bottom-nav > button {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  color: #8a9da8;
-  font-size: 10px;
+  gap: var(--ch-space-4);
+  color: var(--ch-muted-ink);
+  font-size: var(--ch-text-12);
   min-width: 0;
   position: relative;
 }
@@ -812,7 +807,7 @@
   place-items: center;
 }
 .bottom-nav small {
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   white-space: nowrap;
 }
 .bottom-nav .nav-active {
@@ -835,11 +830,11 @@
   margin-bottom: 25px;
 }
 .app-page-heading h1 {
-  font-size: 28px;
+  font-size: var(--ch-text-32);
   margin-top: 3px;
 }
 .app-page-heading .eyebrow {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   color: #90a2ab;
 }
 .app-page-heading .sound-toggle {
@@ -854,14 +849,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: var(--ch-space-8);
   min-height: 43px;
   padding: 9px 18px !important;
   border: 1px solid #dce7ed !important;
   background: #fff !important;
   border-radius: 30px;
   color: #7f929f;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
 }
 .place-choice-strip .place-choice-active {
   color: var(--navy);
@@ -897,7 +892,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   padding: 6px 10px;
   background: #ffffffd9;
   border-radius: 25px;
@@ -910,11 +905,11 @@
   bottom: 25px;
 }
 .journey-hero h2 {
-  font-size: 32px;
+  font-size: var(--ch-text-32);
   letter-spacing: -0.8px;
 }
 .journey-hero p {
-  font-size: 12px;
+  font-size: var(--ch-text-16);
   margin-top: 7px;
   color: #d2e4ea;
 }
@@ -922,7 +917,7 @@
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   color: #e0efc5;
   margin-top: 14px;
 }
@@ -948,13 +943,13 @@
   margin-bottom: 12px;
 }
 .journey-progress strong {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   font-weight: 500;
 }
 .journey-progress > div:first-child > span {
   color: #18899e;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 13px;
+  font-size: var(--ch-text-14);
 }
 .route-line-icon {
   color: #8badbc;
@@ -1009,20 +1004,20 @@
 }
 .mission-step > span:nth-child(2) > small {
   display: block;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1px;
   color: #9aaab1;
 }
 .mission-step strong {
   display: block;
-  font-size: 16px;
+  font-size: var(--ch-text-16);
   line-height: 1.4;
   margin-top: 3px;
   font-weight: 600;
 }
 .mission-step > span:nth-child(2) > span {
   display: block;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   color: #8b9ea7;
   margin-top: 5px;
 }
@@ -1035,7 +1030,7 @@
   flex-shrink: 0;
 }
 .mission-end > small {
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   color: #97a870;
   white-space: nowrap;
 }
@@ -1056,17 +1051,17 @@
   padding: 17px 22px;
 }
 .journey-badge .eyebrow {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   color: #a08d5d;
   letter-spacing: 1px;
 }
 .journey-badge h3 {
-  font-size: 17px;
+  font-size: var(--ch-text-18);
   color: #7c6739;
   margin-top: 5px;
 }
 .journey-badge p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   color: #a79872;
   margin-top: 6px;
 }
@@ -1125,17 +1120,17 @@
 .badge-spark {
   position: absolute;
   color: #dfba58;
-  font-size: 20px;
+  font-size: var(--ch-text-18);
 }
 .spark-one {
   right: 4px;
   top: 22px;
-  font-size: 17px;
+  font-size: var(--ch-text-18);
 }
 .spark-two {
   left: 4px;
   bottom: 35px;
-  font-size: 21px;
+  font-size: var(--ch-text-24);
 }
 .badge-locked {
   filter: grayscale(0.8);
@@ -1163,7 +1158,7 @@
   bottom: 3px;
 }
 .badge-small .badge-spark {
-  font-size: 11px;
+  font-size: var(--ch-text-12);
 }
 .badge-small .spark-one {
   right: -1px;
@@ -1194,16 +1189,16 @@
   flex-shrink: 0;
 }
 .passport-summary .eyebrow {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   color: #9fc5d6;
   letter-spacing: 1px;
 }
 .passport-summary h2 {
-  font-size: 24px;
+  font-size: var(--ch-text-24);
   margin-top: 6px;
 }
 .passport-summary > div > span:last-child {
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   color: #adcedc;
   display: block;
   margin-top: 6px;
@@ -1211,7 +1206,7 @@
 .passport-level {
   margin-left: auto;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   background: #c1f17d17;
   border: 1px solid #c1f17d4d;
   color: var(--green);
@@ -1235,19 +1230,19 @@
   border-right: 1px solid #e0ebf0;
 }
 .passport-stats strong {
-  font-size: 30px;
+  font-size: var(--ch-text-32);
   font-family: var(--font-geist-mono), monospace;
   font-weight: 500;
   line-height: 1.2;
   color: #175e7d;
 }
 .passport-stats strong > small {
-  font-size: 14px;
+  font-size: var(--ch-text-14);
   color: #aec1cb;
 }
 .passport-stats > div > span {
   display: block;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: #91a3ad;
   margin-top: 5px;
 }
@@ -1277,18 +1272,18 @@
   align-items: center;
   gap: 5px;
   color: #a4b0b5;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 0.7px;
 }
 .unlocked .badge-state {
   color: #ab8b3b;
 }
 .collection-badge h3 {
-  font-size: 16px;
+  font-size: var(--ch-text-16);
   line-height: 1.35;
 }
 .collection-badge p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   color: #8b9da7;
   margin-top: 8px;
 }
@@ -1313,10 +1308,10 @@
   flex-shrink: 0;
 }
 .share-banner h3 {
-  font-size: 17px;
+  font-size: var(--ch-text-18);
 }
 .share-banner p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   color: #80a0ab;
   margin-top: 5px;
 }
@@ -1342,12 +1337,12 @@
   color: #9dbecb;
 }
 .saved-empty p {
-  font-size: 12px;
+  font-size: var(--ch-text-16);
   line-height: 1.8;
   margin-top: 12px;
 }
 .saved-empty .text-button {
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   margin-top: 5px;
 }
 .saved-places {
@@ -1358,7 +1353,7 @@
 .saved-places > button {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: var(--ch-space-12);
   padding: 12px !important;
   border: 1px solid var(--border) !important;
   border-radius: 17px;
@@ -1372,14 +1367,14 @@
   border-radius: 12px;
 }
 .saved-places strong {
-  font-size: 13px;
+  font-size: var(--ch-text-14);
   font-weight: 600;
   display: block;
 }
 .saved-places small {
   display: block;
   color: #8a9faa;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   margin-top: 6px;
 }
 .saved-places > button > svg {
@@ -1399,7 +1394,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 3px 12px;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   color: #6d929f;
 }
 .scanner-mission-label > span:first-child {
@@ -1475,7 +1470,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 0.7px;
   color: #d6e8db;
   font-family: var(--font-geist-mono), monospace;
@@ -1486,7 +1481,7 @@
   gap: 6px;
 }
 .demo-label {
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   border: 1px solid #c1f17d38;
   border-radius: 5px;
   padding: 4px 6px;
@@ -1499,7 +1494,7 @@
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ch-space-8);
 }
 .scanner-tool {
   display: grid;
@@ -1597,7 +1592,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 23px;
+  font-size: var(--ch-text-24);
   color: #e3f0db99;
   font-weight: 300;
 }
@@ -1607,7 +1602,7 @@
   left: 18px;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 6px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1px;
   display: flex;
   align-items: center;
@@ -1626,7 +1621,7 @@
   top: 178px;
   right: 18px;
   writing-mode: vertical-rl;
-  font-size: 5px;
+  font-size: var(--ch-text-12);
   font-family: var(--font-geist-mono), monospace;
   line-height: 1.9;
   letter-spacing: 0.7px;
@@ -1643,18 +1638,18 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1px;
   color: var(--green);
   margin-bottom: 11px;
 }
 .scanner-caption h2 {
-  font-size: 22px;
+  font-size: var(--ch-text-24);
   line-height: 1.3;
   letter-spacing: -0.6px;
 }
 .scanner-caption p {
-  font-size: 10px;
+  font-size: var(--ch-text-16);
   color: #b6d1cd;
   margin-top: 8px;
 }
@@ -1662,7 +1657,7 @@
   position: absolute;
   left: 14px;
   bottom: 9px;
-  font-size: 5px;
+  font-size: var(--ch-text-12);
   font-family: var(--font-geist-mono), monospace;
   letter-spacing: 1px;
   color: #83b1b4;
@@ -1704,8 +1699,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 10px;
+  gap: var(--ch-space-8);
+  font-size: var(--ch-text-12);
   color: #abcac8 !important;
   min-width: 76px;
 }
@@ -1748,7 +1743,7 @@
   box-shadow: inset 0 -3px #90bf56;
 }
 .capture-wrap > strong {
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1.3px;
   font-weight: 500;
   color: var(--green);
@@ -1762,7 +1757,7 @@
   border-top: 1px solid #759c8b20;
   background: #092730;
   color: #82afb5;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   padding: 10px 12px;
   text-align: center;
   line-height: 1.6;
@@ -1784,17 +1779,17 @@
   margin-top: 3px;
 }
 .scan-quest-note .eyebrow {
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   color: #8da17a;
   letter-spacing: 1px;
 }
 .scan-quest-note h2 {
-  font-size: 18px;
+  font-size: var(--ch-text-18);
   color: #537043;
   margin-top: 9px;
 }
 .scan-quest-note p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   line-height: 1.8;
   color: #93a384;
   margin-top: 10px;
@@ -1807,7 +1802,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   color: #5d91a4 !important;
   width: 100%;
   padding: 19px 6px !important;
@@ -1818,7 +1813,7 @@
 .scan-tips {
   display: flex;
   gap: 10px;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   line-height: 1.9;
   color: #94a8b1;
   padding: 15px 6px;
@@ -1829,13 +1824,13 @@
   color: #8fb2bd;
 }
 
-.mini-how .text-button { min-height: 44px; font-size: 15px; }
+.mini-how .text-button { min-height: 44px; font-size: var(--ch-text-16); }
 
 /* Reused quiz, story and account components, with larger touch targets. */
 .dialog-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: var(--ch-z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1854,10 +1849,9 @@
   background: #fff;
   border: 1px solid #dbe7ec;
   border-radius: 25px;
-  box-shadow: 0 25px 100px #082f4945;
+  box-shadow: var(--ch-shadow-dialog);
   scrollbar-width: thin;
   scrollbar-color: #c3d8e3 #f6fafb;
-  outline: none;
 }
 .dialog-wide {
   max-width: 840px;
@@ -1899,39 +1893,39 @@
   isolation: isolate;
 }
 .quiz-content > .eyebrow {
-  font-size: 9px;
+  font-size: var(--ch-text-12);
 }
 .quiz-reward {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   font-family: var(--font-geist-mono), monospace;
   color: #b29444;
   margin-top: 10px;
 }
 .quiz-reward > span {
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: #99a7ac;
   font-family: var(--font-geist-sans), sans-serif;
   margin-left: 4px;
 }
 .quiz-content h2 {
-  font-size: 25px;
+  font-size: var(--ch-text-24);
   line-height: 1.4;
   letter-spacing: -0.7px;
   margin-top: 16px;
   color: #153e57;
 }
 .quiz-content > .muted {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   line-height: 1.8;
   margin-top: 10px;
 }
 .quiz-answers {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: var(--ch-space-12);
   margin-top: 25px;
 }
 .quiz-answer {
@@ -1944,7 +1938,7 @@
   background: #f9fbfc !important;
   min-height: 61px;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--ch-text-14);
   color: #527183 !important;
   transition:
     background 0.2s,
@@ -1965,7 +1959,7 @@
   background: #f1f6f8;
   border-radius: 9px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   color: #8ca4b1;
   flex-shrink: 0;
 }
@@ -2018,7 +2012,7 @@
   border-radius: 12px;
   margin-top: 17px;
   border: 1px solid #d9e9c9;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
 }
 .feedback-correct {
   background: #f2f8eb;
@@ -2030,11 +2024,11 @@
   color: #b48666;
 }
 .quiz-feedback strong {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   font-weight: 600;
 }
 .quiz-feedback p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   line-height: 1.9;
   margin-top: 5px;
   opacity: 0.85;
@@ -2043,7 +2037,7 @@
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   line-height: 1.8;
   color: #9c985f;
   margin-top: 16px !important;
@@ -2056,12 +2050,12 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 17px;
+  gap: var(--ch-space-16);
   margin-top: 24px;
 }
 .quiz-actions > .text-button {
   margin-right: auto;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
 }
 .fireworks {
   position: absolute;
@@ -2086,7 +2080,7 @@
   position: absolute;
   top: 36px;
   right: 58px;
-  font-size: 25px;
+  font-size: var(--ch-text-24);
   color: #d4b267;
   letter-spacing: 4px;
 }
@@ -2129,24 +2123,24 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 7px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1px;
   color: #d9e8b4;
 }
 .artifact-number {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1.5px;
   font-family: var(--font-geist-mono), monospace;
   color: #bddbc8;
 }
 .story-art h3 {
-  font-size: 31px;
+  font-size: var(--ch-text-32);
   line-height: 1.25;
   margin-top: 10px;
   letter-spacing: -1px;
 }
 .story-art > .muted {
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   color: #b3d5dd;
   margin-top: 9px;
 }
@@ -2154,12 +2148,12 @@
   padding: 39px 32px 31px;
 }
 .story-copy > .eyebrow {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 1px;
   padding-right: 10px;
 }
 .story-copy h2 {
-  font-size: 28px;
+  font-size: var(--ch-text-32);
   line-height: 1.35;
   letter-spacing: -0.8px;
   margin-top: 16px;
@@ -2187,12 +2181,12 @@
   flex-shrink: 0;
 }
 .audio-player strong {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   font-weight: 500;
 }
 .audio-player small {
   display: block;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   color: #8db0ba;
   margin-top: 3px;
 }
@@ -2204,13 +2198,13 @@
   animation: audio-pulse 1s infinite alternate;
 }
 .story-text {
-  font-size: 13px;
+  font-size: var(--ch-text-14);
   line-height: 1.95;
   color: #718d9c;
   margin-top: 22px !important;
 }
 .audio-status {
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   line-height: 1.7;
   color: #8eaaa8;
   margin-top: 8px !important;
@@ -2222,7 +2216,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   color: #79945c;
   border-left: 2px solid #bbd797;
   background: #f3f8eb;
@@ -2233,7 +2227,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   color: #9aafb8 !important;
   margin-top: 15px;
   line-height: 1.7;
@@ -2253,17 +2247,17 @@
 .account-content h2,
 .help-content h2,
 .achievement-content h2 {
-  font-size: 28px;
+  font-size: var(--ch-text-32);
   line-height: 1.35;
   letter-spacing: -0.8px;
   margin-top: 15px;
 }
 .account-content > .eyebrow {
-  font-size: 8px;
+  font-size: var(--ch-text-12);
 }
 .account-content > .muted,
 .help-content > .muted {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   line-height: 1.9;
   margin-top: 12px;
 }
@@ -2275,13 +2269,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: var(--ch-space-12);
   min-height: 52px;
   padding: 14px !important;
   border: 1px solid #cfdfe8 !important;
   background: #fff !important;
   border-radius: 13px;
-  font-size: 13px;
+  font-size: var(--ch-text-14);
   font-weight: 550;
   color: #34566b !important;
   margin-top: 27px;
@@ -2296,7 +2290,7 @@
 .account-status {
   border-left: 2px solid #bed6de;
   padding-left: 11px;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   line-height: 1.9;
   color: #8a9fa9;
   margin-top: 13px !important;
@@ -2306,7 +2300,7 @@
   align-items: center;
   gap: 13px;
   color: #a8b8c0;
-  font-size: 10px;
+  font-size: var(--ch-text-12);
   margin: 22px 0;
 }
 .account-divider > span {
@@ -2324,7 +2318,7 @@
   justify-content: center;
   gap: 5px;
   color: #9eb1bb;
-  font-size: 9px;
+  font-size: var(--ch-text-12);
   line-height: 1.8;
   margin-top: 20px;
 }
@@ -2346,7 +2340,7 @@
   border: 1px solid #dcebf0;
   padding: 16px;
   border-radius: 13px;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   line-height: 1.8;
   color: #7f9aaa;
   margin: 24px 0;
@@ -2372,11 +2366,11 @@
   border-radius: 14px;
 }
 .help-step h3 {
-  font-size: 14px;
+  font-size: var(--ch-text-14);
   margin-top: 2px;
 }
 .help-step p {
-  font-size: 11px;
+  font-size: var(--ch-text-16);
   line-height: 1.9;
   color: #8da1ab;
   margin-top: 6px;
@@ -2390,17 +2384,17 @@
 }
 .achievement-content > .eyebrow {
   justify-content: center;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
 }
 .achievement-content .badge-medallion {
   margin-top: 16px;
 }
 .achievement-content h2 {
-  font-size: 25px;
+  font-size: var(--ch-text-24);
   margin-top: 0;
 }
 .achievement-content > .muted {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   margin-top: 8px;
 }
 .achievement-stats {
@@ -2416,25 +2410,25 @@
 }
 .achievement-stats strong {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 29px;
+  font-size: var(--ch-text-32);
   color: #24829c;
   font-weight: 500;
   display: block;
   line-height: 1.2;
 }
 .achievement-stats strong > span {
-  font-size: 15px;
+  font-size: var(--ch-text-16);
   color: #a8c0ca;
 }
 .achievement-stats small {
   display: block;
-  font-size: 8px;
+  font-size: var(--ch-text-12);
   letter-spacing: 0.5px;
   color: #99aeb7;
   margin-top: 7px;
 }
 .achievement-caption {
-  font-size: 12px;
+  font-size: var(--ch-text-12);
   line-height: 1.9;
   color: #8ba1ab;
   margin-top: 22px !important;
@@ -2446,11 +2440,11 @@
 .achievement-content > .text-button {
   display: flex;
   width: 100%;
-  font-size: 11px;
+  font-size: var(--ch-text-12);
   margin: 12px 0 15px;
 }
 .achievement-content > small {
-  font-size: 9px;
+  font-size: var(--ch-text-12);
 }
 .game-toast {
   display: flex;
@@ -2470,7 +2464,7 @@
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px #073e6121;
   color: #468093;
-  font-size: 12px;
+  font-size: var(--ch-text-12);
 }
 .game-toast svg {
   color: #4baca1;
@@ -2501,7 +2495,7 @@
 }
 @media (max-width: 1000px) {
   .home-welcome h1 {
-    font-size: 33px;
+    font-size: var(--ch-text-32);
   }
   .explorer-xp {
     width: 300px;
@@ -2550,10 +2544,10 @@
     height: 195px;
   }
   .discovery-copy h3 {
-    font-size: 21px;
+    font-size: var(--ch-text-24);
   }
   .passport-summary h2 {
-    font-size: 22px;
+    font-size: var(--ch-text-24);
   }
   .badge-collection {
     gap: 13px;
@@ -2564,7 +2558,7 @@
     gap: 8px;
   }
   .game-brand > span:last-child {
-    font-size: 16px;
+    font-size: var(--ch-text-16);
   }
   .brand-symbol {
     width: 33px;
@@ -2578,7 +2572,7 @@
     padding: 16px 21px;
   }
   .app-top-actions {
-    gap: 11px;
+    gap: var(--ch-space-12);
   }
 
   .account-avatar {
@@ -2588,7 +2582,7 @@
   .language-switch button {
     height: 35px;
     min-width: 29px;
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .language-switch > svg {
     width: 13px;
@@ -2602,16 +2596,16 @@
     display: block;
   }
   .welcome-eyebrow {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .home-welcome h1 {
-    font-size: 31px;
+    font-size: var(--ch-text-32);
     letter-spacing: -1px;
     line-height: 1.25;
     margin-top: 10px;
   }
   .welcome-city {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     margin-top: 14px;
   }
   .explorer-xp {
@@ -2630,20 +2624,20 @@
     width: 20px;
   }
   .xp-level > span {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .xp-detail > div:first-child > strong {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .xp-detail > div:first-child > span {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .xp-detail .progress-track {
     height: 4px;
     margin-top: 7px;
   }
   .xp-detail > small {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     margin-top: 5px;
   }
   .app-main {
@@ -2659,17 +2653,17 @@
     bottom: 19px;
   }
   .banner-copy > small {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 1.1px;
     gap: 5px;
   }
   .banner-copy > strong {
-    font-size: 26px;
+    font-size: var(--ch-text-24);
     margin-top: 12px;
     line-height: 1.2;
   }
   .banner-copy > span {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     gap: 8px;
     margin-top: 13px;
   }
@@ -2683,7 +2677,7 @@
     width: 24px;
   }
   .banner-stamp small {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.6px;
   }
   .section-heading {
@@ -2692,15 +2686,15 @@
     gap: 10px;
   }
   .section-heading .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 1px;
   }
   .section-heading h2 {
-    font-size: 22px;
+    font-size: var(--ch-text-24);
     margin-top: 6px;
   }
   .section-count {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .destination-filters {
     gap: 7px;
@@ -2709,8 +2703,8 @@
   .destination-filters button {
     padding: 8px 15px !important;
     min-height: 44px;
-    font-size: 10px;
-    gap: 6px;
+    font-size: var(--ch-text-12);
+    gap: var(--ch-space-8);
   }
   .destination-filters svg {
     height: 14px;
@@ -2742,13 +2736,13 @@
     padding: 17px 18px 12px;
   }
   .discovery-copy > small {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .discovery-copy h3 {
-    font-size: 22px;
+    font-size: var(--ch-text-24);
   }
   .discovery-copy > p {
-    font-size: 11px;
+    font-size: var(--ch-text-16);
     line-height: 1.7;
     margin-top: 7px;
     min-height: 17px;
@@ -2758,17 +2752,17 @@
     padding-top: 6px;
   }
   .discovery-card-bottom > span {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .discovery-card-bottom > button {
-    font-size: 11px;
-    gap: 7px;
+    font-size: var(--ch-text-12);
+    gap: var(--ch-space-8);
     min-height: 44px;
   }
   .discovery-tag {
     left: 13px;
     top: 13px;
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     padding: 5px 7px;
   }
   .save-place {
@@ -2780,10 +2774,10 @@
   .photo-xp {
     bottom: 13px;
     left: 14px;
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .swipe-hint {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     margin-top: 0 !important;
   }
   .today-quest {
@@ -2802,17 +2796,17 @@
     width: 23px;
   }
   .today-quest .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.6px;
   }
   .today-quest h2 {
-    font-size: 16px;
+    font-size: var(--ch-text-16);
     line-height: 1.4;
     margin-top: 5px;
     max-width: 220px;
   }
   .today-quest p {
-    font-size: 11px;
+    font-size: var(--ch-text-16);
     margin-top: 6px;
   }
   .today-quest p > span {
@@ -2823,7 +2817,7 @@
     width: 44px;
   }
   .quest-xp {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     right: 15px;
     top: 9px;
     gap: 2px;
@@ -2835,13 +2829,13 @@
     padding: 25px 0 8px;
   }
   .app-footer {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     padding: 20px 0 19px;
     margin-top: 15px;
     gap: 5px;
   }
   .app-footer > small {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
   }
   .app-footer > svg {
     width: 12px;
@@ -2862,7 +2856,7 @@
     box-shadow: 0 -5px 30px #073e610a;
   }
   .bottom-nav small {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .bottom-nav > button > span {
     height: 27px;
@@ -2884,11 +2878,11 @@
     width: 35px;
   }
   .app-page-heading .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.8px;
   }
   .app-page-heading h1 {
-    font-size: 23px;
+    font-size: var(--ch-text-24);
     letter-spacing: -0.6px;
     margin-top: 5px;
   }
@@ -2897,8 +2891,8 @@
     margin-bottom: 18px;
   }
   .place-choice-strip > button {
-    font-size: 10px;
-    gap: 5px;
+    font-size: var(--ch-text-12);
+    gap: var(--ch-space-4);
     padding: 9px 12px !important;
     flex: 1;
     min-height: 44px;
@@ -2915,7 +2909,7 @@
   .journey-hero-tag {
     left: 19px;
     top: 18px;
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .journey-hero > div {
     left: 21px;
@@ -2923,15 +2917,15 @@
     right: 17px;
   }
   .journey-hero h2 {
-    font-size: 28px;
+    font-size: var(--ch-text-32);
     max-width: 90%;
   }
   .journey-hero p {
-    font-size: 11px;
+    font-size: var(--ch-text-16);
     margin-top: 6px;
   }
   .journey-hero > div > span {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
     margin-top: 13px;
   }
   .journey-progress {
@@ -2940,10 +2934,10 @@
     border-radius: 14px;
   }
   .journey-progress strong {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .journey-progress > div:first-child > span {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
   }
   .journey-progress .progress-track {
     height: 5px;
@@ -2967,19 +2961,19 @@
     width: 18px;
   }
   .mission-step > span:nth-child(2) > small {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.8px;
   }
   .mission-step strong {
-    font-size: 14px;
+    font-size: var(--ch-text-14);
   }
   .mission-step > span:nth-child(2) > span {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     line-height: 1.7;
     margin-top: 5px;
   }
   .mission-end > small {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .mission-end {
     gap: 8px;
@@ -2991,14 +2985,14 @@
     border-radius: 15px;
   }
   .journey-badge .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.6px;
   }
   .journey-badge h3 {
-    font-size: 15px;
+    font-size: var(--ch-text-16);
   }
   .journey-badge p {
-    font-size: 9px;
+    font-size: var(--ch-text-16);
     line-height: 1.8;
   }
   .journey-badge .icon-button {
@@ -3020,7 +3014,7 @@
     bottom: 3px;
   }
   .badge-small .badge-spark {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .passport-summary {
     gap: 12px;
@@ -3037,21 +3031,21 @@
     width: 29px;
   }
   .passport-summary .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.7px;
   }
   .passport-summary h2 {
-    font-size: 19px;
+    font-size: var(--ch-text-18);
     line-height: 1.35;
     max-width: 210px;
     margin-top: 5px;
   }
   .passport-summary > div > span:last-child {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     margin-top: 5px;
   }
   .passport-level {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     border-radius: 7px;
     padding: 5px 7px;
     margin-top: -38px;
@@ -3062,13 +3056,13 @@
     border-radius: 15px;
   }
   .passport-stats strong {
-    font-size: 26px;
+    font-size: var(--ch-text-24);
   }
   .passport-stats strong > small {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
   }
   .passport-stats > div > span {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .badge-collection {
     grid-template-columns: 1fr;
@@ -3088,7 +3082,7 @@
     grid-row: 1;
     justify-content: flex-start;
     align-self: end;
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     padding-top: 15px;
   }
   .collection-badge .badge-medallion {
@@ -3113,24 +3107,24 @@
   .collection-badge .spark-one {
     right: 0;
     top: 20px;
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .collection-badge .spark-two {
     left: 0;
     bottom: 31px;
-    font-size: 14px;
+    font-size: var(--ch-text-14);
   }
   .collection-badge h3 {
     grid-column: 2;
     grid-row: 2;
     align-self: center;
-    font-size: 15px;
+    font-size: var(--ch-text-16);
     margin-top: 8px;
   }
   .collection-badge p {
     grid-column: 2;
     grid-row: 3;
-    font-size: 10px;
+    font-size: var(--ch-text-16);
     margin-top: 5px;
     padding-bottom: 15px;
     align-self: start;
@@ -3151,11 +3145,11 @@
     width: 21px;
   }
   .share-banner h3 {
-    font-size: 14px;
+    font-size: var(--ch-text-14);
     line-height: 1.4;
   }
   .share-banner p {
-    font-size: 9px;
+    font-size: var(--ch-text-16);
     line-height: 1.8;
     margin-top: 4px;
   }
@@ -3171,13 +3165,13 @@
     padding: 23px 20px;
   }
   .saved-empty p {
-    font-size: 10px;
+    font-size: var(--ch-text-16);
   }
   .scan-layout {
     display: block;
   }
   .scanner-mission-label {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
     padding-bottom: 11px;
   }
   .scanner-panel {
@@ -3190,17 +3184,17 @@
     top: 16px;
     left: 15px;
     right: 15px;
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.5px;
   }
   .demo-label {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     padding: 4px 5px;
   }
   .viewfinder-tools {
     right: 13px;
     top: 49px;
-    gap: 7px;
+    gap: var(--ch-space-8);
   }
   .scanner-tool {
     height: 30px;
@@ -3230,28 +3224,28 @@
     bottom: 27px;
   }
   .scanner-caption h2 {
-    font-size: 19px;
+    font-size: var(--ch-text-18);
   }
   .scanner-caption p {
-    font-size: 8px;
+    font-size: var(--ch-text-16);
     line-height: 1.8;
     margin-top: 7px;
   }
   .scanner-status {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.7px;
     margin-bottom: 9px;
   }
   .specimen-tag {
     top: 132px;
     left: 13px;
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.6px;
   }
   .specimen-coordinate {
     top: 160px;
     right: 13px;
-    font-size: 4px;
+    font-size: var(--ch-text-12);
   }
   .scanner-console {
     height: 128px;
@@ -3259,8 +3253,8 @@
   }
   .upload-button {
     min-width: 68px;
-    font-size: 9px;
-    gap: 8px;
+    font-size: var(--ch-text-12);
+    gap: var(--ch-space-8);
   }
   .console-icon {
     height: 35px;
@@ -3280,11 +3274,11 @@
     width: 57px;
   }
   .capture-wrap > strong {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.9px;
   }
   .scanner-notice {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     min-height: 40px;
     padding: 9px 10px;
     gap: 4px;
@@ -3302,23 +3296,23 @@
     gap: 12px;
   }
   .scan-quest-note h2 {
-    font-size: 17px;
+    font-size: var(--ch-text-18);
     margin-top: 7px;
   }
   .scan-quest-note p {
-    font-size: 10px;
+    font-size: var(--ch-text-16);
     margin-top: 7px;
   }
   .scan-quest-note .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
   }
   .scan-route-link {
     padding: 17px 4px !important;
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .scan-tips {
     padding: 13px 4px;
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     line-height: 1.9;
   }
   .dialog-backdrop {
@@ -3342,16 +3336,16 @@
     padding: 37px 23px 27px;
   }
   .story-copy h2 {
-    font-size: 25px;
+    font-size: var(--ch-text-24);
   }
   .story-text {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
   }
   .story-art {
     padding: 26px 22px;
   }
   .story-art h3 {
-    font-size: 27px;
+    font-size: var(--ch-text-24);
   }
   .account-content,
   .help-content,
@@ -3363,7 +3357,7 @@
   }
   .game-toast {
     bottom: 99px;
-    font-size: 11px;
+    font-size: var(--ch-text-12);
     padding: 13px 17px;
   }
 }
@@ -3375,7 +3369,7 @@
     padding: 15px 19px;
   }
   .app-top-actions {
-    gap: 9px;
+    gap: var(--ch-space-8);
   }
   .app-top-actions .language-switch > svg {
     display: none;
@@ -3384,7 +3378,7 @@
     padding: 12px 21px 24px;
   }
   .home-welcome h1 {
-    font-size: 30px;
+    font-size: var(--ch-text-32);
   }
   .home-welcome .explorer-xp {
     margin-top: 19px;
@@ -3393,14 +3387,14 @@
     height: 174px;
   }
   .banner-copy > strong {
-    font-size: 25px;
+    font-size: var(--ch-text-24);
   }
   .banner-copy > small {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.9px;
   }
   .banner-copy > span {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .banner-stamp {
     right: 16px;
@@ -3412,17 +3406,17 @@
     width: 21px;
   }
   .banner-stamp small {
-    font-size: 4px;
+    font-size: var(--ch-text-12);
   }
   .section-heading h2 {
-    font-size: 21px;
+    font-size: var(--ch-text-24);
   }
   .section-heading .eyebrow {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.9px;
   }
   .section-count {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .discovery-carousel {
     margin: 0 -18px;
@@ -3438,24 +3432,24 @@
     height: 173px;
   }
   .discovery-copy h3 {
-    font-size: 21px;
+    font-size: var(--ch-text-24);
   }
   .destination-filters > button {
     flex: 1;
     padding: 8px 10px !important;
-    font-size: 10px;
-    gap: 5px;
+    font-size: var(--ch-text-12);
+    gap: var(--ch-space-4);
   }
   .today-quest {
     padding: 22px 13px;
     gap: 11px;
   }
   .today-quest h2 {
-    font-size: 15px;
+    font-size: var(--ch-text-16);
     max-width: 195px;
   }
   .today-quest p {
-    font-size: 11px;
+    font-size: var(--ch-text-16);
     line-height: 1.8;
   }
   .today-quest > button {
@@ -3472,28 +3466,28 @@
     width: 21px;
   }
   .quest-xp {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     top: 8px;
     right: 13px;
   }
   .today-quest .eyebrow {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.6px;
   }
   .app-footer {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
   }
   .app-footer > small {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
   }
   .app-page-heading {
     gap: 10px;
   }
   .app-page-heading h1 {
-    font-size: 21px;
+    font-size: var(--ch-text-24);
   }
   .app-page-heading .eyebrow {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.7px;
   }
   .app-page-heading > .icon-button {
@@ -3502,8 +3496,8 @@
   }
   .place-choice-strip > button {
     padding: 9px 9px !important;
-    font-size: 9px;
-    gap: 5px;
+    font-size: var(--ch-text-12);
+    gap: var(--ch-space-4);
     line-height: 1.6;
   }
   .place-choice-strip svg {
@@ -3513,13 +3507,13 @@
     height: 231px;
   }
   .journey-hero h2 {
-    font-size: 26px;
+    font-size: var(--ch-text-24);
   }
   .journey-hero p {
-    font-size: 10px;
+    font-size: var(--ch-text-16);
   }
   .journey-progress strong {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .mission-step {
     gap: 10px;
@@ -3532,26 +3526,26 @@
     border-radius: 12px;
   }
   .mission-step strong {
-    font-size: 13px;
+    font-size: var(--ch-text-14);
   }
   .mission-step > span:nth-child(2) > span {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .mission-step > span:nth-child(2) > small {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
   }
   .mission-end > small {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
   }
   .mission-end > svg {
     height: 17px;
     width: 17px;
   }
   .journey-badge h3 {
-    font-size: 14px;
+    font-size: var(--ch-text-14);
   }
   .journey-badge p {
-    font-size: 8px;
+    font-size: var(--ch-text-16);
   }
   .passport-summary {
     gap: 10px;
@@ -3567,18 +3561,18 @@
     width: 25px;
   }
   .passport-summary h2 {
-    font-size: 17px;
+    font-size: var(--ch-text-18);
     max-width: 195px;
   }
   .passport-summary .eyebrow {
-    font-size: 5px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.5px;
   }
   .passport-summary > div > span:last-child {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .passport-level {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     padding: 4px 6px;
     margin-top: -39px;
   }
@@ -3593,29 +3587,29 @@
     bottom: 25px;
   }
   .scanner-caption h2 {
-    font-size: 18px;
+    font-size: var(--ch-text-18);
   }
   .scanner-caption p {
-    font-size: 8px;
+    font-size: var(--ch-text-16);
   }
   .scanner-console {
     gap: 17px;
   }
   .scanner-notice {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
   }
   .upload-button {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     min-width: 65px;
   }
   .scan-quest-note .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
   }
   .scan-quest-note h2 {
-    font-size: 16px;
+    font-size: var(--ch-text-16);
   }
   .scan-quest-note p {
-    font-size: 9px;
+    font-size: var(--ch-text-16);
   }
   .dialog-backdrop {
     padding: 12px;
@@ -3633,20 +3627,20 @@
     padding: 22px 23px;
   }
   .story-art h3 {
-    font-size: 26px;
+    font-size: var(--ch-text-24);
     max-width: 85%;
     margin-top: 7px;
   }
   .rarity-label {
     top: 22px;
     left: 23px;
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .artifact-number {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .story-art > .muted {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
     margin-top: 6px;
   }
   .story-art:after {
@@ -3656,11 +3650,11 @@
     padding: 27px 24px;
   }
   .story-copy > .eyebrow {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.7px;
   }
   .story-copy h2 {
-    font-size: 25px;
+    font-size: var(--ch-text-24);
     line-height: 1.35;
     margin-top: 13px;
   }
@@ -3670,10 +3664,10 @@
     gap: 9px;
   }
   .audio-player strong {
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .audio-player small {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .audio-play {
     height: 34px;
@@ -3684,16 +3678,16 @@
     width: 23px;
   }
   .story-text {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
     margin-top: 18px !important;
   }
   .story-fact {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
     margin-top: 17px;
     padding: 9px 11px;
   }
   .source-link {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     margin-top: 13px;
   }
   .story-copy > .primary-button {
@@ -3703,28 +3697,28 @@
     padding: 29px 24px;
   }
   .quiz-content h2 {
-    font-size: 22px;
+    font-size: var(--ch-text-24);
     line-height: 1.4;
     margin-top: 15px;
   }
   .quiz-content > .eyebrow {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .quiz-content > .muted {
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .quiz-reward {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .quiz-reward > span {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .quiz-answers {
     margin-top: 23px;
-    gap: 10px;
+    gap: var(--ch-space-12);
   }
   .quiz-answer {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
     gap: 11px;
     padding: 11px 12px !important;
     min-height: 59px;
@@ -3733,7 +3727,7 @@
   .answer-letter {
     height: 30px;
     width: 30px;
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .answer-radio {
     height: 15px;
@@ -3741,29 +3735,29 @@
   }
   .quiz-feedback {
     padding: 13px 14px;
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .quiz-feedback strong {
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .quiz-feedback p {
-    font-size: 10px;
+    font-size: var(--ch-text-16);
   }
   .quiz-actions {
-    gap: 12px;
+    gap: var(--ch-space-12);
     flex-wrap: wrap;
     margin-top: 21px;
   }
   .quiz-actions > .text-button {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .quiz-actions > .primary-button {
-    font-size: 11px;
+    font-size: var(--ch-text-12);
     padding: 12px 16px !important;
-    gap: 9px;
+    gap: var(--ch-space-8);
   }
   .quiz-hint {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .account-content,
   .help-content,
@@ -3772,29 +3766,29 @@
   }
   .account-content h2,
   .help-content h2 {
-    font-size: 25px;
+    font-size: var(--ch-text-24);
     line-height: 1.4;
   }
   .account-content > .eyebrow {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .account-content > .muted,
   .help-content > .muted {
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .google-button {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
     margin-top: 24px;
   }
   .account-status {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
     line-height: 1.85;
   }
   .account-privacy {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .account-content > .secondary-button {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
   }
   .help-step {
     gap: 12px;
@@ -3806,38 +3800,38 @@
     border-radius: 13px;
   }
   .help-step h3 {
-    font-size: 13px;
+    font-size: var(--ch-text-14);
   }
   .help-step p {
-    font-size: 10px;
+    font-size: var(--ch-text-16);
   }
   .help-content > .primary-button {
-    font-size: 12px;
+    font-size: var(--ch-text-12);
   }
   .achievement-content h2 {
-    font-size: 24px;
+    font-size: var(--ch-text-24);
   }
   .achievement-content > .eyebrow {
-    font-size: 6px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.9px;
   }
   .achievement-stats strong {
-    font-size: 26px;
+    font-size: var(--ch-text-24);
   }
   .achievement-stats small {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .achievement-caption {
-    font-size: 11px;
+    font-size: var(--ch-text-12);
   }
   .achievement-content > .text-button {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .achievement-content > small {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .game-toast {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
     line-height: 1.8;
     padding: 12px 15px;
     bottom: 96px;
@@ -3855,20 +3849,20 @@
     padding-right: 15px;
   }
   .home-welcome h1 {
-    font-size: 28px;
+    font-size: var(--ch-text-32);
   }
   .section-heading h2 {
-    font-size: 20px;
+    font-size: var(--ch-text-18);
   }
   .today-quest p {
-    font-size: 11px;
+    font-size: var(--ch-text-16);
   }
   .quest-icon {
     width: 35px;
     height: 35px;
   }
   .today-quest h2 {
-    font-size: 14px;
+    font-size: var(--ch-text-14);
   }
   .today-quest {
     gap: 9px;
@@ -3878,17 +3872,17 @@
     padding-right: 8px;
   }
   .bottom-nav small {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .place-choice-strip > button {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     padding: 8px 7px !important;
   }
   .app-page-heading h1 {
-    font-size: 20px;
+    font-size: var(--ch-text-18);
   }
   .app-page-heading .eyebrow {
-    font-size: 4px;
+    font-size: var(--ch-text-12);
   }
   .scanner-console {
     gap: 11px;
@@ -3902,54 +3896,54 @@
     width: 54px;
   }
   .quiz-actions > .primary-button {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
     padding: 11px 13px !important;
   }
   .quiz-actions > .text-button {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
 }
 @media (max-width: 700px) {
   .culture-app .section-heading .eyebrow {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.7px;
   }
   .culture-app .today-quest .eyebrow {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.4px;
   }
   .culture-app .banner-copy > small {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.6px;
   }
   .culture-app .discovery-tag {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0;
   }
   .culture-app .app-page-heading .eyebrow {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
     letter-spacing: 0.4px;
   }
   .culture-app .mission-step > span:nth-child(2) > small {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .culture-app .journey-badge .eyebrow {
-    font-size: 7px;
+    font-size: var(--ch-text-12);
   }
   .culture-app .bottom-nav small {
-    font-size: 10px;
+    font-size: var(--ch-text-12);
   }
   .culture-app .swipe-hint {
-    font-size: 9px;
+    font-size: var(--ch-text-12);
   }
   .culture-app .quest-xp {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .culture-app .app-footer {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
   .culture-app .app-footer > small {
-    font-size: 8px;
+    font-size: var(--ch-text-12);
   }
 }
 @media (prefers-reduced-motion: reduce) {

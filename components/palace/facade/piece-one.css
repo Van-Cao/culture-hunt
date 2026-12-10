@@ -1,0 +1,97 @@
+/* Mảnh 01 only. Other minigames intentionally keep their approved design. */
+.culture-app .pf-high-craft .pf-shadow-360 .pf-lantern-stage {border-width:7px;box-shadow:0 16px 30px -24px #12291c,inset 0 0 0 1px #c9af71;}
+.culture-app .pf-high-craft .pf-detailed-elevation .pf-vector-building {opacity:1;}
+.culture-app .pf-high-craft .pf-detailed-elevation .pf-calligraphy-stroke {mix-blend-mode:screen;}
+.culture-app .pf-high-craft .pf-shadow-360 .pf-golden-sweep {animation-duration:.8s;}
+.culture-app .pf-high-craft .pf-shadow-360 .pf-art-label {font-size:var(--ch-text-12);letter-spacing:1px;}
+.culture-app .pf-high-craft .pf-trackball-panel {display:flex;align-items:center;gap:var(--ch-space-24);margin:25px 0 18px;}
+.culture-app .pf-high-craft .pf-trackball {position:relative;width:144px;height:144px;border-radius:50%;flex-shrink:0;border:6px double #b79c59;background:radial-gradient(circle at 40% 35%,#fbf2d9,#e0d0aa);touch-action:none;cursor:grab;box-shadow:inset 0 0 0 7px #f8f0dd,0 8px 18px -12px #4a3b19;}
+.culture-app .pf-high-craft .pf-trackball:active {cursor:grabbing;}
+.culture-app .pf-high-craft .pf-trackball-orbit {position:absolute;inset:19px;border-radius:50%;border:1px solid #b49e6855;}
+.culture-app .pf-high-craft .pf-trackball-orbit::before {content:'';position:absolute;inset:10px -15px;border:1px solid #b49e6877;border-radius:50%;}
+.culture-app .pf-high-craft .pf-trackball-orbit::after {content:'';position:absolute;inset:-15px 10px;border:1px solid #b49e6877;border-radius:50%;}
+.culture-app .pf-high-craft .pf-trackball-cross {position:absolute;inset:50% 6px;border-top:1px dashed #ac945055;}
+.culture-app .pf-high-craft .pf-trackball-cross::after {content:'';position:absolute;left:50%;top:-58px;height:116px;border-left:1px dashed #ac945055;}
+.culture-app .pf-high-craft .pf-trackball-center {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#9c854b;opacity:.5;pointer-events:none;}
+.culture-app .pf-high-craft .pf-trackball-dot {position:absolute;width:10px;height:10px;border-radius:50%;background:#866826;border:2px solid #fff3c1;box-shadow:0 0 12px #e7c56d;transform:translate(-50%,-50%);pointer-events:none;}
+.culture-app .pf-high-craft .pf-axis-controls {display:grid;gap:var(--ch-space-8);min-width:0;}
+.culture-app .pf-high-craft .pf-axis-row {display:flex;gap:var(--ch-space-8);align-items:center;}
+.culture-app .pf-high-craft .pf-axis-row>span {font:var(--ch-text-12) var(--font-field-mono),monospace;color:var(--ch-brass-ink);width:15px;}
+.culture-app .pf-high-craft .pf-axis-row button {width:36px;min-height:44px;border:1px solid #d2c5a6;border-radius:7px;display:grid;place-items:center;}
+.culture-app .pf-high-craft .pf-axis-row button:hover {background:#e9dfc8;}
+.culture-app .pf-high-craft .pf-axis-row output {font:var(--ch-text-14) var(--font-field-mono),monospace;min-width:54px;text-align:center;}
+.culture-app .pf-high-craft .pf-alignment-meter {position:relative;isolation:isolate;padding:12px 15px;border:1px solid #d5c49e;background:#eae2d0;border-radius:7px;overflow:hidden;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.culture-app .pf-high-craft .pf-alignment-meter>span {position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#dac797,#e7d08c);z-index:-1;}
+.culture-app .pf-high-craft .pf-alignment-meter b {font:var(--ch-text-18) var(--font-field-mono),monospace;color:#5f512e;}
+.culture-app .pf-high-craft .pf-alignment-meter small {font-size:var(--ch-text-12);color:var(--ch-brass-ink);}
+/* Actual two-sided cards. The parent stays flat; only the rotor changes plane. */
+.culture-app .palace-front .pf-tiles {perspective:1200px;overflow:visible;}
+.culture-app .palace-front .pf-real-tile {perspective:1200px;clip-path:none;background:none;border:0;overflow:visible;isolation:isolate;}
+.culture-app .palace-front .pf-real-tile .pf-tile-rotor {position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform var(--ch-motion-base) ease-out;}
+.culture-app .palace-front .pf-tile-front,.culture-app .palace-front .pf-tile-back {position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.culture-app .palace-front .pf-tile-front {transform:rotateY(0deg) translateZ(.1px);background-image:linear-gradient(145deg,#101c17ef,#070d0bf5),var(--pf-piece-image);background-size:100% 100%,200% 200%;background-position:center,var(--pf-piece-position);color:#eee5cd;}
+.culture-app .palace-front .pf-tile-front::after {content:'';position:absolute;inset:10px;border:1px solid #c6ac7044;}
+.culture-app .palace-front .pf-tile-front b {font:var(--ch-text-32) var(--font-field-mono),monospace;letter-spacing:-2px;}
+.culture-app .palace-front .pf-tile-front>span {font:var(--ch-text-12) var(--font-vietnamese-body),sans-serif;color:#d6c9a6;}
+.culture-app .palace-front .pf-tile-back {transform:rotateY(180deg) translateZ(.1px);background-image:var(--pf-piece-image);background-size:200% 200%;background-position:var(--pf-piece-position);}
+.culture-app .palace-front .pf-real-tile.is-locating {box-shadow:0 0 0 2px #c59b38;z-index:2;}
+.culture-app .palace-front .pf-real-tile.is-turning {z-index:3;}
+.culture-app .palace-front .pf-flip-shimmer {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;}
+.culture-app .palace-front .pf-flip-shimmer::after {content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,#f2d79377 48%,#fff2c5aa 50%,transparent 60%);animation:pf-piece-shimmer 1s ease-out both;}
+@keyframes pf-piece-shimmer {from{transform:translateX(-80%);opacity:0}35%{opacity:.8}to{transform:translateX(80%);opacity:0}}
+@media(max-width:1023px){.culture-app .pf-high-craft .pf-trackball-panel {justify-content:center;gap:var(--ch-space-16);margin:15px 0;}.culture-app .pf-high-craft .pf-trackball {width:116px;height:116px;}.culture-app .pf-high-craft .pf-trackball-cross::after {top:-44px;height:88px;}.culture-app .pf-high-craft .pf-axis-row output {font-size:var(--ch-text-12);min-width:48px;}.culture-app .pf-high-craft .pf-axis-row button {width:32px;}.culture-app .palace-front .pf-tile-front b {font-size:var(--ch-text-32);}.culture-app .palace-front .pf-tile-front>span {font-size:var(--ch-text-12);}}
+@media(prefers-reduced-motion:reduce){.culture-app .palace-front .pf-real-tile .pf-tile-rotor {transition:none;}.culture-app .palace-front .pf-flip-shimmer {display:none;}.culture-app .palace-front .pf-real-tile {animation:none;}}
+
+.culture-app .palace-front:not(.station-checkpoint) .pf-real-tile { clip-path: none; }
+
+/* Each back is a clipped window onto the same full-board crop. */
+.culture-app .palace-front .pf-tile-back { background-image: none; }
+.culture-app .palace-front .pf-tile-photo {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  object-fit: cover;
+  left: var(--pf-piece-x);
+  top: var(--pf-piece-y);
+}
+.culture-app .palace-front .pf-tile-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #0006;
+  pointer-events: none;
+}
+.culture-app .palace-front .pf-tile-back .pf-tile-number { z-index: 1; }
+.culture-app .palace-front .is-whole .pf-tile-rotor {
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+}
+.culture-app .palace-front .is-whole :is(.pf-tile-number, .pf-tile-front),
+.culture-app .palace-front .is-whole .pf-tile-back::after { visibility: hidden; }
+.culture-app .palace-front .is-whole .pf-real-tile {
+  background: none;
+  clip-path: none;
+  box-shadow: none;
+}
+.culture-app .palace-front .is-whole .pf-real-tile:is(:hover, :focus-visible) {
+  outline: 2px solid #eac669;
+  outline-offset: -2px;
+}
+.culture-app .palace-front .is-whole > .pf-flip-shimmer::after { animation-duration: 900ms; }
+.culture-app .pf-high-craft .is-play .pf-axis-row button { width: 44px; }
+.culture-app .pf-high-craft .is-play .pf-alignment-meter { padding: 5px 10px; margin: 0; }
+.culture-app .pf-high-craft .is-play .pf-trackball-panel { margin: 8px 0; }
+.culture-app .pf-high-craft .is-play .pf-axis-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; }
+.culture-app .pf-high-craft .is-play .pf-axis-row { gap: 3px; justify-content: center; }
+.culture-app .pf-high-craft .is-play .pf-axis-row output { min-width: 36px; }
+@media (max-width: 1023px) {
+  .culture-app .pf-high-craft .is-play .pf-trackball { width: 104px; height: 104px; }
+}
+@media (max-width: 700px) {
+  .culture-app .pf-high-craft .is-play .pf-trackball-panel { flex-direction: column; gap: 4px; }
+  .culture-app .pf-high-craft .is-play .pf-axis-controls { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .culture-app .palace-front .is-whole .pf-tile-rotor { transition: none; }
+}

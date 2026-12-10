@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Aperture,
   Camera,
+  Check,
   Crosshair,
   ImagePlus,
   LoaderCircle,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import type { Place } from "./game-data";
 import { useLanguage } from "./LanguageProvider";
+import { useSpotlightStep } from "./SpotlightGuide";
 
 export default function ArtifactScanner({
   onCapture,
@@ -33,6 +35,7 @@ export default function ArtifactScanner({
   const [cameraPending, setCameraPending] = useState(false);
   const [bright, setBright] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
+  const [sampleSelected, setSampleSelected] = useState(false);
   const [notice, setNotice] = useState("");
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
@@ -40,6 +43,13 @@ export default function ArtifactScanner({
   const mounted = useRef(true);
   const upload = useRef<HTMLInputElement>(null);
   const reduced = useReducedMotion();
+  useSpotlightStep({
+    id: scanning ? "campus-scanning" : preview || sampleSelected || camera ? "campus-scan-photo" : "campus-photo-source",
+    target: '.scanner-console', number: preview || sampleSelected || camera || scanning ? 4 : 3, priority: 30,
+    title: scanning ? t("Đang mở câu chuyện mẫu", "Opening the sample story") : preview || sampleSelected || camera ? t("Quét để mở câu chuyện", "Scan to open the story") : t("Chọn ảnh cho trải nghiệm mẫu", "Choose a photo for the sample experience"),
+    description: t("Tải ảnh lên hoặc chọn Thử ảnh mẫu, rồi bấm nút quét tròn ở giữa để mở câu chuyện.", "Upload a photo or choose Try a sample, then use the round scan button to open the story."),
+    instruction: scanning ? t("Chờ câu chuyện mở ra", "Wait for the story to open") : preview || sampleSelected || camera ? t("Bấm nút quét tròn", "Choose the round scan button") : t("Chọn Tải ảnh lên hoặc Thử ảnh mẫu", "Choose Upload photo or Try a sample"),
+  });
 
   useEffect(() => {
     mounted.current = true;
@@ -139,8 +149,8 @@ export default function ArtifactScanner({
       setPreview(url);
       setNotice(
         t(
-          "Đã chọn ảnh. Bản demo sẽ mở câu chuyện và quiz mẫu của địa điểm này.",
-          "Photo selected. This demo opens the location's sample story and quiz.",
+          "Đã chọn ảnh. Bấm quét để mở câu chuyện và câu hỏi của địa điểm.",
+          "Photo selected. Scan to open the location’s story and questions.",
         ),
       );
     } catch {
@@ -207,9 +217,6 @@ export default function ArtifactScanner({
               ? t("CAMERA TRỰC TIẾP", "LIVE CAMERA")
               : t("GÓC NHÌN THÁM HIỂM", "EXPLORER VIEW")}
           </span>
-          <span className="demo-label">
-            {t("BẢN TRẢI NGHIỆM", "DEMO MODE")}
-          </span>
         </div>
         <div className="viewfinder-tools">
           <button
@@ -218,7 +225,7 @@ export default function ArtifactScanner({
             aria-pressed={bright}
             onClick={() => setBright(!bright)}
           >
-            {bright ? <Zap size={18} /> : <ZapOff size={18} />}
+            {bright ? <Zap aria-hidden="true" size={18} /> : <ZapOff aria-hidden="true" size={18} />}
           </button>
           <button
             className={`scanner-tool ${camera ? "active" : ""}`}
@@ -231,11 +238,11 @@ export default function ArtifactScanner({
             onClick={toggleCamera}
           >
             {cameraPending ? (
-              <LoaderCircle className="spin" size={18} />
+              <LoaderCircle aria-hidden="true" className="spin" size={18} />
             ) : camera ? (
-              <VideoOff size={18} />
+              <VideoOff aria-hidden="true" size={18} />
             ) : (
-              <Camera size={18} />
+              <Camera aria-hidden="true" size={18} />
             )}
           </button>
         </div>
@@ -310,7 +317,7 @@ export default function ArtifactScanner({
         )}
         <div className="scanner-caption">
           <span className="scanner-status">
-            <Crosshair size={14} />
+            <Crosshair aria-hidden="true" size={14} />
             {scanning
               ? t("ĐANG GIẢI MÃ DẤU VẾT…", "DECODING THE CLUES…")
               : t("DẤU VẾT ĐÃ TRONG TẦM NGẮM", "DISCOVERY IN SIGHT")}
@@ -336,7 +343,7 @@ export default function ArtifactScanner({
           disabled={scanning}
         >
           <span className="console-icon">
-            <ImagePlus size={21} />
+            <ImagePlus aria-hidden="true" size={21} />
           </span>
           <span>{t("Tải ảnh lên", "Upload photo")}</span>
         </button>
@@ -351,9 +358,9 @@ export default function ArtifactScanner({
           >
             <span>
               {scanning ? (
-                <LoaderCircle size={30} className="spin" />
+                <LoaderCircle aria-hidden="true" size={30} className="spin" />
               ) : (
-                <Aperture size={33} strokeWidth={1.6} />
+                <Aperture aria-hidden="true" size={33} strokeWidth={1.6} />
               )}
             </span>
           </motion.button>
@@ -366,6 +373,7 @@ export default function ArtifactScanner({
         <button
           className="upload-button"
           onClick={() => {
+            setSampleSelected(true);
             setPreview(null);
             if (camera) {
               stream.current?.getTracks().forEach((track) => track.stop());
@@ -382,7 +390,7 @@ export default function ArtifactScanner({
           disabled={scanning}
         >
           <span className="console-icon">
-            <Sparkles size={21} />
+            <Sparkles aria-hidden="true" size={21} />
           </span>
           <span>{t("Thử ảnh mẫu", "Try a sample")}</span>
         </button>
@@ -396,7 +404,7 @@ export default function ArtifactScanner({
         />
       </div>
       <div className="scanner-notice" role="status">
-        <ScanLine size={14} />
+        {preview && !scanning ? <Check size={14} aria-hidden="true" /> : <ScanLine size={14} aria-hidden="true" />}
         <span>
           {notice ||
             t(

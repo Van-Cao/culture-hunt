@@ -1,0 +1,110 @@
+.culture-app .palace-image-frame {
+  min-inline-size: 0;
+  outline: 1px solid var(--ch-border);
+  outline-offset: -1px;
+  border-radius: var(--ch-radius-medium);
+  box-shadow: var(--ch-shadow-raised);
+}
+
+.palace-image-frame--observation { aspect-ratio: 16 / 10; }
+.palace-image-frame--thumbnail { aspect-ratio: 1; }
+
+.culture-app .palace-image-expand {
+  position: absolute;
+  inset: auto var(--ch-space-8) var(--ch-space-8) auto;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-4);
+  min-block-size: var(--ch-touch-target);
+  padding-inline: var(--ch-space-8);
+  border-radius: var(--ch-radius-small);
+  background: var(--ch-paper);
+  color: var(--ch-ink);
+  font-size: var(--ch-text-12);
+  font-weight: 650;
+}
+
+.culture-app .station-image.palace-image-frame { overflow: hidden; }
+.culture-app .station-image.palace-image-frame--observation { background: var(--ch-ink); }
+.culture-app .station-image:is(.palace-image-frame--observation, .palace-image-frame--thumbnail) > .station-image-fallback {
+  position: absolute;
+  inset: 0;
+  min-block-size: 0;
+  background: var(--ch-paper);
+  color: var(--ch-ink);
+}
+.culture-app .station-checkpoint .station-image.palace-image-frame--observation > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.culture-app .station-checkpoint .rebus-clue-image {
+  display: grid;
+  place-items: center;
+  background: var(--ch-paper);
+}
+
+.culture-app .station-checkpoint .rebus-clue-image > img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+.culture-app .learning-photo-shell { background: var(--ch-ink); overflow: hidden; }
+
+.culture-app .drafting-plate,
+.culture-app .drafting-diagram {
+  --drafting-paper: var(--ch-paper);
+  --drafting-ink: var(--ch-ink);
+  --drafting-fill: color-mix(in srgb, var(--drafting-ink) 9%, var(--drafting-paper));
+  --drafting-rule: color-mix(in srgb, var(--drafting-ink) 42%, var(--drafting-paper));
+  --drafting-grid: color-mix(in srgb, var(--drafting-ink) 12%, transparent);
+  --drafting-accent: var(--ch-brass-ink);
+  --drafting-seat-chair: var(--ch-terracotta-ink);
+  --drafting-seat-prime-minister: var(--ch-olive-ink);
+  --drafting-stroke-width: 1.5px;
+  --drafting-font: var(--font-field-mono), monospace;
+  color: var(--drafting-ink);
+  font: var(--ch-text-12)/1.5 var(--drafting-font);
+}
+
+.culture-app .drafting-plate {
+  --zoom-background: var(--drafting-fill);
+  background-color: var(--drafting-paper);
+  background-image:
+    linear-gradient(var(--drafting-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--drafting-grid) 1px, transparent 1px);
+  background-size: var(--ch-space-16) var(--ch-space-16);
+}
+
+.culture-app .drafting-diagram { display: block; max-inline-size: 100%; overflow: hidden; }
+.drafting-diagram text { fill: var(--drafting-ink); }
+.drafting-fill { fill: var(--drafting-fill); }
+.drafting-diagram :is(.drafting-outline, .drafting-surface, .drafting-guide, .plan-route) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--drafting-stroke-width);
+}
+.drafting-outline { fill: none; stroke: var(--drafting-ink); }
+.drafting-surface { fill: var(--drafting-fill); stroke: var(--drafting-ink); }
+.drafting-guide { fill: none; stroke: var(--drafting-rule); }
+.drafting-diagram .plan-route { color: var(--drafting-accent); }
+
+.culture-app .drafting-plate .terminal-meta,
+.culture-app .drafting-plate .terminal-blueprint-stamp {
+  color: var(--ch-muted-ink);
+  font-family: var(--drafting-font);
+}
+
+.culture-app .station-checkpoint .terminal-blueprint.drafting-plate,
+.culture-app .station-checkpoint .terminal-dial-panel.drafting-plate {
+  border: 0;
+  background-color: var(--drafting-paper);
+}
+
+.culture-app .drafting-plate .blueprint-numbers {
+  background: var(--drafting-fill);
+  font-family: var(--drafting-font);
+}
+

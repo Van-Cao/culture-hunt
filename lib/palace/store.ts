@@ -1,14 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { hcmusCheckpointIds } from "../hcmus/checkpoints";
 import { all, one, execute, transaction } from "../database";
-import { getCheckpointQuestions, publicQuestion, QUESTION_BANK_VERSION, type ScoredQuestion } from "./questions";
+import { getCheckpointQuestions, publicQuestion, checkpointBankVersion, type ScoredQuestion } from "./questions";
 import { isCorrectQuestionAnswer, isValidQuestionAnswer } from "./question-response";
 import type { QuestionAnswer } from "./question-types";
 import { checkpointIds, PALACE_XP, type CheckpointId } from "./checkpoints";
-import type { Attempt, JourneyRun, PalaceState, RecognitionMode, Visit } from "./types";
+import type { Attempt, JourneyRun, PalaceState, RecognitionMode, RecognitionReasonCode, Visit } from "./types";
+import { isPuzzleStation } from "./stations";
 
 export class GameError extends Error {
-  constructor(message: string, public status = 400) { super(message); }
+  constructor(
+    message: string,
+    public status = 400,
+    public code?: RecognitionReasonCode,
+    public retryAfterSeconds?: number,
+  ) { super(message); }
 }
 function visitQuestions(snapshot: unknown): ScoredQuestion[] {
   return typeof snapshot === "string" ? JSON.parse(snapshot) as ScoredQuestion[] : [];
@@ -31,7 +37,7 @@ async function loadState(owner: string): Promise<PalaceState> {
     for (const v of storedVisits.filter(visit => visit.run_id === row.id)) {
       const id = v.checkpoint_id as CheckpointId;
       let quiz = visitQuestions(v.quiz_json);
-      if (row.status === "active" && !v.completed_at && (!quiz.length || quiz.some(q => q.bankVersion !== QUESTION_BANK_VERSION))) {
+      if (row.status === "active" && !v.completed_at && (!quiz.length || quiz.some(q => q.bankVersion !== checkpointBankVersion(id)))) {
         quiz = getCheckpointQuestions(id);
         await execute("UPDATE visits SET quiz_json = ? WHERE run_id = ? AND checkpoint_id = ?", [JSON.stringify(quiz), row.id, id]);
       }
@@ -86,13 +92,14 @@ export async function answerCheckpoint(owner: string, runId: string, checkpointI
     if (!visit) throw new GameError("Nhận diện địa điểm trước khi trả lời. / Identify the checkpoint first.", 409);
     const quiz = visitQuestions(visit.quiz_json), question = quiz.find(q => q.id === questionId);
     if (!question || !isValidQuestionAnswer(question, answer)) throw new GameError("Câu hỏi không hợp lệ. / Invalid question.", 409);
-    if (question.bankVersion !== QUESTION_BANK_VERSION) throw new GameError("Bộ câu hỏi cũ đã ngừng sử dụng. Bắt đầu lượt mới. / The old question bank has been retired. Start a new run.", 409);
+    if (question.bankVersion !== checkpointBankVersion(checkpointId)) throw new GameError("Bộ câu hỏi cũ đã ngừng sử dụng. Bắt đầu lượt mới. / The old question bank has been retired. Start a new run.", 409);
     const passed = new Set((await all("SELECT question_id FROM attempts WHERE run_id = ? AND checkpoint_id = ? AND correct = 1", [runId, checkpointId])).map(a => String(a.question_id)));
     if (passed.has(question.id)) return { correct: true, state: await loadState(owner) };
     if (run.status !== "active" || visit.completed_at) throw new GameError("Lượt chơi đã kết thúc. / This run has ended.", 409);
     await requireAvailable(owner, runId, checkpointId);
-    if (quiz.find(q => !passed.has(q.id))?.id !== question.id) throw new GameError("Hoàn thành câu trước để tiếp tục. / Complete the previous question first.", 409);
-    const correct = isCorrectQuestionAnswer(question, answer), at = new Date().toISOString();
+    if (checkpointId !== "facade" && !isPuzzleStation(checkpointId) && quiz.find(q => !passed.has(q.id))?.id !== question.id) throw new GameError("Hoàn thành câu trước để tiếp tục. / Complete the previous question first.", 409);
+    const artifactProof = question.id === "th-m4-photo-capture-radio" ? await one("SELECT id FROM recognitions WHERE run_id = ? AND checkpoint_id = 'bunker' AND result = ? LIMIT 1", [runId, answer === "demo" ? "radio:sample" : "radio:verified"]) : true;
+    const correct = Boolean(artifactProof) && isCorrectQuestionAnswer(question, answer), at = new Date().toISOString();
     await execute("INSERT INTO attempts(run_id, checkpoint_id, at, answer, answer_json, correct, question_id) VALUES(?, ?, ?, ?, ?, ?, ?)", [runId, checkpointId, at, typeof answer === "number" ? answer : -1, JSON.stringify(answer), correct ? 1 : 0, question.id]);
     if (correct) passed.add(question.id);
     if (quiz.every(q => passed.has(q.id))) {

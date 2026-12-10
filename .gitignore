@@ -20,6 +20,7 @@ __pycache__/
 /coverage
 /.culture-hunt/
 /output/playwright/
+/output/reference-inspection/
 /.playwright-cli/
 
 # next.js

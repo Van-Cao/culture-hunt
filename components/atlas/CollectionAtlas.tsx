@@ -41,6 +41,7 @@ export default function CollectionAtlas({ game, campusProgress, name, savedDesti
   const xp = destinations.reduce((sum, d) => sum + d.xp, 0);
   const earned = badges.filter(b => b.earned).length;
   const completeDestinations = destinations.filter(d => d.completed === d.total).length;
+  const featured = destinations.flatMap(destination => destination.stops.filter(stop => stop.done).map(stop => ({ destination, stop }))).sort((a, b) => (b.stop.at || "").localeCompare(a.stop.at || ""))[0];
   const favoriteStories = destinations.flatMap(d => d.stops.filter(s => favorites.includes(`${d.id}:${s.id}`)).map(s => ({ destination: d, stop: s })));
   const date = (at: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(at));
 
@@ -92,6 +93,14 @@ export default function CollectionAtlas({ game, campusProgress, name, savedDesti
       <div className="atlas-passport-stamp" aria-label={t("Hộ chiếu khám phá Sài Gòn", "Saigon explorer passport")}><Compass size={31} strokeWidth={1.1} /><strong>SAIGON</strong><small>EXPLORER / 01</small></div>
     </div>
     <div className="atlas-summary"><span><MapPin size={16} /><strong>{completeDestinations}<small>/{destinations.length}</small></strong>{t("địa điểm hoàn thành", "destinations completed")}</span><span><Flag size={16} /><strong>{totalStops}<small>/{totalPossible}</small></strong>{t("dấu ấn", "discoveries")}</span><span><Award size={16} /><strong>{earned}</strong>{t("huy hiệu", "badges")}</span><span><Zap size={16} /><strong>{xp}</strong>XP</span></div>
+    {tab === "map" && !selected && game.state && !game.error && <section className="atlas-feature" aria-label={t("Dấu ấn nổi bật", "Featured discovery")}>
+      {featured ? <Image src={featured.stop.photo} alt="" width={108} height={100} /> : <Compass size={42} strokeWidth={1.2} aria-hidden="true" />}
+      <div><span className="atlas-eyebrow">{featured ? t("MỘT CÂU CHUYỆN BẠN ĐÃ MỞ", "A STORY YOU HAVE UNLOCKED") : t("TRANG ĐẦU TIÊN ĐANG CHỜ", "YOUR FIRST PAGE AWAITS")}</span>
+        <h3>{featured ? featured.stop.title : t("Bắt đầu dấu ấn đầu tiên.", "Make your first discovery.")}</h3>
+        <p>{featured ? featured.destination.shortTitle : t("Hoàn thành một trạm để lưu câu chuyện và nhận con dấu của riêng bạn.", "Complete a stop to keep its story and earn your own stamp.")}</p>
+        <button onClick={() => featured ? navigate(featured.destination.id) : onPlay("palace")}>{featured ? t("Xem dấu ấn tại đây", "View discoveries here") : t("Khám phá Dinh Độc Lập", "Explore Independence Palace")}<ArrowRight size={16} aria-hidden="true" /></button>
+      </div>
+    </section>}
     <div className="atlas-top-actions"><nav className="atlas-tabs" aria-label={t("Các phần của hộ chiếu", "Passport sections")}>
       {tabs.map(item => { const Icon = tabIcons[item]; return <button key={item} aria-current={tab === item ? "page" : undefined} onClick={() => navigate(null, item)}><Icon size={16} />{item === "map" ? t("Bản đồ", "Map") : item === "badges" ? t("Huy hiệu", "Badges") : item === "journal" ? t("Nhật ký", "Journal") : t("Đã lưu", "Saved")}{item === "saved" && favorites.length + savedDestinations.length > 0 && <small>{favorites.length + savedDestinations.length}</small>}</button>; })}
     </nav><button className="atlas-share-passport" disabled={!game.state} onClick={() => setShare({ kind: "city", title: t("Sài Gòn, những dấu ấn của tôi.", "Saigon, my discoveries."), subtitle: "CULTURE HUNT / SAIGON", completed: completeDestinations, total: destinations.length, xp, marks: destinations.map(d => ({ id: d.id, completed: d.completed, total: d.total })) })}><Share2 size={15} />{t("Chia sẻ hộ chiếu", "Share passport")}</button></div>

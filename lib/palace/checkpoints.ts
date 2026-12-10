@@ -221,7 +221,7 @@ const features: Record<CheckpointId, { vi: string[]; en: string[] }> = {
 export function getCheckpoints(locale: Locale = "vi") {
   return catalog.map((entry) => {
     const questions = getPublicCheckpointQuestions(entry.id);
-    const question = questions.find(q => q.kind === "single")!;
+    const question = (questions.find(q => q.kind === "single") || questions[0]);
     return ({
     ...entry,
     name: entry.name[locale],

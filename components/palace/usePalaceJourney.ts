@@ -1,7 +1,7 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CheckpointId } from "@/lib/palace/checkpoints";
-import type { PalaceState, RecognitionResult } from "@/lib/palace/types";
+import type { PalaceState, RecognitionReasonCode, RecognitionResult } from "@/lib/palace/types";
 import type { QuestionAnswer } from "@/lib/palace/question-types";
 
 async function json<T>(url: string, options?: RequestInit): Promise<T> {
@@ -17,6 +17,18 @@ export function usePalaceJourney() {
   const [state, setState] = useState<PalaceState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [retrySeconds, setRetrySeconds] = useState(0);
+  const [retryUntil, setRetryUntil] = useState(0);
+  const recognizing = useRef(false);
+  useEffect(() => {
+    if (!retryUntil) return;
+    const timer = window.setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((retryUntil - Date.now()) / 1000));
+      setRetrySeconds(remaining);
+      if (!remaining) window.clearInterval(timer);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [retryUntil]);
   const reload = useCallback(async () => {
     try {
       setState(await json<PalaceState>("/api/palace"));
@@ -61,22 +73,46 @@ export function usePalaceJourney() {
       }),
     );
   }
-  function recognize(
+  async function recognize(
     runId: string,
     checkpointId: CheckpointId,
     photo: File | CheckpointId,
-  ) {
-    const body = new FormData();
-    body.set("runId", runId);
-    body.set("checkpointId", checkpointId);
-    if (typeof photo === "string") body.set("sampleId", photo);
-    else body.set("photo", photo);
-    return run(() =>
-      json<{ state: PalaceState; recognition: RecognitionResult }>(
-        "/api/palace/recognize",
-        { method: "POST", body },
-      ),
-    );
+  ): Promise<{ recognition: RecognitionResult } | { failure: RecognitionFailure } | null> {
+    if (busy || recognizing.current || Date.now() < retryUntil) return null;
+    recognizing.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const body = new FormData();
+      body.set("runId", runId);
+      body.set("checkpointId", checkpointId);
+      if (typeof photo === "string") body.set("sampleId", photo);
+      else body.set("photo", photo);
+      const response = await fetch("/api/palace/recognize", { method: "POST", body });
+      if (response.status >= 500) return { failure: { code: "connection" } };
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        if (response.status === 429) {
+          const seconds = Number(data?.retryAfterSeconds ?? response.headers.get("Retry-After"));
+          const wait = Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 60;
+          setRetryUntil(Date.now() + wait * 1000);
+          setRetrySeconds(wait);
+          return { failure: { code: "rate_limited" } };
+        }
+        if (data?.reason_code === "too_large" || response.status === 413)
+          return { failure: { code: "too_large" } };
+        if (data?.reason_code === "bad_format") return { failure: { code: "bad_format" } };
+        return { failure: { code: "checkpoint_unavailable" } };
+      }
+      const result: { state: PalaceState; recognition: RecognitionResult } = await response.json();
+      setState(result.state);
+      return result;
+    } catch {
+      return { failure: { code: "connection" } };
+    } finally {
+      recognizing.current = false;
+      setBusy(false);
+    }
   }
   function answer(runId: string, checkpointId: CheckpointId, answer: QuestionAnswer, questionId: string) {
     return run(() =>
@@ -87,7 +123,12 @@ export function usePalaceJourney() {
       }),
     );
   }
-  return { state, busy, error, reload, start, recognize, answer };
+  return { state, busy, error, reload, start, recognize, answer, retrySeconds };
 }
+
+export type RecognitionFailure = {
+  code: RecognitionReasonCode | "connection" | "checkpoint_unavailable";
+  checkpointId?: CheckpointId | null;
+};
 
 export type PalaceGame = ReturnType<typeof usePalaceJourney>;

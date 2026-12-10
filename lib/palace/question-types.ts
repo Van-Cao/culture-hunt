@@ -1,6 +1,6 @@
 export type QuestionText = { vi: string; en: string };
 export type QuestionAnswer = number | number[] | string;
-export type QuestionKind = "single" | "multi" | "order" | "number" | "match";
+export type QuestionKind = "single" | "multi" | "order" | "number" | "match" | "alignment" | "scale" | "word" | "hotspot" | "clock";
 export type LearningCard = { title: QuestionText; text: QuestionText; asset?: string };
 export type LearningReveal = { kind: "tam" | "painting" | "compare" | "roof" | "signal"; title: QuestionText; text: QuestionText };
 export type LearningScene = {

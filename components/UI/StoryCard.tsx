@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { Mission, Place } from "./game-data";
 import { useLanguage } from "./LanguageProvider";
+import { useSpotlightStep } from "./SpotlightGuide";
 
 export default function StoryCard({
   mission,
@@ -27,6 +28,13 @@ export default function StoryCard({
   completed: boolean;
 }) {
   const { t, locale } = useLanguage();
+  useSpotlightStep({
+    id: "campus-story-clues", target: '.story-copy .audio-player', number: 4, priority: 40,
+    title: t("Đọc câu chuyện, tìm manh mối", "Read the story, find the clues"),
+    description: t("Đọc nội dung bên dưới hoặc nghe thuyết minh. Khi sẵn sàng, bấm Sẵn sàng giải mã để trả lời câu đố của trạm.", "Read the story below or listen to its narration. When you are ready, choose Ready to decode to answer the checkpoint’s question."),
+    instruction: t("Đọc câu chuyện hoặc bắt đầu tự khám phá", "Read the story or start exploring"),
+    button: t("Tôi sẵn sàng khám phá", "I’m ready to explore"), action: "play", finishOnTarget: true,
+  });
   const [playing, setPlaying] = useState(false);
   const [audioStatus, setAudioStatus] = useState("");
   useEffect(
@@ -124,7 +132,7 @@ export default function StoryCard({
           aria-label={
             playing
               ? t("Dừng nghe câu chuyện", "Stop story audio")
-              : t("Nghe câu chuyện", "Listen to the story")
+              : t("Nghe lời dẫn", "Play narration")
           }
         >
           <span className="audio-play">
@@ -142,8 +150,8 @@ export default function StoryCard({
             </strong>
             <small>
               {t(
-                "Tiếng Việt · Giọng đọc thiết bị",
-                "English · Device text-to-speech",
+                "Thuyết minh di sản · Tiếng Việt",
+                "Heritage narration · English",
               )}
             </small>
           </span>

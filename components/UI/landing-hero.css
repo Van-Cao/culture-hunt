@@ -37,7 +37,7 @@
 .travel-hero-photo img { object-fit: cover; object-position: center 55%; }
 .travel-hero-shade {
   z-index: -2;
-  background: linear-gradient(180deg, #102f3380 0%, #102f3345 25%, #102f336b 52%, #102f3325 70%, #102f33cf 100%);
+  background: linear-gradient(180deg, #0b2526d9 0%, #102f338c 24%, #102f33b8 52%, #102f3370 74%, #102f33e6 100%);
 }
 .travel-hero-content {
   position: relative;
@@ -66,8 +66,8 @@
 }
 .travel-hero h1 span { color: var(--intro-lime); }
 .intro-page .travel-hero-content > p {
-  max-width: 440px;
-  font-size: 13px;
+  max-width: 520px;
+  font-size: 16px;
   line-height: 1.9;
   text-wrap: balance;
   margin-bottom: 30px;
@@ -85,7 +85,7 @@
 }
 .travel-hero .intro-start svg { color: inherit; }
 .intro-page .travel-hero .intro-start:hover { background: var(--intro-paper); transform: translateY(-3px); }
-.travel-guest-note { margin-top: 15px; font-size: 10px; color: #f6f5efdd; }
+.travel-guest-note { margin-top: 15px; font-size: 13px; color: #f6f5ef; }
 .travel-touch-hint { display: none; }
 @media (any-pointer: coarse) {
   .travel-hero {
@@ -139,7 +139,7 @@
   .travel-hero-content { padding-block: 150px 210px; }
   .intro-page .travel-hero h1 { font-size: clamp(39px, 9.5vw, 72px); margin-block: 25px 22px; }
   .travel-eyebrow { font-size: 8px; letter-spacing: 1.5px; }
-  .intro-page .travel-hero-content > p { max-width: 320px; font-size: 12px; }
+  .intro-page .travel-hero-content > p { max-width: 360px; font-size: 16px; }
   .travel-guest-note { max-width: 240px; line-height: 1.8; }
   .travel-hero-bottom { grid-template-columns: 1fr auto; gap: 14px; bottom: 22px; padding-top: 17px; }
   .travel-location { gap: 7px; }

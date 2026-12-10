@@ -13,38 +13,10 @@ import {
   recordRecognition,
 } from "@/lib/palace/store";
 import { identifyPhoto } from "@/lib/palace/recognition";
+import { boundedForm } from "@/lib/palace/photo-form";
 import type { RecognitionResult } from "@/lib/palace/types";
 
 const limits = new Map<string, { count: number; until: number }>();
-const MAX_BODY = 6 * 1024 * 1024;
-async function boundedForm(request: Request) {
-  if (!request.headers.get("content-type")?.startsWith("multipart/form-data"))
-    throw new GameError("Gửi ảnh bằng biểu mẫu. / Use a multipart photo form.");
-  const reader = request.body?.getReader();
-  if (!reader) throw new GameError("Thiếu ảnh. / Missing photo.");
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY) {
-      await reader.cancel();
-      throw new GameError(
-        "Ảnh tối đa 5 MB. / Maximum photo size is 5 MB.",
-        413,
-      );
-    }
-    chunks.push(value);
-  }
-  try {
-    return await new Response(Buffer.concat(chunks), {
-      headers: { "Content-Type": request.headers.get("content-type")! },
-    }).formData();
-  } catch {
-    throw new GameError("Biểu mẫu không hợp lệ. / Invalid photo form.");
-  }
-}
 export async function POST(request: Request) {
   try {
     checkOrigin(request);
@@ -52,12 +24,14 @@ export async function POST(request: Request) {
     const now = Date.now();
     // Bound this process-local demo throttle. A deployed multi-replica service needs shared rate limiting.
     for (const [key, entry] of limits)
-      if (entry.until < now) limits.delete(key);
+      if (entry.until <= now) limits.delete(key);
     const limit = limits.get(owner) || { count: 0, until: now + 60_000 };
     if (limit.count >= 20)
       throw new GameError(
-        "Bạn quét hơi nhanh. Thử lại sau một phút. / Please wait a minute before scanning again.",
+        "Bạn quét hơi nhanh. / Too many scans.",
         429,
+        "rate_limited",
+        Math.ceil((limit.until - now) / 1000),
       );
     limit.count++;
     limits.set(owner, limit);
@@ -84,18 +58,19 @@ export async function POST(request: Request) {
         status: "matched",
         checkpointId: sampleId,
         mode: "sample",
+        reason_code: null,
         reason:
           "Đã đối chiếu ảnh mẫu của checkpoint. / Bundled checkpoint reference selected.",
       };
     } else {
       const photo = form.get("photo");
-      if (
-        !(photo instanceof File) ||
-        !photo.size ||
-        photo.size > 5 * 1024 * 1024
-      )
+      if (!(photo instanceof File) || !photo.size)
+        throw new GameError("Thiếu ảnh hợp lệ. / Missing valid photo.", 400, "bad_format");
+      if (photo.size > 5 * 1024 * 1024)
         throw new GameError(
           "Chọn ảnh tối đa 5 MB. / Select a photo up to 5 MB.",
+          400,
+          "too_large",
         );
       recognition = await identifyPhoto(Buffer.from(await photo.arrayBuffer()));
     }
@@ -106,6 +81,7 @@ export async function POST(request: Request) {
       recognition = {
         ...recognition,
         status: "mismatch",
+        reason_code: "other_checkpoint",
         reason:
           "Ảnh thuộc một checkpoint khác. Hãy kiểm tra gợi ý của điểm hiện tại. / This is another checkpoint. Check the current clue.",
       };

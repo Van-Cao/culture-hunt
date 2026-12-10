@@ -1,0 +1,130 @@
+/* Shared presentation for the explorer shell; game surfaces keep their own layout. */
+.culture-app {
+  --paper-surface: #fffdf7;
+  --paper-line: #d8dece;
+  --ink-muted: #536451;
+  --brand-forest: #214b3b;
+  --accent-lime: #d7ef9d;
+}
+.culture-app :is(.section-heading h2, .home-welcome h1, .profile-page-title h1, .palace-title-row h1, .atlas-passport-header h2) { text-wrap: balance; }
+.culture-app :is(.eyebrow, .section-count, .profile-kicker, .atlas-eyebrow) { font-size: var(--ch-text-12); line-height: 1.6; letter-spacing: 1.1px; }
+.culture-app :is(.welcome-city, .welcome-eyebrow) { font-size: var(--ch-text-14); color: #dae6da; }
+.culture-app .xp-detail strong { font-size: var(--ch-text-14); }
+.culture-app .xp-detail > div:first-child > span, .culture-app .xp-detail small { font-size: var(--ch-text-12); }
+.culture-app .xp-detail small { color: #d0dfce; line-height: 1.5; }
+.culture-app .home-welcome { max-width: 1280px; padding-bottom: 28px; }
+.culture-app .home-content { display: flex; flex-direction: column; gap: 30px; }
+.culture-app .home-content > * { margin-block: 0; }
+.culture-app .adventure-banner { border-radius: 18px; height: 210px; }
+.culture-app .banner-copy > strong { text-wrap: balance; }
+.culture-app .home-destinations { min-width: 0; }
+.culture-app .discovery-card { background: var(--paper-surface); border: 1px solid var(--paper-line); border-radius: 18px; }
+.culture-app .discovery-photo { isolation: isolate; height: 245px; }
+.culture-app .discovery-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #132f2220 15%, transparent 35%, #132f22dd 100%); pointer-events: none; z-index: 0; }
+.culture-app .discovery-photo > :is(.discovery-tag, .photo-xp, .discovery-photo-title) { z-index: 1; }
+.culture-app .discovery-photo-title { position: absolute; bottom: 22px; left: 22px; right: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fffdf2; font-family: var(--font-editorial), Georgia, serif; font-size: var(--ch-text-32); line-height: 1.25; text-align: left; text-wrap: balance; }
+.culture-app .discovery-photo-title svg { flex-shrink: 0; }
+.culture-app .photo-xp { top: 56px; bottom: auto; left: 18px; right: auto; }
+.culture-app .save-place { width: 44px; height: 44px; top: 15px; right: 15px; }
+.culture-app .discovery-accessible-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.culture-app .discovery-copy > p { margin-top: 8px; }
+.culture-app .discovery-card-bottom { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--paper-line); }
+.culture-app .discovery-card-bottom > button { background: #edf1e4; padding: 8px 14px; border-radius: 8px; color: var(--brand-forest); }
+.culture-app .destination-filters { gap: 8px; }
+.culture-app .destination-filters > button { padding-inline: 18px; }
+.culture-app .today-quest { border: 1px solid var(--paper-line); background: #edf1e5; padding: 22px; border-radius: 16px; }
+.culture-app .today-quest > button { width: 48px; height: 48px; background: var(--brand-forest); color: #fffdf7; border-radius: 50%; }
+.culture-app .palace-title-row { padding-bottom: 16px; }
+.culture-app .palace-overline { font-size: var(--ch-text-12); letter-spacing: 1px; }
+.culture-app .palace-play-layout > .palace-inline-checkpoint { grid-column: 2; grid-row: 1; align-self: start; }
+.culture-app .palace-play-layout > .palace-game-atlas { grid-column: 1; grid-row: 1; min-width: 0; }
+.culture-app .palace-quest-copy > .palace-button { border-radius: 9px; }
+.culture-app .atlas-experience { margin-top: 16px; }
+.culture-app .atlas-passport-header p { font-size: var(--ch-text-16); }
+.culture-app .atlas-summary > span, .culture-app .atlas-summary small { font-size: var(--ch-text-14); }
+.culture-app .atlas-summary { gap: 18px 28px; margin-top: 22px; padding-block: 16px; }
+.culture-app .atlas-feature { display: flex; align-items: center; gap: 22px; margin-top: 24px; padding: 22px; background: var(--paper-surface); border: 1px solid var(--paper-line); border-radius: 16px; }
+.culture-app .atlas-feature > img { width: 108px; height: 100px; object-fit: cover; border-radius: 9px; flex-shrink: 0; }
+.culture-app .atlas-feature > svg { color: #77894d; flex-shrink: 0; }
+.culture-app .atlas-feature > div { flex: 1; min-width: 0; }
+.culture-app .atlas-feature h3 { font-family: var(--font-editorial), Georgia, serif; font-size: var(--ch-text-24); line-height: 1.3; margin-top: 5px; text-wrap: balance; }
+.culture-app .atlas-feature p { font-size: var(--ch-text-16); color: var(--ink-muted); line-height: 1.6; margin-top: 7px; }
+.culture-app .atlas-feature button { display: inline-flex; align-items: center; gap: var(--ch-space-8); min-height: 44px; margin-top: 10px; color: var(--brand-forest); font-size: var(--ch-text-14); font-weight: 600; text-align: left; }
+.culture-app .atlas-experience .atlas-tabs > button { font-size: var(--ch-text-14); white-space: nowrap; border-radius: 8px; padding: 11px 15px; }
+.culture-app .atlas-share-passport { font-size: var(--ch-text-14); }
+.culture-app .atlas-destination-card { border-radius: 14px; }
+.culture-app .profile-collection-links > button:hover { color: var(--brand-forest); background: #eef1e4; }
+.culture-app .profile-section-heading h2 { text-wrap: balance; }
+.culture-app :is(.discovery-photo, .atlas-feature button, .discovery-card-bottom > button, .today-quest > button):active { opacity: .82; }
+.culture-app :is(.atlas-summary strong, .palace-summary-strip strong, .discovery-card-bottom > span) { font-variant-numeric: tabular-nums; }
+body:has(.culture-spotlight[data-step="choose-destination"]) .culture-app .save-place { visibility: hidden; }
+@media (hover: hover) {
+  .culture-app .discovery-card-bottom > button:hover { background: var(--brand-forest); color: #fffdf7; }
+  .culture-app .atlas-feature button:hover { text-decoration: underline; text-underline-offset: 5px; }
+}
+@media (max-width: 900px) {
+  .culture-app .palace-play-layout > .palace-inline-checkpoint { grid-column: 1; grid-row: auto; position: static; }
+  .culture-app .palace-play-layout > .palace-game-atlas { grid-column: 1; grid-row: auto; }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 18px; }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy > :is(h3, p) { grid-column: 1 / -1; }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy > .palace-button { grid-column: 1 / -1; }
+  .culture-app .palace-inline-checkpoint .palace-quest-reward { margin: 0; padding: 0; border: 0; }
+  .culture-app .palace-inline-checkpoint .checkpoint-details-link { width: auto; margin: 0; justify-content: end; font-size: var(--ch-text-14); }
+}
+@media (max-width: 700px) {
+  .culture-app .app-top-inner { padding-block: 12px; }
+  .culture-app .app-top-actions { gap: var(--ch-space-8); }
+  .culture-app .home-welcome { padding: 8px 18px 20px; gap: 14px; }
+  .culture-app .home-welcome h1 { font-size: var(--ch-text-32); margin-top: 7px; }
+  .culture-app .home-welcome h1 br { display: none; }
+  .culture-app .home-welcome h1 > span::before { content: " "; }
+  .culture-app .welcome-city { margin-top: 9px; font-size: var(--ch-text-12); }
+  .culture-app .home-welcome .explorer-xp { width: 100%; padding: 10px 14px; gap: 14px; border-radius: 10px; }
+  .culture-app .xp-level { flex-direction: row; gap: 7px; }
+  .culture-app .xp-level > svg { width: 20px; height: 20px; }
+  .culture-app .xp-level > span { font-size: var(--ch-text-12); }
+  .culture-app .xp-detail > div:first-child > strong { font-size: var(--ch-text-12); }
+  .culture-app .xp-detail small { display: none; }
+  .culture-app .xp-detail .progress-track { margin-top: 7px; }
+  .culture-app .home-content { gap: 24px; }
+  .culture-app .adventure-banner { height: 140px; border-radius: 13px; }
+  .culture-app .banner-copy { padding: 18px; }
+  .culture-app .banner-copy > strong { font-size: var(--ch-text-24); margin-block: 6px; }
+  .culture-app .banner-copy > small { font-size: var(--ch-text-12); }
+  .culture-app .banner-copy > span { font-size: var(--ch-text-14); }
+  .culture-app .banner-stamp { display: none; }
+  .culture-app .section-heading h2 { font-size: var(--ch-text-24); }
+  .culture-app .destination-filters > button { padding-inline: 13px; }
+  .culture-app .discovery-photo { height: 210px; }
+  .culture-app .discovery-photo-title { left: 18px; right: 18px; bottom: 18px; font-size: var(--ch-text-24); }
+  .culture-app .today-quest { padding: 18px; }
+  .culture-app .today-quest h2 { font-size: var(--ch-text-24); }
+  .culture-app .palace-title-row h1 { font-size: var(--ch-text-32); }
+  .culture-app .palace-title-row { gap: 12px; padding-bottom: 12px; }
+  .culture-app .palace-title-row p { font-size: var(--ch-text-16); }
+  .culture-app .palace-summary-strip { margin-bottom: 18px; gap: 12px; }
+  .culture-app .palace-summary-strip > span { font-size: var(--ch-text-12); }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy > p { font-size: var(--ch-text-16); line-height: 1.6; margin: 0; }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy h3 { margin: 0; }
+  .culture-app .app-page-heading { padding-bottom: 0; }
+  .culture-app .atlas-passport-header { gap: 16px; }
+  .culture-app .atlas-passport-header h2 { font-size: var(--ch-text-24); letter-spacing: -.7px; margin-top: 7px; }
+  .culture-app .atlas-passport-header p { display: none; }
+  .culture-app .atlas-passport-stamp { width: 70px; height: 70px; }
+  .culture-app .atlas-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding-block: 14px; margin-top: 18px; }
+  .culture-app .atlas-summary > span, .culture-app .atlas-summary small { font-size: var(--ch-text-12); }
+  .culture-app .atlas-feature { margin-top: 18px; padding: 16px; gap: 14px; }
+  .culture-app .atlas-feature > img { width: 74px; height: 88px; }
+  .culture-app .atlas-feature > svg { display: none; }
+  .culture-app .atlas-feature h3 { font-size: var(--ch-text-24); }
+  .culture-app .atlas-top-actions { gap: var(--ch-space-8); padding-block: 16px; }
+  .culture-app .atlas-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 4px; }
+  .culture-app .atlas-experience .atlas-tabs > button { flex-direction: column; justify-content: center; padding: 8px 3px; gap: var(--ch-space-4); font-size: var(--ch-text-14); }
+  .culture-app .profile-page-title { margin-bottom: 20px; }
+  .culture-app .profile-page-title h1 { font-size: var(--ch-text-32); }
+  .culture-app .explorer-passport { border-radius: 16px; }
+  .culture-app .passport-identity { padding: 20px; }
+  .culture-app .passport-person { margin-block: 18px; gap: 14px; }
+  .culture-app .passport-next { padding: 18px 20px; }
+  .culture-app .passport-next h3 { margin-block: 9px; font-size: var(--ch-text-24); }
+}

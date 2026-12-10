@@ -1,0 +1,3 @@
+export const descriptions = [
+  ["Biểu tượng của sự tôn nghiêm, đề cao giáo dục và tự do ngôn luận.", "A symbol of dignity, education and freedom of expression."], ["Nhắc nhở lòng trung kiên và sự ngay thẳng.", "A reminder of loyalty and uprightness."], ["Ba tầng mái tượng trưng cho Nhân – Minh – Võ trong văn hóa Á Đông.", "Three roof lines evoke humanity, wisdom and courage."], ["Cân bằng trời – đất – người, thể hiện sự bề thế của công trình.", "A balance of heaven, earth and humanity, expressing architectural stature."], ["Khẳng định chủ quyền và vị thế trung tâm.", "An affirmation of sovereignty and centrality."], ["Gửi gắm ước vọng đất nước hưng thịnh bền lâu.", "A wish for the country’s enduring prosperity."],
+];

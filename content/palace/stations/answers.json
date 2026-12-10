@@ -1,0 +1,102 @@
+{
+  "pkt-m1-vi-tri": {
+    "type": "choice_with_visual",
+    "value": 0
+  },
+  "pkt-m2-suc-chua": {
+    "type": "ruler_slider",
+    "value": "500",
+    "min": 100,
+    "max": 700,
+    "step": 100
+  },
+  "pkt-m3-duoi-hinh-bat-chu": {
+    "type": "rebus_word_input",
+    "values": [
+      "ĐÈN CHÙM",
+      "DEN CHUM"
+    ]
+  },
+  "pkt-m4-tranh-quoc-to": {
+    "type": "image_hotspot",
+    "rect": {
+      "x": 67,
+      "y": 67,
+      "width": 9,
+      "height": 16
+    },
+    "choices": 3,
+    "choice": 0
+  },
+  "pnc-m1-dem-micro": {
+    "type": "number_count_input",
+    "value": "10",
+    "min": 1,
+    "max": 50,
+    "step": 1
+  },
+  "pnc-m2-cho-ngoi": {
+    "type": "choice_with_visual",
+    "value": 0
+  },
+  "pnc-m3-so-ghe-ban-bau-duc": {
+    "type": "stepped_slider_choices",
+    "value": 2,
+    "size": 4
+  },
+  "pnc-m4-xoay-dong-ho-30-4": {
+    "type": "interactive_clock_event",
+    "value": [
+      10,
+      0
+    ],
+    "hours": [
+      8,
+      10,
+      12
+    ],
+    "events": 4
+  },
+  "st-m1-sliding-puzzle": {
+    "type": "sliding_puzzle",
+    "value": "s 301458"
+  },
+  "st-m2-timing-pointer": {
+    "type": "timing_pointer_stop",
+    "value": "2"
+  },
+  "st-m3-ordered-card-flip": {
+    "type": "ordered_card_flip",
+    "value": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "st-m4-aircraft-match-quiz": {
+    "type": "aircraft_jigsaw_quiz",
+    "value": 1
+  },
+  "th-m1-blueprint-passcode": {
+    "type": "blueprint_passcode_input",
+    "value": "252"
+  },
+  "th-m2-rotary-dials": {
+    "type": "ruler_slider",
+    "value": "72.5",
+    "min": 0,
+    "max": 100,
+    "step": 2.5
+  },
+  "th-m3-morse-visual-decode": {
+    "type": "morse_visual_decode",
+    "value": "RADIO"
+  },
+  "th-m4-photo-capture-radio": {
+    "type": "photo_verify_with_demo",
+    "value": "verified"
+  }
+}

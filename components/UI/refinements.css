@@ -1,0 +1,151 @@
+/* Readable paper surfaces and quiet, purposeful movement. */
+.culture-app { --ease-ui: cubic-bezier(.22, 1, .36, 1); --duration-ui: 220ms; }
+.culture-app .mobile-app { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+.culture-app .app-top-inner { max-width: 1360px; gap: 24px; }
+.culture-app .app-main { max-width: 1360px; padding: 32px clamp(20px, 3vw, 40px) 0; }
+.culture-app .view-home { max-width: 1200px; }
+.culture-app .desktop-nav { display: none; }
+.culture-app .bottom-nav { bottom: 12px; width: min(560px, calc(100% - 24px)); height: 80px; border-radius: 20px; }
+.culture-app .bottom-nav > button { min-height: 48px; gap: var(--ch-space-4); }
+.culture-app .bottom-nav small { font-size: var(--ch-text-14); font-weight: 500; }
+.culture-app .bottom-nav > button > span { height: 25px; }
+.culture-app .app-top-actions { gap: var(--ch-space-12); flex-shrink: 0; }
+.culture-app :is(button, a, select, input) { transition: color var(--duration-ui) ease, background-color var(--duration-ui) ease, border-color var(--duration-ui) ease, box-shadow var(--duration-ui) ease; }
+.culture-app :is(button, a, select, input):focus-visible { outline: 3px solid #ae8b3f; outline-offset: 4px; }
+.culture-app .app-top :focus-visible { outline-color: #d6f5a7; }
+.culture-app .app-view-enter { min-width: 0; animation: app-view-arrive 280ms ease; }
+.culture-app .discovery-card { border-radius: 14px; box-shadow: 0 3px 18px #183d3210; transition: box-shadow 280ms ease, transform 280ms var(--ease-ui); }
+.culture-app .discovery-copy { padding: 22px; }
+.culture-app .discovery-copy > p { font-size: var(--ch-text-16); line-height: 1.75; color: #526357; }
+.culture-app .discovery-card-bottom { gap: 12px; flex-wrap: wrap; }
+.culture-app .discovery-card-bottom > span { font-size: var(--ch-text-14); }
+.culture-app .discovery-card-bottom > button { min-height: 44px; font-size: var(--ch-text-14); }
+.culture-app .discovery-copy > small { font-size: var(--ch-text-12); }
+.culture-app .destination-filters > button { min-height: 44px; font-size: var(--ch-text-14); }
+.culture-app .today-quest { border-radius: 12px; }
+.culture-app .today-quest p, .culture-app .swipe-hint { font-size: var(--ch-text-16); }
+.culture-app .banner-copy > span { font-size: var(--ch-text-14); }
+.culture-app .banner-copy > small { font-size: var(--ch-text-12); }
+.culture-app .app-footer { padding-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+.culture-app .game-toast { bottom: calc(112px + env(safe-area-inset-bottom)); }
+.culture-app .dialog-backdrop { padding: 24px; }
+.culture-app .dialog-close { width: 44px; height: 44px; z-index: 10; background: #fcfaf4f5 !important; border: 1px solid #cbd3c1; }
+
+/* A broad atlas and an optional checkpoint introduction. */
+.culture-app .palace-play-layout { grid-template-columns: minmax(0, 1fr) 310px; gap: 24px; }
+.culture-app .palace-play-layout.palace-journal-layout { grid-template-columns: minmax(0, 1fr); }
+.culture-app .palace-quest-panel { border-radius: 14px; overflow: hidden; box-shadow: 0 5px 24px #2446320c; }
+.culture-app .palace-inline-checkpoint:focus { outline: none; }
+.culture-app .palace-inline-checkpoint:focus-visible { outline: 3px solid #9c7c3d; outline-offset: 4px; }
+.culture-app .palace-quest-photo { height: 205px; }
+.culture-app .palace-quest-photo > span { font-size: var(--ch-text-12); letter-spacing: 1px; }
+.culture-app .palace-quest-copy { padding: 22px; }
+.culture-app .palace-quest-copy h3 { font-size: var(--ch-text-24); line-height: 1.35; }
+.culture-app .palace-quest-copy > p { font-size: var(--ch-text-16); line-height: 1.75; color: #50634f; }
+.culture-app .palace-quest-reward { flex-wrap: wrap; gap: 10px 16px; margin-block: 18px 22px; }
+.culture-app .palace-quest-reward > span { font-size: var(--ch-text-12); }
+.culture-app .palace-quest-copy > .palace-button { width: 100%; min-height: 52px; padding: 12px; font-size: var(--ch-text-14); }
+.culture-app .checkpoint-details-link { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; width: 100%; margin-top: 8px; font-size: var(--ch-text-14); }
+.culture-app .checkpoint-preview-enter { animation: checkpoint-arrive 260ms var(--ease-ui); }
+.culture-app .palace-route-directory { margin-block: 22px 6px; border-block: 1px solid #d7ddcc; }
+.culture-app .palace-route-directory > summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 17px 4px; font-size: var(--ch-text-16); cursor: pointer; list-style: none; }
+.culture-app .palace-route-directory > summary::after { content: "+"; font-size: var(--ch-text-24); line-height: 1; color: #5e7455; }
+.culture-app .palace-route-directory[open] > summary::after { content: "−"; }
+.culture-app .palace-route-directory > summary > span { font-size: var(--ch-text-14); color: #53674c; margin-left: auto; }
+.culture-app .palace-route-directory .palace-route-list { margin: 0 0 18px; }
+.culture-app .palace-route-list > button { min-height: 66px; border-radius: 8px; }
+.culture-app .palace-route-list > button > strong { font-size: var(--ch-text-14); }
+.culture-app .palace-route-list > button > small { font-size: var(--ch-text-12); }
+.culture-app .palace-legend { gap: 12px 20px; flex-wrap: wrap; font-size: var(--ch-text-14); }
+.culture-app .palace-legend > span { font-size: var(--ch-text-12); }
+.culture-app .palace-dialog-choose { max-width: 480px; border-radius: 20px; background: #fcfaf2; }
+.culture-app .palace-dialog-choose .palace-modal { padding: 0; }
+.culture-app .palace-checkpoint-sheet { border: 0; border-radius: 0; }
+.culture-app .palace-checkpoint-sheet .palace-quest-photo { height: 190px; }
+.culture-app .palace-checkpoint-sheet .palace-quest-copy { padding: 22px 24px 24px; }
+.culture-app .palace-capture-copy > p { font-size: var(--ch-text-16); line-height: 1.75; }
+.culture-app .palace-capture-actions > button, .culture-app .palace-capture-copy > .palace-button { min-height: 48px; font-size: var(--ch-text-16); }
+.culture-app .palace-inline-notice { font-size: var(--ch-text-14); line-height: 1.7; }
+
+/* Profile is a personal overview; collections and full history have one home. */
+.culture-app .profile-collection-intro { font-size: var(--ch-text-16); line-height: 1.8; color: #53664f; margin: -4px 0 20px; }
+.culture-app .profile-collection-links { display: grid; }
+.culture-app .profile-collection-links > button { display: flex; align-items: center; gap: var(--ch-space-16); width: 100%; min-height: 88px; padding: 18px 4px; text-align: left; border-top: 1px solid #e0e4d6; }
+.culture-app .profile-collection-links > button > svg:first-child { color: #886e37; }
+.culture-app .profile-collection-links > button > span { min-width: 0; flex: 1; }
+.culture-app .profile-collection-links strong { display: block; font-size: var(--ch-text-16); font-weight: 550; }
+.culture-app .profile-collection-links small { display: block; font-size: var(--ch-text-14); line-height: 1.6; color: #566a50; margin-top: 5px; }
+.culture-app .profile-collection-links > button > svg:last-child { transition: transform 220ms var(--ease-ui); }
+.culture-app .profile-place-progress i { transition: width 400ms var(--ease-ui); }
+.culture-app .profile-place-copy > span:not(.profile-place-progress) { font-size: var(--ch-text-14); }
+.culture-app .profile-section { border-radius: 14px; }
+.culture-app .profile-collection-summary { background: linear-gradient(135deg, #fffdf7, #f2f2e5); }
+.culture-app .atlas-tabs { gap: 5px; flex-wrap: wrap; }
+.culture-app .atlas-tabs > button { min-height: 46px; font-size: var(--ch-text-14); }
+
+@keyframes app-view-arrive { from { opacity: .55; } to { opacity: 1; } }
+@keyframes checkpoint-arrive { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .culture-app .discovery-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px #183d321a; }
+  .culture-app .profile-collection-links > button:hover > svg:last-child { transform: translateX(4px); }
+}
+@media (min-width: 1024px) {
+  .culture-app .mobile-app { padding-bottom: 0; }
+  .culture-app .bottom-nav { display: none; }
+  .culture-app .desktop-nav { display: flex; align-items: center; justify-content: center; gap: var(--ch-space-8); margin-left: auto; }
+  .culture-app .desktop-nav > button { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--ch-space-8); min-height: 46px; padding: 10px 15px; border-radius: 8px; color: #e4ebdf; white-space: nowrap; }
+  .culture-app .desktop-nav > button > span { display: flex; }
+  .culture-app .desktop-nav small { font-size: var(--ch-text-14); font-weight: 500; }
+  .culture-app .desktop-nav > button:hover { background: #ffffff0d; }
+  .culture-app .desktop-nav > .nav-active { background: #d3edab19; color: #d9f5b0; }
+  .culture-app .desktop-nav > .nav-active::after { content: ""; position: absolute; height: 2px; bottom: 2px; left: 16px; right: 16px; border-radius: 2px; background: #c1e99b; }
+  .culture-app .game-toast { bottom: 28px; }
+}
+@media (max-width: 1100px) and (min-width: 1024px) {
+  .culture-app .app-top-inner { padding-inline: 24px; gap: 12px; }
+  .culture-app .desktop-nav > button { padding-inline: 11px; gap: var(--ch-space-8); }
+  .culture-app .desktop-nav { gap: var(--ch-space-4); }
+}
+@media (max-width: 900px) {
+  .culture-app .palace-play-layout { grid-template-columns: minmax(0, 1fr); }
+  .culture-app .palace-inline-checkpoint .palace-quest-photo { display: none; }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy { padding: 20px; }
+  .culture-app .palace-inline-checkpoint .palace-quest-copy h3 { font-size: var(--ch-text-24); }
+  .culture-app .palace-inline-checkpoint .palace-quest-reward { margin-block: 12px 16px; }
+  .culture-app .dialog-backdrop:has(.palace-dialog-choose) { align-items: flex-end; padding: 12px 12px 0; }
+  .culture-app .palace-dialog-choose { max-width: 560px; max-height: calc(100dvh - 24px); border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (max-width: 700px) {
+  .culture-app .app-main { padding: 24px 18px 0; }
+  .culture-app .app-top-inner { padding: 16px 18px; gap: 12px; }
+  .culture-app .app-top-actions { gap: var(--ch-space-8); }
+  .culture-app .bottom-nav { bottom: 0; width: 100%; max-width: none; height: calc(80px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .culture-app .bottom-nav small { font-size: var(--ch-text-12); }
+  .culture-app .dialog-backdrop { padding: 8px; }
+  .culture-app .palace-dialog-choose .palace-quest-photo { height: 170px; }
+  .culture-app .palace-dialog-choose .palace-quest-copy { padding: 20px; }
+  .culture-app .palace-route-directory > summary { font-size: var(--ch-text-14); }
+  .culture-app .palace-route-directory > summary > span { font-size: var(--ch-text-12); }
+  .culture-app .profile-collection-links > button { gap: var(--ch-space-12); }
+  .culture-app .discovery-copy { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .culture-app *, .culture-app *::before, .culture-app *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.culture-app .view-journeys .palace-experience { margin-top:4px; }
+@media (max-width: 1023px) {
+  .culture-app .mobile-app:has(> .view-journeys) { padding-bottom: 0; }
+  .culture-app .app-main.view-journeys { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+}
+.culture-app .palace-title-row p { font-size:var(--ch-text-16);line-height:1.65; }
+.culture-app .palace-summary-strip { padding-block:12px; }
+.culture-app .palace-summary-strip > span { font-size:var(--ch-text-14); }
+.culture-app .palace-summary-strip .palace-save-label { font-size:var(--ch-text-12); }
+.culture-app .palace-quest-reward { padding-block:10px;margin-block:12px 16px; }
+@media(min-width:901px) {
+ .culture-app .palace-game-atlas .palace-map-viewport { aspect-ratio:auto;max-height:clamp(340px,55dvh,680px); }
+ .culture-app .palace-quest-photo { height:160px; }
+ .culture-app .palace-quest-copy { padding:18px; }
+ .culture-app .palace-inline-checkpoint { position:sticky;top:20px; }
+}

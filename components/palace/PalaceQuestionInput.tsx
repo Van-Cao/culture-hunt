@@ -46,8 +46,8 @@ export default function PalaceQuestionInput({ question, value, onChange, disable
         <div>{[-1, 1].map(direction => <button key={direction} disabled={disabled || index + direction < 0 || index + direction >= selected.length}
           aria-label={`${t(direction < 0 ? "Đưa lên" : "Đưa xuống", direction < 0 ? "Move up" : "Move down")}: ${answers[item]}`}
           onClick={() => { const next = [...selected]; [next[index], next[index + direction]] = [next[index + direction], next[index]]; onChange(next); }}>
-          {direction < 0 ? <ArrowUp size={15} /> : <ArrowDown size={15} />}
-        </button>)}<button disabled={disabled} aria-label={`${t("Bỏ thẻ", "Remove card")}: ${answers[item]}`} onClick={() => onChange(selected.filter(i => i !== item))}><X size={15} /></button></div>
+          {direction < 0 ? <ArrowUp aria-hidden="true" size={15} /> : <ArrowDown aria-hidden="true" size={15} />}
+        </button>)}<button disabled={disabled} aria-label={`${t("Bỏ thẻ", "Remove card")}: ${answers[item]}`} onClick={() => onChange(selected.filter(i => i !== item))}><X aria-hidden="true" size={15} /></button></div>
       </li>)}
     </ol>
     <div className="palace-order-pool" role="group" aria-label={t("Thẻ chưa xếp", "Unplaced cards")}>
@@ -64,9 +64,9 @@ export default function PalaceQuestionInput({ question, value, onChange, disable
       const photo = assetId ? assets[assetId as keyof typeof assets] : undefined;
       return <button key={i} data-answer-index={i} className={`${active ? "is-selected" : ""} ${active ? resultClass : ""} ${photo ? "has-answer-photo" : ""}`}
         aria-pressed={active} disabled={disabled} onClick={() => onChange(multi ? active ? selected.filter(item => item !== i) : [...selected, i] : i)}>
-        <span>{multi ? active ? <Check size={16} /> : "" : String.fromCharCode(65 + i)}</span>
+        <span>{multi ? active ? <Check aria-hidden="true" size={16} /> : "" : String.fromCharCode(65 + i)}</span>
         {photo && <Image src={photo.src} alt="" width={300} height={190} unoptimized />}
-        <span className="palace-answer-text">{answer}</span>{feedback !== null && active && (feedback ? <Check size={18} /> : <X size={18} />)}
+        <span className="palace-answer-text">{answer}</span>{feedback !== null && active && (feedback ? <Check aria-hidden="true" size={18} /> : <X aria-hidden="true" size={18} />)}
       </button>;
     })}
   </div>;

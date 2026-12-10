@@ -172,6 +172,7 @@ function Rooftop() {
       <path d="M13-89L30-82 39-73 18-70Z" fill="#9cbdb1" stroke="#263d33" strokeWidth="2" />
       <path d="M-5-91L9-89 13-72-5-75Z" fill="#a0bfb0" stroke="#263d33" strokeWidth="2" />
       <path d="M-22-78V-59M-2-75V-52" stroke="#314c3b" strokeWidth="1.5" />
+      {/* Decorative marking on the tank illustration; not a reading label. */}
       <text x="-83" y="-94" fill="#efecce" fontSize="9" fontWeight="700" transform="rotate(16 -83 -94)">445</text>
       <path d="M-28-53L-32-38M23-50L27-32M-47-43L40-25M-42-38L-32-37M28-31L40-25" stroke="#34483c" strokeWidth="3" fill="none" />
       <path d="M-9-91V-109M-113-117L98-101M-48-138L32-81" stroke="#384c41" strokeWidth="3.5" />

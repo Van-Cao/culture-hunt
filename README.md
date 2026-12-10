@@ -15,8 +15,8 @@ Open http://localhost:3000. Production checks: `npm run build` and `npm run lint
 
 Open [the Palace journey](http://localhost:3000/?play=1&place=palace&view=journeys&lang=vi), or choose **Khám phá Dinh Độc Lập** from the app. The landing-page destination cards also remember the destination through guest entry.
 
-1. Start at **Mặt tiền Dinh**, the only available checkpoint. The map can be dragged and zoomed; the explorer represents game progress.
-2. Select **Khám phá điểm này**, then **Dùng ảnh mẫu của điểm này** and **Nhận diện địa điểm**. No AI key is needed for the sample kit.
+1. Start at **Mặt tiền Dinh**, the only available checkpoint. Selecting a map checkpoint updates its side card on desktop or opens a compact sheet on mobile. The map can be dragged and zoomed; the explorer represents game progress.
+2. Select **Khám phá điểm này** to open recognition directly, then **Dùng ảnh mẫu của điểm này** and **Nhận diện địa điểm**. The longer introduction is optional under **Tìm hiểu về trạm**. Recognized unfinished visits resume their next unanswered task. No AI key is needed for the sample kit.
 3. Solve four evidence-led tasks at each checkpoint to unlock its written/audio story and record the discovery. The reviewed journey contains 20 bilingual tasks and five photograph-based reveals. Wrong answers can be retried; reload resumes the next unanswered question. Earlier banks and photo/puzzle/circuit mini games are retired.
 
 4. Claim the discovery. The checkpoint and route illuminate, the explorer moves, and the next checkpoint opens. Continue through **Phòng Khánh tiết**, **Phòng Nội các**, **Trực thăng trên mái**, and **Thông tin dưới hầm**.
@@ -72,7 +72,7 @@ npm run check:vision  # Optional live AI smoke check; requires valid credentials
 
 - A travel-journal introduction with warm paper surfaces, Vietnamese-ready Lora headings, destination photography, a curiosity-pass motif, and a three-step how-to.
 - **Bắt đầu khám phá / Start exploring** opens email sign-in / signup or guest entry. `/` opens the introduction; `/?play=1` opens the app. Browser back/forward keeps this flow usable, and the app logo returns to the introduction.
-- A mobile-first ink-and-paper travel interface, with destination filters, swipeable cards, saved places and a five-action bottom navigation with a central scanner button.
+- An ink-and-paper travel interface with destination filters, swipeable cards, saved places and four main destinations. Navigation sits in the header from 1024 px and at the bottom on smaller screens, with space reserved for device safe areas.
 - VI / EN language selection, remembered in this browser.
 - `?lang=vi` / `?lang=en` also render the language on the server. Language selection, Start exploring and guest entry use native GET forms as a fallback while hydration scripts are loading. The existing streamed app shell still requires JavaScript to reveal its resolved content. The landing text stays visible without waiting for an animation; mobile text enlargement can grow the layout instead of covering the header.
 - Camera permission flow, photo upload, and a credited reference-photo kit. The Palace supports uploads up to 5 MB; the secondary sample scanner accepts up to 10 MB locally.
@@ -95,7 +95,17 @@ The app uses Supabase Auth email/password accounts, with server-verified cookie 
 
 Guest users can still play. Login claims guest history into the verified account, unions lifetime rewards and favorites, and keeps both runs if a guest and account already have progress. The further active run resumes; the other is archived. Logout rotates the guest identity. Different accounts do not share progress. Campus/favorite/story-bookmark browser data is imported once; account progress is then read from PostgreSQL on each device. Badges are derived from recorded checkpoint completion, so they also follow the account.
 
-The **Cá nhân / Profile** tab (`/?play=1&view=profile`) opens a personal explorer passport with account identity, storage status, lifetime XP, checkpoint totals, bookmarked stories, saved destinations, badges and the three latest Palace runs. Continue and discovery-map actions reuse the existing journeys and atlas. Guest profiles explain how sign-in keeps their progress. The responsive account dialog keeps its close control visible while the form scrolls; form labels use 14 px text and inputs use 16 px text.
+The **Cá nhân / Profile** tab (`/?play=1&view=profile`) opens a personal explorer passport with account identity, storage status, lifetime XP, checkpoint totals and journey summaries. Compact links open badges, full run history and saved stories/destinations in the corresponding **Dấu ấn / Collection** tab. Continue and discovery-map actions reuse the existing journeys and atlas. Guest profiles explain how sign-in keeps their progress. The responsive account dialog keeps its close control visible while the form scrolls; form labels use 14 px text and inputs use 16 px text.
+
+Palace tasks keep the header and primary action outside a single scrollable reading area, so confirmation and continuation remain reachable on short screens. Evidence records use 16 px body text. Feedback scrolls into view after submission. Dialog, card and page transitions respect reduced motion; narration indicators animate only during actual playback. Audio is started by the player, with retry and the complete transcript available when playback fails.
+
+### Interactive onboarding
+
+After account/guest entry, the existing tutorial trigger now opens a spotlight over actual controls: choose a destination, start the open checkpoint, select/capture a photo, and identify it. The destination picked before entry is retained, and an identified unfinished checkpoint goes directly to its remaining tasks. Recognition failures keep photo choices available; selecting a new photo clears the previous mismatch. Campus guidance explicitly describes its sample experience.
+
+The guide follows real screen and recognition states, with animated cutouts and contextual cards, responsive placement, keyboard support, Escape/Skip, and reduced motion. A brief task introduction explains evidence and hints; after a validated discovery, a follow-up points to Collection once the game dialog closes. **How to play** reopens the guide from the current journey or starts it from Explore. The landing-page overview remains available before entry.
+
+Guest/member appearance frequency is still pending a product decision. For now the existing `culture-hunt-tutorial-v1:<user-id-or-guest>` browser marker and first-unseen-entry behavior are preserved; there is no new per-login or cross-device frequency policy.
 
 All data requests validate the Supabase user on the server. Database access is parameterized and owner-scoped; the private schema is not exposed through the public Supabase Data API. Client roles have no direct table access or authority to assign XP. Transaction-scoped profile locks serialize duplicate answers and account merges. Queries use the transaction pooler without prepared statements.
 

@@ -1,0 +1,52 @@
+:root {
+  /* Type uses rem so browser text settings apply to labels and controls too. */
+  --ch-text-12: 0.75rem;
+  --ch-text-14: 0.875rem;
+  --ch-text-16: 1rem;
+  --ch-text-18: 1.125rem;
+  --ch-text-24: 1.5rem;
+  --ch-text-32: 2rem;
+
+  --ch-space-4: 0.25rem;
+  --ch-space-8: 0.5rem;
+  --ch-space-12: 0.75rem;
+  --ch-space-16: 1rem;
+  --ch-space-24: 1.5rem;
+  --ch-space-32: 2rem;
+  --ch-space-48: 3rem;
+  --ch-touch-target: 44px;
+  --ch-radius-small: 4px;
+  --ch-radius-medium: 8px;
+  --ch-radius-large: 16px;
+  --ch-radius-round: 50%;
+  --ch-shadow-raised: 0 4px 16px rgb(25 50 38 / 16%);
+  --ch-shadow-dialog: 0 24px 64px rgb(16 44 35 / 28%);
+
+  --ch-z-base: 0;
+  --ch-z-raised: 10;
+  --ch-z-header: 20;
+  --ch-z-nav: 40;
+  --ch-z-dialog: 100;
+  --ch-z-guide: 1000;
+  --ch-motion-fast: 120ms;
+  --ch-motion-base: 200ms;
+  --ch-motion-slow: 320ms;
+  --ch-ease: cubic-bezier(0.2, 0.65, 0.3, 1);
+
+  --ch-ink: #203d33;
+  --ch-muted-ink: #46584c;
+  --ch-brass-ink: #6d4e20;
+  --ch-terracotta-ink: #8a3e32;
+  --ch-olive-ink: #54633b;
+  --ch-paper: #fdfbf3;
+  --ch-border: #9ca99a;
+  --ch-blueprint-ink: #d8ece4;
+  --ch-blueprint-accent: #f6e7b2;
+  --ch-disabled-ink: #405146;
+  --ch-disabled-surface: #e2e5df;
+  --ch-disabled-border: #9aa89b;
+  --ch-focus-ink: #124e5a;
+  --ch-focus-halo: #fffdf4;
+  --ch-focus-width: 3px;
+  --ch-focus-shadow: 0 0 0 2px var(--ch-focus-halo);
+}

@@ -1,0 +1,542 @@
+/* Additional exhibition layer. Deliberately scoped: no façade-game selectors. */
+.culture-app .game-dialog.palace-dialog-station.palace-dialog-station { width:min(1120px,calc(100vw - 40px));height:calc(100dvh - 40px);max-height:850px;border-radius:16px; }
+.culture-app .palace-dialog-station.palace-dialog-station .pf-header { min-height:64px;padding:14px 72px 12px 24px; }
+.culture-app .palace-dialog-station.palace-dialog-station .pf-route { padding:10px 24px; }
+.culture-app .palace-dialog-station.palace-dialog-station .pf-game-title { padding:10px 24px;min-height:52px; }
+.culture-app .palace-dialog-station.palace-dialog-station .pf-scroll-region { padding:18px 26px 24px;overflow-y:auto;scrollbar-gutter:stable; }
+.culture-app .station-checkpoint.station-checkpoint { --study-ink:#254b3b;--study-muted:#626958;--study-line:#d3c9b5;--study-paper:#f8f4ea;--study-gold:#99752e; }
+.culture-app .station-checkpoint.station-checkpoint .pf-game-view { width:100%;max-width:none;min-width:0; }
+.culture-app .station-checkpoint.station-checkpoint :is(button,input) { -webkit-tap-highlight-color:transparent; }
+.culture-app .station-checkpoint.station-checkpoint button { cursor:pointer; }
+.culture-app .station-checkpoint.station-checkpoint button:disabled { cursor:default; }
+.culture-app .station-checkpoint.station-checkpoint button:focus-visible { outline:3px solid var(--study-gold);outline-offset:3px; }
+.culture-app .station-checkpoint.station-checkpoint .pf-primary { min-height:44px; }
+.culture-app .station-checkpoint.station-checkpoint :is(.station-hint,.pf-hint) { margin:10px 0;font-size:var(--ch-text-14);line-height:1.5; }
+.culture-app .station-checkpoint.station-checkpoint .station-credit { margin:7px 0;font-size:var(--ch-text-12);line-height:1.5; }
+.culture-app .station-checkpoint.station-checkpoint .heritage-plate { margin:0;padding:var(--ch-space-16);min-width:0; }
+.culture-app .station-checkpoint.station-checkpoint .heritage-plate figcaption { display:flex;align-items:center;min-height:var(--ch-touch-target);padding-inline-end:var(--ch-touch-target);font-weight:600;letter-spacing:.08em; }
+.culture-app .station-checkpoint.station-checkpoint .plan-chair { transition:fill .2s; }
+.culture-app .station-checkpoint.station-checkpoint .plan-legend { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0;font-size:var(--ch-text-12);color:var(--study-ink); }
+.culture-app .station-checkpoint.station-checkpoint .plan-legend span { display:flex;gap:8px;align-items:center; }
+.culture-app .station-checkpoint.station-checkpoint .plan-legend i { width:10px;height:10px;border-radius:50%;flex:none; }
+.culture-app .station-checkpoint.station-checkpoint .station-capacity-visual figcaption { margin:10px 0;font-size:var(--ch-text-18); }
+.culture-app .station-checkpoint.station-checkpoint .station-capacity-visual>p { display:none; }
+.culture-app .station-checkpoint.station-checkpoint .station-ruler { padding:0; }
+.culture-app .station-checkpoint.station-checkpoint .station-ruler output { font-size:var(--ch-text-32);margin:10px 0; }
+.culture-app .station-checkpoint.station-checkpoint .station-ruler fieldset { margin:16px 0; }
+.culture-app .station-checkpoint.station-checkpoint .station-number-controls { gap:var(--ch-space-12); }
+.culture-app .station-checkpoint.station-checkpoint .palace-smooth-range input[type=range] { touch-action:none; }
+.culture-app .station-checkpoint.station-checkpoint .smooth-range-thumb { transition:box-shadow .18s; }
+.culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks { margin-left:58px;margin-right:58px;background:none;position:relative;height:44px; }
+.culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks button { position:absolute;top:0;transform:translateX(-50%);min-width:44px;min-height:44px; }
+.culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks button[aria-pressed=true] { color:var(--study-paper);background:var(--study-ink);border-radius:3px; }
+.culture-app .station-checkpoint.station-checkpoint .guest-groups { display:flex;gap:6px;flex-wrap:wrap;min-height:48px; }
+.culture-app .station-checkpoint.station-checkpoint .guest-groups>span { display:grid;justify-items:center;gap:2px;padding:6px;color:var(--study-ink);border-bottom:1px solid var(--study-line); }
+.culture-app .station-checkpoint.station-checkpoint .guest-groups small { font-size:var(--ch-text-12); }
+.culture-app .station-checkpoint.station-checkpoint .guest-study p { font-size:var(--ch-text-16);margin:7px 0;color:var(--study-muted); }
+.culture-app .station-checkpoint.station-checkpoint .station-rebus-clues { max-width:650px;margin:0 auto var(--ch-space-16); }
+.culture-app .station-checkpoint.station-checkpoint .station-rebus-clues figure { margin:0; }
+.culture-app .station-checkpoint.station-checkpoint .station-letter-groups { justify-content:center;gap:16px; }
+.culture-app .station-checkpoint.station-checkpoint .station-letter-groups input { width:44px;min-width:44px;min-height:48px; }
+.culture-app .station-checkpoint.station-checkpoint .station-game-rebus_word_input form { text-align:center; }
+.culture-app .station-checkpoint.station-checkpoint .station-game-rebus_word_input form>.pf-primary { margin:16px auto 0; }
+.culture-app .station-checkpoint.station-checkpoint .station-painting-target .station-tap-marker { z-index:3; }
+.culture-app .station-checkpoint.station-checkpoint .microphone-study { position:absolute;inset:0;pointer-events:none; }
+.culture-app .station-checkpoint.station-checkpoint .microphone-marks { position:absolute;inset:0; }
+.culture-app .station-checkpoint.station-checkpoint .station-step-ticks button { min-height:44px;background:transparent;color:var(--study-ink);border:1px solid var(--study-line); }
+.culture-app .station-checkpoint.station-checkpoint .station-step-ticks button:hover:not(:disabled) { border-color:var(--study-gold); }
+.culture-app .station-checkpoint.station-checkpoint .station-step-ticks button[aria-pressed=true] { background:var(--study-ink);color:var(--study-paper);box-shadow:inset 0 -3px var(--study-gold); }
+.culture-app .station-checkpoint.station-checkpoint .station-step-description { min-height:80px;margin-bottom:0;padding:14px 0;font-size:var(--ch-text-14); }
+.culture-app .station-checkpoint.station-checkpoint .terminal-split { margin:0;gap:28px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-meta { margin-bottom:10px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-note { padding:0; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-note h4 { font-size:var(--ch-text-24);margin:8px 0 12px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-note p { margin:8px 0;font-size:var(--ch-text-16);line-height:1.65; }
+.culture-app .station-checkpoint.station-checkpoint .bunker-section { display:block;width:100%; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-options { gap:var(--ch-space-8);margin:14px 0; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-options button { min-height:44px;padding:10px 13px;font-size:var(--ch-text-14); }
+.culture-app .station-checkpoint.station-checkpoint .terminal-telegraph { padding:16px 20px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-morse { padding:10px 0;gap:7px 14px;font-size:var(--ch-text-18);line-height:1.6; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-play { padding:10px 0;min-height:44px;font-size:var(--ch-text-12); }
+.culture-app .station-checkpoint.station-checkpoint .telegraph-tape { display:flex;justify-content:center;gap:7px;padding:12px;margin:0 0 12px;background:#f2ead3;color:var(--study-ink);border-inline:4px dotted #bdb292; }
+.culture-app .station-checkpoint.station-checkpoint .telegraph-tape span { display:grid;place-items:center;min-width:30px;min-height:34px;border-bottom:1px solid #b0a482;font:600 var(--ch-text-24)/1.3 ui-monospace,monospace; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-telegraph p { color:#e3e7cf;font-size:var(--ch-text-16);line-height:1.6; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo { margin-top:0; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-view { min-height:230px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-copy { padding:16px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-copy h2 { font-size:var(--ch-text-24); }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-analyzing { background:#14392c55;pointer-events:none; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-analyzing::before { content:"";position:absolute;left:8px;right:8px;top:10%;height:2px;background:#ead89d;box-shadow:0 0 18px #f5e6b6; }
+.culture-app .station-checkpoint.station-checkpoint .station-result { display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center; }
+.culture-app .station-checkpoint.station-checkpoint .station-result>figure { margin:0; }
+.culture-app .station-checkpoint.station-checkpoint .station-result>.station-image { align-self:start; }
+.culture-app .station-checkpoint.station-checkpoint .station-result>.station-image img { display:block;width:100%;height:auto; }
+.culture-app .station-checkpoint.station-checkpoint .station-knowledge { margin:0;padding:22px;background:#ebe8d9;border:1px solid var(--study-line);scroll-margin:16px; }
+.culture-app .station-checkpoint.station-checkpoint .station-knowledge h3 { margin:10px 0;font:500 var(--ch-text-24)/1.35 var(--font-editorial),Georgia,serif; }
+.culture-app .station-checkpoint.station-checkpoint .station-knowledge p { margin:0 0 18px;font-size:var(--ch-text-16);line-height:1.7; }
+.culture-app .station-checkpoint.station-checkpoint .station-knowledge small { font-size:var(--ch-text-12);letter-spacing:.13em;color:var(--study-gold); }
+.culture-app .station-checkpoint.station-checkpoint .discovery-photo img { display:block;width:100%;max-height:310px;object-fit:contain; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-detail { padding:14px;border:1px solid var(--study-line);background:#ede5d5; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-detail img { max-height:230px;object-fit:contain; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-detail figcaption { font:500 var(--ch-text-24)/1.4 var(--font-editorial),serif;margin-top:10px; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-number { text-align:center;padding:26px;background:#ede6d5;border:1px solid var(--study-line); }
+.culture-app .station-checkpoint.station-checkpoint .discovery-number>strong { display:block;font:400 var(--ch-text-32)/1.2 var(--font-editorial),Georgia,serif;color:var(--study-ink); }
+.culture-app .station-checkpoint.station-checkpoint .discovery-number>span { display:block;letter-spacing:.14em;font-size:var(--ch-text-12); }
+.culture-app .station-checkpoint.station-checkpoint .discovery-number .guest-groups { justify-content:center;margin-top:20px; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-parameters { display:grid;gap:22px; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-parameters strong { display:block;font:500 var(--ch-text-32)/1.5 var(--drafting-font); }
+.culture-app .station-checkpoint.station-checkpoint .discovery-parameters span { font-size:var(--ch-text-12); }
+.culture-app .station-checkpoint.station-checkpoint .discovery-transmission { padding:24px;background:#234a3c;color:#ede8d0;text-align:center; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-blueprint { padding:var(--ch-space-24);text-align:center; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-blueprint strong { display:block;font:var(--ch-text-32)/1.5 var(--drafting-font);letter-spacing:.15em; }
+.culture-app .station-checkpoint.station-checkpoint .discovery-transmission .telegraph-tape { margin:18px 0; }
+.culture-app .station-checkpoint.station-checkpoint .aircraft-discovery .station-image { overflow:hidden;aspect-ratio:1.106;max-width:332px;margin-inline:auto; }
+.culture-app .station-checkpoint.station-checkpoint .aircraft-discovery .station-image img { width:130%;max-width:none; }
+.culture-app .station-checkpoint.station-checkpoint .station-skip-intro { font-size:var(--ch-text-12);min-height:44px; }
+.culture-app .station-checkpoint.station-checkpoint :is(.pf-language button,.pf-game-title>button) { min-width:44px;min-height:44px; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-copy { justify-content:flex-start; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-copy h2 { margin:8px 0;max-width:none; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-copy>p { font-size:var(--ch-text-16);line-height:1.65;margin:8px 0; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-mode { margin:8px 0; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-actions { margin:8px 0; }
+.culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-overline { font-size:var(--ch-text-12); }
+.culture-app .station-checkpoint.station-checkpoint .station-game-rebus_word_input fieldset { margin:8px 0; }
+@media(min-width:1024px) {
+ .culture-app .station-checkpoint.station-checkpoint .station-game-rebus_word_input fieldset { margin:4px 0; }
+ .culture-app .station-checkpoint.station-checkpoint .station-rebus-clues { margin-bottom:12px; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture { align-items:start;padding:0; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-view { height:360px;min-height:0; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-overline { display:none; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-copy { padding:8px 16px; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-photo-controls :is(button,.palace-button) { min-height:44px;padding-top:9px;padding-bottom:9px; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-inline-notice { font-size:var(--ch-text-12);line-height:1.5;min-height:0; }
+}
+/* The passport is a separate end-of-journey surface, not a façade-game restyle. */
+.culture-app .palace-dialog-passport { max-width:940px;width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#f8f3e7; }
+.culture-app .palace-dialog-passport .palace-modal { padding:0; }
+.culture-app .heritage-passport { color:#254b3b;padding:24px 38px;text-align:center;background:radial-gradient(ellipse at top,#e4dabd66,transparent 65%); }
+.culture-app .heritage-passport>header { display:flex;justify-content:space-between;padding:0 30px 12px 0;border-bottom:1px solid #cfc5ab;font-size:var(--ch-text-12);letter-spacing:.15em; }
+.culture-app .passport-medallion { width:108px;height:108px;border:3px double #a33d31;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#a33d31;margin:22px auto 15px;transform:rotate(-9deg);animation:passport-stamp .6s cubic-bezier(.2,.75,.2,1) both; }
+.culture-app .passport-medallion span { font-size:var(--ch-text-12);letter-spacing:.1em; }
+.culture-app .passport-medallion b { font-size:var(--ch-text-12); }
+.culture-app .heritage-passport .passport-eyebrow { font-size:var(--ch-text-12);letter-spacing:.2em;color:#8a713e;margin:12px 0; }
+.culture-app .heritage-passport h2 { font:500 var(--ch-text-32)/1.25 var(--font-editorial),Georgia,serif;margin:8px 0 15px;text-wrap:balance; }
+.culture-app .heritage-passport>p:not(.passport-eyebrow) { max-width:65ch;font-size:var(--ch-text-16);line-height:1.8;color:#616957;margin:0 auto; }
+.culture-app .passport-xp { display:grid;gap:4px;margin:18px auto; }
+.culture-app .passport-xp strong { font:500 var(--ch-text-32)/1.2 var(--font-editorial),Georgia,serif; }
+.culture-app .passport-xp strong small { font-size:var(--ch-text-18); }
+.culture-app .passport-xp>span { font-size:var(--ch-text-12);color:#67715d; }
+.culture-app .passport-stamps { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-block:15px;border-block:1px solid #cfc5ab; }
+.culture-app .passport-stamps article { display:grid;justify-items:center;gap:8px; }
+.culture-app .passport-stamps article>span { display:flex;align-items:center;gap:4px;border:1px solid #9b604b;border-radius:50%;width:44px;height:44px;justify-content:center;color:#9b4636;transform:rotate(-6deg); }
+.culture-app .passport-stamps strong { font-size:var(--ch-text-12);font-weight:500; }
+.culture-app .heritage-passport footer { display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin-top:20px; }
+.culture-app .heritage-passport footer button { min-height:44px;width:100%;justify-content:center; }
+.culture-app .heritage-passport footer .palace-text-button { display:flex;align-items:center;gap:var(--ch-space-8);padding:12px;border:1px solid #cfc5ab;text-decoration:none; }
+.culture-app .heritage-passport>small { display:block;margin-top:15px;font-size:var(--ch-text-12);color:#6c705e;letter-spacing:.1em; }
+@keyframes passport-stamp { from { opacity:0;transform:rotate(-18deg) scale(1.5); } to { opacity:1;transform:rotate(-9deg) scale(1); } }
+@media (max-width:1023px) {
+ .culture-app .station-checkpoint.station-checkpoint .station-result { gap:18px; }
+}
+@media (max-width:700px) {
+ .culture-app .game-dialog.palace-dialog-station.palace-dialog-station { width:calc(100vw - 12px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:12px; }
+ .culture-app .palace-dialog-station.palace-dialog-station .pf-header { padding:14px 52px 12px 16px;min-height:70px;gap:9px; }
+ .culture-app .palace-dialog-station.palace-dialog-station .pf-header strong { font-size:var(--ch-text-14); }
+ .culture-app .palace-dialog-station.palace-dialog-station .pf-route { padding:10px 16px; }
+ .culture-app .palace-dialog-station.palace-dialog-station .pf-game-title { padding:8px 16px; }
+ .culture-app .palace-dialog-station.palace-dialog-station .pf-scroll-region { padding:16px 16px 24px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-result { display:grid!important;grid-template-columns:minmax(0,1fr);gap:18px; }
+ .culture-app .station-checkpoint.station-checkpoint .heritage-plate { padding:14px; }
+ .culture-app .station-checkpoint.station-checkpoint .pf-primary { width:100%;justify-content:center; }
+ .culture-app .station-checkpoint.station-checkpoint .station-number-controls { gap:var(--ch-space-12); }
+ .culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks { margin-inline:56px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks button { font-size:var(--ch-text-12);min-width:44px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks button:nth-child(even) { top:40px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-ruler-ticks { height:84px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-rebus-clues { gap:10px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-letter-groups { flex-wrap:wrap;gap:12px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-letter-groups input { width:44px;min-width:44px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-step-ticks { gap:var(--ch-space-8); }
+ .culture-app .station-checkpoint.station-checkpoint .station-step-ticks button { font-size:var(--ch-text-12); }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-telegraph { padding:16px; }
+ .culture-app .station-checkpoint.station-checkpoint .terminal-photo .palace-capture-view { min-height:220px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-knowledge { padding:20px; }
+ .culture-app .station-checkpoint.station-checkpoint .station-knowledge h3 { font-size:var(--ch-text-24); }
+ .culture-app .station-checkpoint.station-checkpoint .station-knowledge p { font-size:var(--ch-text-16); }
+ .culture-app .station-checkpoint.station-checkpoint .station-result>.station-image img { max-height:none; }
+ .culture-app .heritage-passport { padding:22px 18px; }
+ .culture-app .passport-stamps { grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px; }
+ .culture-app .heritage-passport footer { grid-template-columns:1fr;gap:12px; }
+ .culture-app .heritage-passport footer button { width:100%;justify-content:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .culture-app .station-checkpoint.station-checkpoint :is(.plan-route,.plan-stair,.plan-chair,.guest-groups>span,.microphone-marks span,.palace-analyzing::before),.culture-app .passport-medallion { animation:none!important;transition:none!important; }
+}
+
+/* Reception uses the façade sheet; Cabinet keeps its existing game layouts. */
+.culture-app .station-checkpoint .pf-game-view > .question-prompt { margin-bottom: 12px; }
+.culture-app .station-checkpoint.is-board .pf-board-layout { min-height: 100%; align-items: center; }
+.culture-app .station-checkpoint .station-board { aspect-ratio: 4 / 3; }
+.culture-app .station-checkpoint .station-board > .station-image > img { object-fit: cover; }
+.culture-app .station-checkpoint .station-board .pf-tiles { gap: 0; }
+.culture-app .station-checkpoint .station-board .pf-real-tile { clip-path: none; }
+.culture-app .station-checkpoint .station-board.is-whole > .pf-completion-overlay { bottom: 16px; }
+
+.culture-app .station-reception .station-hall-visual {
+  position: relative;
+  width: min(100%, 62dvh);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.culture-app .station-reception .station-hall-visual > .station-hall-answer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.culture-app .station-reception .station-hall-visual > .station-hall-answer:not([data-load-state]) {
+  animation: station-hall-in 400ms ease-out both;
+}
+@keyframes station-hall-in { from { opacity: 0; } to { opacity: 1; } }
+.culture-app .station-reception .station-hall-visual figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: 62% 4% auto auto;
+  max-width: 55%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #18241d;
+  box-shadow: 0 2px 10px #18241d40;
+  font: 600 14px/1.2 system-ui, sans-serif;
+}
+.culture-app .station-reception .station-stair-highlight {
+  position: absolute;
+  left: 24%;
+  top: 43%;
+  width: 52%;
+  height: 54%;
+  border: 3px solid #e2b54d;
+  border-radius: 12px;
+  background: #e2b54d22;
+  pointer-events: none;
+  animation: station-stair-pulse 600ms ease-in-out 2;
+}
+@keyframes station-stair-pulse { 50% { opacity: .25; } }
+.culture-app .station-reception .station-position-layout .station-options {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.culture-app .station-reception .station-capacity-visual .zoom-viewport:not(.zoom-viewport-expanded) {
+  height: clamp(150px, 34dvh, 300px);
+  min-height: 0;
+  margin-block-start: 0;
+}
+.culture-app .station-reception.station-checkpoint .station-capacity-layout .station-ruler fieldset { margin: 6px 0 0; }
+.culture-app .station-reception.station-checkpoint .station-rebus-clues { grid-template-columns: minmax(0, 140px) auto minmax(0, 140px); max-width: 336px; justify-content: center; }
+.culture-app .station-reception.station-checkpoint .station-letter-groups { gap: 16px; }
+.culture-app .station-reception.station-checkpoint .station-letter-groups > div { gap: 6px; }
+.culture-app .station-reception.station-checkpoint .station-letter-groups input { width: 44px; height: 52px; }
+.culture-app .station-reception .station-game-rebus_word_input .question-prompt { margin-bottom: 12px; }
+.culture-app .station-reception .station-game-rebus_word_input legend { margin-bottom: 6px; }
+.culture-app .station-reception.is-playing .station-game-image_hotspot .station-painting-target:not(.zoom-viewport-expanded) {
+  aspect-ratio: var(--station-painting-ratio);
+  height: auto;
+  min-height: 0;
+}
+@media (max-width: 700px) {
+  .culture-app .station-reception.is-playing .station-game-image_hotspot .station-painting-target:not(.zoom-viewport-expanded) {
+    height: clamp(240px, 42dvh, 320px);
+  }
+}
+@media (max-width: 1023px) {
+  .culture-app .station-checkpoint.is-board .pf-board-layout { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 16px; }
+  .culture-app .station-checkpoint .pf-board-art { grid-row: 1; }
+  .culture-app .palace-front.station-checkpoint .pf-board-layout .pf-piece-list { display: block; }
+  .culture-app .station-checkpoint .pf-piece-list button { min-height: 44px; }
+  .culture-app .station-checkpoint .station-board.is-whole > .pf-completion-overlay { bottom: 10px; }
+  .culture-app .station-reception .station-hall-visual { width: min(100%, clamp(200px, 45.33dvh, 400px)); }
+  .culture-app .station-reception .station-position-layout .station-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .culture-app .station-reception .station-capacity-visual > :is(figcaption, .guest-study) { display: none; }
+  .culture-app .station-reception .station-capacity-visual .zoom-viewport:not(.zoom-viewport-expanded) { height: clamp(150px, 27dvh, 300px); }
+  .culture-app .station-reception.station-checkpoint .station-rebus-clues { grid-template-columns: minmax(0, 112px) auto minmax(0, 112px); }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .culture-app .palace-dialog-station:has(.station-reception.is-playing) .pf-scroll-region { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .culture-app .station-reception .station-hall-visual > .station-hall-answer:not([data-load-state]) { opacity: 1; }
+}
+
+/* Fit the optional detail choices without altering the normal painting view. */
+.culture-app .station-reception .station-hotspot-choices.is-visible {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.culture-app .station-reception .hotspot-choice .zoom-thumbnail {
+  height: clamp(56px, 10dvh, 96px);
+  aspect-ratio: auto;
+}
+.culture-app .station-reception .hotspot-choice .palace-image-expand {
+  inset: auto 3px 3px auto;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  font-size: 0;
+}
+@media (max-width: 1023px) {
+  .culture-app .station-reception.is-playing .station-game-image_hotspot:has(.station-hotspot-choices.is-visible) .station-painting-target:not(.zoom-viewport-expanded) {
+    min-height: 0;
+    height: clamp(120px, 20dvh, 240px);
+  }
+}
+@media (min-width: 1024px) {
+  .culture-app .station-reception .station-game-image_hotspot > div:has(> .station-hotspot-choices.is-visible) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0 16px;
+  }
+}
+
+/* Answer cards use the same archive palette as QuestionPrompt. */
+.culture-app .station-checkpoint :is(.station-options, .station-clock-events) button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d6ccb3;
+  border-radius: 10px;
+  background: #fbf8f0;
+  color: #173527;
+  font: 400 16px/1.4 var(--font-vietnamese-body), sans-serif;
+  text-align: start;
+  transition: background-color 160ms, border-color 160ms, box-shadow 160ms;
+}
+.culture-app .station-checkpoint :is(.station-options, .station-clock-events) button b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b9a46d;
+  border-radius: 50%;
+  color: #6b5626;
+  font: 600 13px/1 var(--font-vietnamese-body), sans-serif;
+}
+@media (hover: hover) {
+  .culture-app .station-checkpoint :is(.station-options, .station-clock-events) button:hover:not(:disabled) { background: #f1ead9; }
+}
+.culture-app .station-checkpoint :is(.station-options, .station-clock-events) button[aria-pressed="true"] {
+  border-color: #173527;
+  background: #e7ecdf;
+  box-shadow: inset 3px 0 0 #173527;
+}
+.culture-app .station-checkpoint :is(.station-options, .station-clock-events) button[aria-pressed="true"] b {
+  border-color: #173527;
+  background: #173527;
+  color: #f6f2ea;
+}
+.station-option-compact { display: none; }
+
+.culture-app .station-cabinet .station-count-layout .zoom-viewport:not(.zoom-viewport-expanded) {
+  height: clamp(150px, 34dvh, 300px);
+  min-height: 0;
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .culture-app .pf-high-craft.station-cabinet .station-count-layout.is-play {
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  }
+  .culture-app .station-cabinet .station-count-layout .zoom-viewport:not(.zoom-viewport-expanded) {
+    height: clamp(280px, 45dvh, 400px);
+  }
+}
+.culture-app .station-cabinet .station-count-layout fieldset { margin: 12px 0 0; }
+.culture-app .station-cabinet .station-count-layout .station-number-controls > button { width: 48px; height: 48px; }
+.culture-app .station-cabinet .station-count-layout .station-number-controls > input { font: 500 40px/1 var(--font-editorial), serif; }
+
+.culture-app .station-checkpoint.station-cabinet .station-choice-layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.culture-app .station-checkpoint.station-cabinet .station-choice-layout .station-options { margin: 10px 0 0; gap: 8px; }
+.culture-app .station-checkpoint.station-cabinet .is-play > .oval-plate { width: 100%; padding: 6px; align-self: center; }
+.culture-app .station-cabinet .station-choice-layout .drafting-diagram { max-height: 30dvh; }
+.culture-app .station-cabinet .station-seating-layout .drafting-diagram { max-height: 34dvh; }
+.culture-app .station-cabinet .station-seating-layout fieldset { margin: 8px 0 0; }
+.culture-app .station-cabinet .station-seating-layout legend { margin-bottom: 0; }
+.culture-app .station-checkpoint.station-cabinet .station-step-description { min-height: 0; padding: 8px 0; }
+
+.culture-app .station-checkpoint.station-cabinet .station-clock-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0,1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+.culture-app .station-checkpoint.station-cabinet .station-clock-face { width: 230px; }
+.culture-app .station-checkpoint.station-cabinet .station-clock-events { gap: 8px; }
+.culture-app .station-cabinet .station-hour-ticks { margin-top: 4px; }
+
+.culture-app .station-checkpoint .microphone-marks span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid #f2d38a;
+  border-radius: 50%;
+  background: #173527;
+  color: #f6e7b8;
+  font: 600 13px/1 var(--font-vietnamese-body), sans-serif;
+  animation: microphone-pop 260ms var(--mic-delay) both, microphone-ring 500ms var(--mic-delay) both;
+}
+.microphone-count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #173527;
+  color: #f6e7b8;
+  font: 600 13px/1.3 var(--font-vietnamese-body), sans-serif;
+}
+@keyframes microphone-pop {
+  from { opacity: 0; transform: scale(.4); }
+  70% { opacity: 1; transform: scale(1.15); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes microphone-ring {
+  from { box-shadow: 0 0 0 0 #f2c94c99; }
+  to { box-shadow: 0 0 0 10px #f2c94c00; }
+}
+
+@media (max-width: 1023px) {
+  .culture-app .station-checkpoint :is(.station-options, .station-clock-events) button { font-size: 15px; padding: 9px 12px; }
+  .culture-app .station-checkpoint.station-cabinet .station-choice-layout,
+  .culture-app .station-checkpoint.station-cabinet .station-clock-layout,
+  .culture-app .station-checkpoint.station-cabinet.is-result .station-result { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .culture-app .station-cabinet .station-choice-layout .drafting-diagram { max-height: 24dvh; }
+  .culture-app .station-cabinet .station-seating-layout .drafting-diagram { max-height: 26dvh; }
+  .culture-app .station-checkpoint.station-cabinet .station-clock-face { width: 150px; justify-self: center; }
+  .culture-app .station-cabinet .station-hour-ticks { gap: 4px; }
+  .culture-app .station-cabinet .station-hour-ticks button { min-width: 44px; border-radius: 7px; }
+  .culture-app .station-checkpoint.station-cabinet .station-clock-events { gap: 4px; }
+  .station-option-full { display: none; }
+  .station-option-compact { display: inline; }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .culture-app .palace-dialog-station:has(.station-cabinet.is-playing) .pf-scroll-region { padding: 4px 12px; }
+  .culture-app .station-cabinet .station-game-interactive_clock_event > .question-prompt { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .culture-app .station-checkpoint .microphone-marks span { animation: none; }
+}
+
+@media (max-width: 700px) and (max-height: 740px) {
+  .culture-app .station-checkpoint.station-cabinet .station-clock-layout { gap: 4px; }
+  .culture-app .palace-dialog-station.palace-dialog-station .station-cabinet.is-playing .pf-header {
+    min-height: 52px;
+    padding-block: 4px;
+  }
+  .culture-app .station-cabinet.is-playing .sheet-action-footer:not(:empty) {
+    padding-block: 5px max(4px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Fit rooftop play to the sheet without changing earlier checkpoints. */
+.culture-app .palace-dialog-station.palace-dialog-station:has(.station-rooftop .terminal-play-space) .pf-scroll-region {
+  padding:10px 20px 12px;
+  scrollbar-gutter:auto;
+}
+.culture-app .station-checkpoint.station-rooftop .station-game-ordered_card_flip .station-result {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
+}
+@media (max-width:1023px) {
+  .culture-app .palace-dialog-station.palace-dialog-station:has(.station-rooftop .terminal-play-space) .pf-scroll-region { padding:8px 12px 10px; }
+}
+@media (max-width:550px) and (max-height:720px) {
+  .culture-app .palace-dialog-station.palace-dialog-station:has(.station-rooftop .terminal-play-space) .pf-header {
+    padding-block:6px;
+  }
+  .culture-app .station-rooftop .pf-game-view:has(.terminal-play-space) .question-prompt {
+    min-height:0;
+    padding:10px 52px 10px 12px;
+  }
+  .culture-app .station-rooftop .pf-game-view:has(.terminal-play-space) .question-prompt h3 {
+    margin:4px 0 0;
+    font-size:17px;
+    line-height:1.32;
+  }
+}
+
+/* Keep the bunker controls usable when the station sheet is full-screen. */
+.culture-app .palace-dialog-station.palace-dialog-station:has(.station-bunker.is-game) .pf-scroll-region { padding:8px 14px 10px; }
+.culture-app .station-checkpoint.station-bunker .bunker-lock-layout { position:relative;min-height:0;margin:0; }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact { display:block;min-height:0; }
+.culture-app .station-checkpoint.station-bunker:has(.bunker-artifact) .pf-game-view > .question-prompt { margin-bottom:6px; }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  min-height:0;
+  padding:0;
+}
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-view { min-height:0;height:clamp(135px,29dvh,280px); }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-copy { min-height:0;padding:0 8px; }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-overline { display:none; }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-controls {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px;
+}
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-actions { display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0; }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-inline-notice { min-height:0;margin:4px 0;font-size:12px;line-height:1.3; }
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-kit {
+  position:absolute;inset:0 auto auto 0;z-index:2;
+  width:min(100%,420px);margin:0;padding:6px;
+  border:1px solid #b8913f;border-radius:6px;background:#fbf4df;
+  box-shadow:0 8px 24px #20372c35;
+}
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-kit .station-source-frame {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;
+}
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-kit button {
+  display:flex;align-items:center;gap:8px;padding:3px;min-height:44px;font-size:12px;text-align:left;
+}
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-kit .palace-kit-photo {
+  width:56px;height:42px;min-height:0;aspect-ratio:auto;flex:none;
+}
+.culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-kit a { font-size:12px;white-space:nowrap; }
+@media (max-width:650px) {
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture { grid-template-columns:minmax(0,1fr);gap:6px; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-view { height:min(26dvh,195px); }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-copy { padding:0; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-copy h2 { display:none; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-copy > p { font-size:13px;line-height:1.3;margin:4px 0; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-controls button { font-size:12px;padding:4px;gap:4px; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-photo-controls button svg { width:14px;flex:none; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-text-button { min-height:44px;align-self:start; }
+}
+@media (max-width:550px) and (max-height:720px) {
+  .culture-app .palace-dialog-station.palace-dialog-station:has(.station-bunker.is-game) .pf-header { padding-block:6px; }
+  .culture-app .station-checkpoint.station-bunker.is-game .pf-header strong { font-size:13px;line-height:1.2; }
+  .culture-app .station-checkpoint.station-bunker.is-game .pf-header small { display:none; }
+  .culture-app .station-checkpoint.station-bunker.is-game .pf-game-view .question-prompt { min-height:0;padding:8px 52px 8px 12px; }
+  .culture-app .station-checkpoint.station-bunker.is-game .pf-game-view .question-prompt h3 { font-size:16px;line-height:1.22;margin:4px 0 0; }
+  .culture-app .station-checkpoint.station-bunker .bunker-lock-layout { gap:5px; }
+  .culture-app .station-checkpoint.station-bunker .bunker-lock-layout > .bunker-map { max-height:94px; }
+  .culture-app .station-checkpoint.station-bunker .bunker-lock-controls { gap:4px; }
+  .culture-app .station-checkpoint.station-bunker .pf-game-view .bunker-current-clue { font-size:13px;line-height:1.2;min-height:32px;margin:0; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-view { height:80px; }
+  .culture-app .station-checkpoint.station-bunker .bunker-artifact .palace-capture-copy > p[tabindex] { display:none; }
+  .culture-app .station-checkpoint.station-bunker:has(.bunker-artifact) .sheet-action-footer .sheet-action-hint {
+    font-size:13px;line-height:1.25;
+  }
+}

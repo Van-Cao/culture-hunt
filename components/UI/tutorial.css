@@ -14,7 +14,7 @@
   flex-direction: column;
   max-height: inherit;
 }
-.tutorial-kicker, .tutorial-copy small { font: 600 14px/1.5 var(--font-geist-mono), monospace; }
+.tutorial-kicker, .tutorial-copy small { font: 600 var(--ch-text-14)/1.5 var(--font-geist-mono), monospace; }
 .tutorial-kicker { display: flex; align-items: center; gap: 12px; letter-spacing: .08em; min-height: 54px; }
 .tutorial-dialog .tutorial-kicker { flex: none; min-height: 70px; padding: 12px 76px 12px var(--tutorial-gutter); }
 .tutorial-progress { display: flex; flex: none; gap: 6px; }
@@ -31,12 +31,12 @@
 .tutorial-dialog .tutorial-layout { min-height: 0; padding-inline: var(--tutorial-gutter); overflow-y: auto; overscroll-behavior: contain; }
 .tutorial-copy small { color: #496547; }
 .journey-tutorial .tutorial-copy h2 {
-  font: 400 clamp(36px, 3.8vw, 56px)/1.16 var(--font-editorial), Georgia, serif;
+  font: 400 var(--ch-text-32)/1.16 var(--font-editorial), Georgia, serif;
   margin: 10px 0 20px;
   letter-spacing: -.035em;
   outline: none;
 }
-.tutorial-copy ul { display: grid; gap: 12px; padding-left: 1.12em; margin: 0; list-style: disc; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.55; }
+.tutorial-copy ul { display: grid; gap: 12px; padding-left: 1.12em; margin: 0; list-style: disc; font-size: var(--ch-text-18); line-height: 1.55; }
 .tutorial-copy li { padding-left: 3px; }
 .tutorial-copy li::marker { color: #688663; }
 .tutorial-example { overflow: hidden; border-radius: 12px; border: 1px solid #c8d0c1; background: #fffdf6; }
@@ -49,16 +49,16 @@
 .tutorial-frame i:nth-child(4) { bottom: 0; transform: rotate(270deg); }
 .tutorial-route, .tutorial-caption, .tutorial-practice { padding: 16px 20px; }
 .tutorial-route { display: grid; gap: 10px; }
-.tutorial-route strong, .tutorial-route span, .tutorial-caption { display: flex; align-items: center; gap: 9px; font-size: 17px; }
+.tutorial-route strong, .tutorial-route span, .tutorial-caption { display: flex; align-items: center; gap: 9px; font-size: var(--ch-text-18); }
 .tutorial-route span { color: #53625c; }
-.tutorial-practice strong { font-size: 20px; }
+.tutorial-practice strong { font-size: var(--ch-text-18); }
 .tutorial-practice > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.journey-tutorial .tutorial-practice button { padding: 9px 16px; min-height: 50px; border-radius: 6px; border: 1px solid #9cab9e; font-size: 17px; }
+.journey-tutorial .tutorial-practice button { padding: 9px 16px; min-height: 50px; border-radius: 6px; border: 1px solid #9cab9e; font-size: var(--ch-text-18); }
 .journey-tutorial .tutorial-practice button[aria-pressed=true] { background: #e5efdc; border-color: #45654d; }
-.tutorial-practice p:not(:empty) { margin-top: 10px; font-size: 17px; line-height: 1.5; }
-.tutorial-stamp { display: grid; place-content: center; justify-items: center; gap: 5px; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%) rotate(-8deg); border-radius: 50%; width: 104px; height: 104px; background: #e2f4ba; color: #244937; border: 5px double #486546; font: 650 15px var(--font-geist-mono), monospace; }
-.tutorial-controls { display: flex; justify-content: space-between; gap: 12px; flex: none; border-top: 1px solid #d3dbce; padding-block: 16px; }
-.journey-tutorial .tutorial-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 10px 20px; font-size: 18px; border-radius: 6px; }
+.tutorial-practice p:not(:empty) { margin-top: 10px; font-size: var(--ch-text-18); line-height: 1.5; }
+.tutorial-stamp { display: grid; place-content: center; justify-items: center; gap: 5px; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%) rotate(-8deg); border-radius: 50%; width: 104px; height: 104px; background: #e2f4ba; color: #244937; border: 5px double #486546; font: 650 var(--ch-text-16) var(--font-geist-mono), monospace; }
+.tutorial-controls { display: flex; justify-content: space-between; gap: var(--ch-space-12); flex: none; border-top: 1px solid #d3dbce; padding-block: 16px; }
+.journey-tutorial .tutorial-controls button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ch-space-8); min-height: 52px; padding: 10px 20px; font-size: var(--ch-text-18); border-radius: 6px; }
 .tutorial-controls button:disabled { opacity: .45; }
 .journey-tutorial .tutorial-next { background: #183e3c; color: white; }
 .tutorial-dialog .tutorial-controls { padding-inline: var(--tutorial-gutter); background: #f1f2e9; }
@@ -72,6 +72,6 @@
   .tutorial-dialog .journey-tutorial { height: 100%; }
   .tutorial-dialog .tutorial-layout { flex: 1; }
   .tutorial-dialog .tutorial-kicker { min-height: 60px; }
-  .journey-tutorial .tutorial-controls button { padding-inline: 12px; font-size: 17px; }
+  .journey-tutorial .tutorial-controls button { padding-inline: 12px; font-size: var(--ch-text-18); }
   .tutorial-dialog .tutorial-controls { padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
 }

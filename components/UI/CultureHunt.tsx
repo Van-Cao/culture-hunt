@@ -34,7 +34,7 @@ import {
   LanguageSwitch,
   XPBar,
 } from "./GameElements";
-import JourneyTutorial from "./JourneyTutorial";
+import { SpotlightProvider, useSpotlight, useSpotlightStep } from "./SpotlightGuide";
 import LandingPage from "./LandingPage";
 import ArtifactScanner from "./ArtifactScanner";
 import GameDialog from "./GameDialog";
@@ -48,9 +48,12 @@ import { usePalaceJourney } from "@/components/palace/usePalaceJourney";
 import CollectionAtlas from "@/components/atlas/CollectionAtlas";
 import { useExplorerProgress } from "./useExplorerProgress";
 import "./game.css";
+import "./refinements.css";
+import "./editorial.css";
+import "./accessibility.css";
 
 type View = "home" | "journeys" | "collection" | "profile";
-type Overlay = "capture" | "story" | "quiz" | "help" | "account" | "achievement" | null;
+type Overlay = "capture" | "story" | "quiz" | "account" | "achievement" | null;
 type PlaceId = Place["id"];
 
 export default function CultureHunt({
@@ -193,27 +196,28 @@ function PlaceCard({
     <article className="discovery-card">
       <button
         className="discovery-photo"
+        data-spotlight="destination"
         onClick={onOpen}
-        aria-label={`${t("Khám phá", "Explore")} ${place.shortName}`}
       >
         <Image
           src={place.coverImage}
-          alt={place.name}
+          alt=""
           fill
           sizes="(max-width: 600px) 280px, 520px"
         />
         <span className="discovery-tag">
           {place.id === "palace" ? (
-            <Landmark size={12} />
+            <Landmark aria-hidden="true" size={12} />
           ) : (
-            <GraduationCap size={13} />
+            <GraduationCap aria-hidden="true" size={13} />
           )}
           {place.tag}
         </span>
         <span className="photo-xp">
-          <Zap size={12} fill="currentColor" />
+          <Zap aria-hidden="true" size={12} fill="currentColor" />
           {place.missions.length * 150} XP
         </span>
+        <span className="discovery-photo-title">{place.shortName}<ArrowRight aria-hidden="true" size={20} /></span>
       </button>
       <button
         className={`save-place ${saved ? "is-saved" : ""}`}
@@ -221,25 +225,25 @@ function PlaceCard({
         aria-pressed={saved}
         aria-label={`${saved ? t("Bỏ lưu", "Unsave") : t("Lưu", "Save")} ${place.shortName}`}
       >
-        <Heart size={18} fill={saved ? "currentColor" : "none"} />
+        <Heart aria-hidden="true" size={18} fill={saved ? "currentColor" : "none"} />
       </button>
       <div className="discovery-copy">
         <small>
-          <MapPin size={12} />
+          <MapPin aria-hidden="true" size={12} />
           {t("Thành phố Hồ Chí Minh", "Ho Chi Minh City")}
         </small>
-        <h3>{place.shortName}</h3>
+        <h3 className="discovery-accessible-title">{place.shortName}</h3>
         <p>{place.journey}</p>
         <div className="discovery-card-bottom">
           <span>
-            <Flag size={14} />
-            {completed}/{place.missions.length} {t("thử thách", "challenges")}
+            <Flag aria-hidden="true" size={14} />
+            {completed}/{place.missions.length} {t("trạm hoàn thành", "stops complete")}
           </span>
           <button onClick={onOpen}>
             {completed === place.missions.length
               ? t("Xem lại", "Revisit")
               : t("Khám phá", "Explore")}
-            <ArrowRight size={16} />
+            <ArrowRight aria-hidden="true" size={16} />
           </button>
         </div>
       </div>
@@ -247,17 +251,55 @@ function PlaceCard({
   );
 }
 
-function Game({
-  onIntro,
-  initialDestination,
-  initialView,
-}: {
+type GameProps = {
   onIntro: () => void;
   initialDestination?: PlaceId;
   initialView?: View;
-}) {
+};
+
+function Game(props: GameProps) {
+  const { data: session } = useAccount();
+  const [guideRequest, setGuideRequest] = useState(0);
+  // Preserve the existing trigger while guest/member frequency is being decided.
+  const tutorialKey = `culture-hunt-tutorial-v1:${session?.user.id || "guest"}`;
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = localStorage.getItem("onboarding_completed") === "true" || localStorage.getItem(tutorialKey) === "seen";
+      // Reserve the automatic introduction immediately, including a reload in
+      // the middle of the tour. Explicit replay remains available in the menu.
+      localStorage.setItem("onboarding_completed", "true");
+    } catch { /* Storage is optional. */ }
+    if (!seen) queueMicrotask(() => setGuideRequest(request => request + 1));
+  }, [tutorialKey]);
+  function markGuideSeen() {
+    try { localStorage.setItem(tutorialKey, "seen"); localStorage.setItem("onboarding_completed", "true"); } catch { /* Storage is optional. */ }
+  }
+  return <SpotlightProvider request={guideRequest} onSeen={markGuideSeen}>
+    <GameContent {...props} onGuide={() => setGuideRequest(request => request + 1)} />
+  </SpotlightProvider>;
+}
+
+function HomeSpotlight({ enabled }: { enabled: boolean }) {
+  const { t } = useLanguage();
+  useSpotlightStep(enabled ? {
+    id: "choose-destination", target: '[data-spotlight="destination"]', number: 1,
+    title: t("Chọn điểm đến đầu tiên", "Choose your first destination"),
+    description: t("Mỗi điểm đến có các trạm và câu chuyện riêng. Chọn Dinh Độc Lập hoặc ĐH Khoa học Tự nhiên để bắt đầu.", "Each destination has its own stops and stories. Choose the Palace or University of Science to begin."),
+    instruction: t("Chạm vào thẻ địa điểm đang sáng", "Choose a highlighted destination"),
+  } : null);
+  return null;
+}
+
+function GameContent({
+  onIntro,
+  initialDestination,
+  initialView,
+  onGuide,
+}: GameProps & { onGuide: () => void }) {
   const { locale, t } = useLanguage();
   const { data: session } = useAccount();
+  const guide = useSpotlight();
   const places = getPlaces(locale);
   const [placeId, setPlaceId] = useState<PlaceId>(
     initialDestination || "palace",
@@ -266,17 +308,13 @@ function Game({
     initialView || (initialDestination ? "journeys" : "home"),
   );
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const tutorialKey = `culture-hunt-tutorial-v1:${session?.user.id || "guest"}`;
-  useEffect(() => {
-    let seen = false;
-    try { seen = localStorage.getItem(tutorialKey) === "seen"; } catch { /* Storage is optional. */ }
-    if (!seen) queueMicrotask(() => setOverlay("help"));
-  }, [tutorialKey]);
   function dismissOverlay() {
-    if (overlay === "help") {
-      try { localStorage.setItem(tutorialKey, "seen"); } catch { /* Storage is optional. */ }
-    }
     setOverlay(null);
+  }
+  function startGuide() {
+    setOverlay(null);
+    if (view !== "home" && view !== "journeys") navigate("home");
+    onGuide();
   }
   const explorer = useExplorerProgress();
   const palaceGame = usePalaceJourney();
@@ -339,7 +377,7 @@ function Game({
     );
     navigate("journeys", id);
   }
-  function openCollection(tab: "map" | "badges" | "journal" = "map") {
+  function openCollection(tab: "map" | "badges" | "journal" | "saved" = "map") {
     const url = new URL(window.location.href);
     url.searchParams.set("atlasTab", tab);
     url.searchParams.delete("atlas");
@@ -365,6 +403,7 @@ function Game({
       notify(t("Chưa lưu được tiến độ. Hãy thử lại.", "Progress could not be saved. Please retry."));
       return false;
     }
+    guide.discoverySaved();
     if (sound) {
       try {
         const audio = new AudioContext();
@@ -475,26 +514,41 @@ function Game({
       Icon: Trophy,
       label: t("Dấu ấn", "Collection"),
     },
+    { id: "profile" as const, Icon: UserRound, label: t("Cá nhân", "Profile") },
   ];
 
-  if (!explorer.ready && !explorer.error) return <div className="loading-screen" role="status"><Compass size={28} /><p>{t("Đang tải dấu ấn của bạn…", "Loading your discoveries…")}</p></div>;
+  const navigation = (className: string) => (
+    <nav className={className} aria-label={t("Điều hướng chính", "Main navigation")}>
+      {nav.map(({ id, Icon, label }) => (
+        <button key={id} className={view === id ? "nav-active" : ""}
+          data-spotlight={id === "collection" ? "collection" : undefined}
+          onClick={() => navigate(id)} aria-current={view === id ? "page" : undefined}>
+          <span><Icon size={20} strokeWidth={1.7} /></span><small>{label}</small>
+        </button>
+      ))}
+    </nav>
+  );
+
+  if (!explorer.ready && !explorer.error) return <div className="loading-screen" role="status"><Compass aria-hidden="true" size={28} /><p>{t("Đang tải dấu ấn của bạn…", "Loading your discoveries…")}</p></div>;
 
   return (
     <div className="mobile-app">
+      <HomeSpotlight enabled={view === "home" && !overlay} />
       <a href="#app-main" className="skip-link">
         {t("Đến nội dung chính", "Skip to main content")}
       </a>
       <header className={`app-top ${view === "home" ? "home-top" : ""}`}>
         <div className="app-top-inner">
           <GameBrand onClick={onIntro} />
+          {navigation("desktop-nav")}
           <div className="app-top-actions">
             <LanguageSwitch preservePlay />
             <button
               className="icon-button app-help"
               aria-label={t("Cách chơi", "How to play")}
-              onClick={() => setOverlay("help")}
+              onClick={startGuide}
             >
-              <HelpCircle size={21} />
+              <HelpCircle aria-hidden="true" size={21} />
             </button>
             <button
               className={`account-avatar ${session?.user ? "is-member" : ""}`}
@@ -504,7 +558,7 @@ function Game({
               )}
               onClick={() => session?.user ? navigate("profile") : setOverlay("account")}
             >
-              {session?.user?.name?.charAt(0).toLocaleUpperCase(locale) || <UserRound size={21} />}
+              {session?.user?.name?.charAt(0).toLocaleUpperCase(locale) || <UserRound aria-hidden="true" size={21} />}
             </button>
           </div>
         </div>
@@ -515,7 +569,7 @@ function Game({
                 {t("Xin chào,", "Hello,")}{" "}
                 {session?.user?.name?.split(" ")[0] ||
                   t("nhà thám hiểm", "explorer")}{" "}
-                <Sparkles size={15} />
+                <Sparkles aria-hidden="true" size={15} />
               </span>
               <h1>
                 {t("Hôm nay, mình", "Where will you")}
@@ -523,7 +577,7 @@ function Game({
                 <span>{t("khám phá đâu?", "discover today?")}</span>
               </h1>
               <span className="welcome-city">
-                <MapPin size={13} />
+                <MapPin aria-hidden="true" size={13} />
                 {t("TP. Hồ Chí Minh", "Ho Chi Minh City")}
                 <span />
                 {session?.user
@@ -537,6 +591,7 @@ function Game({
       </header>
 
       <main className={`app-main view-${view}`} id="app-main">
+        <div key={`${view}-${view === "journeys" ? placeId : ""}`} className="app-view-enter">
         {explorer.error && <div className="progress-sync-error" role="alert"><p>{explorer.error.split(" / ")[locale === "en" ? 1 : 0] || explorer.error}</p><button onClick={() => void explorer.reload()}>{t("Thử kết nối lại", "Retry connection")}</button></div>}
         {view === "collection" && (
             <div className="app-page-heading">
@@ -545,11 +600,11 @@ function Game({
                 aria-label={t("Về khám phá", "Back to explore")}
                 onClick={() => navigate("home")}
               >
-                <ArrowLeft size={20} />
+                <ArrowLeft aria-hidden="true" size={20} />
               </button>
               <div>
                 <span className="eyebrow">
-                  YOUR EXPLORER PASSPORT
+                  {t("DẤU ẤN CỦA RIÊNG BẠN", "YOUR EXPLORER PASSPORT")}
                 </span>
                 <h1>{t("Hộ chiếu khám phá", "Explorer passport")}</h1>
               </div>
@@ -567,7 +622,7 @@ function Game({
                     window.speechSynthesis.cancel();
                 }}
               >
-                {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
+                {sound ? <Volume2 aria-hidden="true" size={19} /> : <VolumeX aria-hidden="true" size={19} />}
               </button>
             </div>
           )}
@@ -578,47 +633,6 @@ function Game({
             initial={false}
             animate={{ opacity: 1 }}
           >
-            <button
-              className="adventure-banner"
-              onClick={() => selectPlace("palace")}
-            >
-              <Image
-                src="/images/palace-exterior.webp"
-                alt={t(
-                  "Toàn cảnh Dinh Độc Lập",
-                  "Independence Palace panorama",
-                )}
-                fill
-                loading="eager"
-                sizes="(max-width: 600px) 100vw, 1100px"
-              />
-              <span className="banner-copy">
-                <small>
-                  <Sparkles size={12} />
-                  {t("MỞ KHÓA GÓC NHÌN MỚI", "UNLOCK A NEW PERSPECTIVE")}
-                </small>
-                <strong>
-                  {t("Thành phố quen.", "Familiar city.")}
-                  <br />
-                  {t("Điều chưa kể.", "Untold stories.")}
-                </strong>
-                <span>
-                  {t(
-                    "Bắt đầu tại Dinh Độc Lập",
-                    "Begin at Independence Palace",
-                  )}
-                  <ArrowRight size={15} />
-                </span>
-              </span>
-              <span className="banner-stamp">
-                <Compass size={30} />
-                <small>
-                  LET’S
-                  <br />
-                  EXPLORE
-                </small>
-              </span>
-            </button>
             <section className="home-destinations">
               <div className="section-heading">
                 <div>
@@ -686,12 +700,53 @@ function Game({
                   "Hai điểm xuất phát. Nhiều điều để tò mò.",
                   "Two starting points. So much to be curious about.",
                 )}
-                <ArrowRight size={13} />
+                <ArrowRight aria-hidden="true" size={13} />
               </p>
             </section>
+            <button
+              className="adventure-banner"
+              onClick={() => selectPlace("palace")}
+            >
+              <Image
+                src="/images/palace-exterior.webp"
+                alt={t(
+                  "Toàn cảnh Dinh Độc Lập",
+                  "Independence Palace panorama",
+                )}
+                fill
+                loading="eager"
+                sizes="(max-width: 600px) 100vw, 1100px"
+              />
+              <span className="banner-copy">
+                <small>
+                  <Sparkles aria-hidden="true" size={12} />
+                  {t("MỞ KHÓA GÓC NHÌN MỚI", "UNLOCK A NEW PERSPECTIVE")}
+                </small>
+                <strong>
+                  {t("Thành phố quen.", "Familiar city.")}
+                  <br />
+                  {t("Điều chưa kể.", "Untold stories.")}
+                </strong>
+                <span>
+                  {t(
+                    "Bắt đầu tại Dinh Độc Lập",
+                    "Begin at Independence Palace",
+                  )}
+                  <ArrowRight aria-hidden="true" size={15} />
+                </span>
+              </span>
+              <span className="banner-stamp">
+                <Compass aria-hidden="true" size={30} />
+                <small>
+                  LET’S
+                  <br />
+                  EXPLORE
+                </small>
+              </span>
+            </button>
             <section className="today-quest">
               <div className="quest-icon">
-                <Target size={25} />
+                <Target aria-hidden="true" size={25} />
               </div>
               <div>
                 <span className="eyebrow">
@@ -721,20 +776,20 @@ function Game({
                     : t("Mở nhiệm vụ hiện tại", "Open current mission")
                 }
               >
-                <ArrowRight size={21} />
+                <ArrowRight aria-hidden="true" size={21} />
               </button>
               <span className="quest-xp">
-                <Zap size={12} fill="currentColor" />
+                <Zap aria-hidden="true" size={12} fill="currentColor" />
                 +150 XP
               </span>
             </section>
             <section className="mini-how">
               <button
                 className="text-button"
-                onClick={() => setOverlay("help")}
+                onClick={startGuide}
               >
                 {t("Xem lại hướng dẫn chơi", "Replay the tutorial")}
-                <ArrowRight size={14} />
+                <ArrowRight aria-hidden="true" size={14} />
               </button>
             </section>
           </motion.div>
@@ -745,6 +800,13 @@ function Game({
             game={palaceGame}
             sound={sound}
             onJournal={() => navigate("collection")}
+            onCityMap={() => {
+              const url = new URL(window.location.href);
+              url.searchParams.set("atlas", "city");
+              url.searchParams.set("atlasTab", "map");
+              window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+              navigate("collection");
+            }}
           />
         )}
 
@@ -789,8 +851,9 @@ function Game({
           onCollection={openCollection}
           onAccount={() => setOverlay("account")}
         />}
+        </div>
         <footer className="app-footer">
-          <Compass size={14} />
+          <Compass aria-hidden="true" size={14} />
           <span>
             Culture Hunt ·{" "}
             {t("Càng tò mò, càng thú vị.", "Stay curious. Keep exploring.")}
@@ -798,36 +861,13 @@ function Game({
           <small>{t("Trải nghiệm mẫu", "Preview experience")}</small>
         </footer>
       </main>
-      <nav
-        className="bottom-nav"
-        aria-label={t("Điều hướng chính", "Main navigation")}
-      >
-        {nav.map(({ id, Icon, label }) => (
-          <button
-            key={id}
-            className={view === id ? "nav-active" : ""}
-            onClick={() => navigate(id)}
-            aria-current={view === id ? "page" : undefined}
-          >
-            <span>
-              <Icon size={21} strokeWidth={1.7} />
-            </span>
-            <small>{label}</small>
-          </button>
-        ))}
-        <button className={view === "profile" ? "nav-active" : ""} aria-current={view === "profile" ? "page" : undefined} onClick={() => navigate("profile")}>
-          <span>
-            <UserRound size={21} strokeWidth={1.7} />
-          </span>
-          <small>{t("Cá nhân", "Profile")}</small>
-        </button>
-      </nav>
+      {navigation("bottom-nav")}
 
       <AnimatePresence mode="wait">
         {overlay && (
           <GameDialog
             key={overlay + locale}
-            className={overlay === "account" ? "account-dialog" : overlay === "help" ? "tutorial-dialog" : ""}
+            className={overlay === "account" ? "account-dialog" : ""}
             wide={overlay === "story" || overlay === "capture" || overlay === "quiz"}
             label={
               overlay === "capture" ? t("Nhận diện checkpoint", "Identify checkpoint") : overlay === "quiz"
@@ -836,9 +876,7 @@ function Game({
                   ? t("Câu chuyện khám phá", "Discovery story")
                   : overlay === "account"
                     ? t("Tài khoản Culture Hunt", "Culture Hunt account")
-                    : overlay === "help"
-                      ? t("Hướng dẫn chơi", "How to play")
-                      : t("Thành tích của bạn", "Your achievements")
+                    : t("Thành tích của bạn", "Your achievements")
             }
             onClose={dismissOverlay}
           >
@@ -881,9 +919,6 @@ function Game({
               <AccountPanel
                     onClose={() => setOverlay(null)}
               />
-            )}
-            {overlay === "help" && (
-              <JourneyTutorial onDone={dismissOverlay} />
             )}
             {overlay === "achievement" && (
               <div className="achievement-content">
@@ -935,11 +970,11 @@ function Game({
                       )}
                 </p>
                 <button className="primary-button" onClick={share}>
-                  <Share2 size={17} />
+                  <Share2 aria-hidden="true" size={17} />
                   {t("Chia sẻ thành tích", "Share achievement")}
                 </button>
                 <button className="text-button" onClick={downloadCard}>
-                  <Download size={16} />
+                  <Download aria-hidden="true" size={16} />
                   {t(
                     "Tải thẻ cho Facebook / Instagram",
                     "Download for Facebook / Instagram",
@@ -965,7 +1000,7 @@ function Game({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 15, opacity: 0 }}
           >
-            <Check size={18} />
+            <Check aria-hidden="true" size={18} />
             <span>{toast}</span>
           </motion.div>
         )}

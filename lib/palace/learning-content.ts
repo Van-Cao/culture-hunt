@@ -1,9 +1,13 @@
+import { facadeQuestions } from "./facade-content";
 import bank from "@/content/palace/question-bank-v3.json";
 import type { CheckpointId } from "./checkpoints";
 import type { PalaceQuestion } from "./question-types";
+import { isPuzzleStation, stationQuestions } from "./stations";
 
 // Client-safe metadata. The grading key is only imported by the persistence service.
 export function getPublicCheckpointQuestions(id: CheckpointId): PalaceQuestion[] {
+  if (id === "facade") return facadeQuestions;
+  if (isPuzzleStation(id)) return stationQuestions(id);
   return bank.questions.filter(q => q.checkpointId === id) as PalaceQuestion[];
 }
 

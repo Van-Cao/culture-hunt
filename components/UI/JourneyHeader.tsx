@@ -26,7 +26,7 @@ export default function JourneyHeader({
           <p>{description}</p>
         </div>
         <span className="palace-edition" aria-hidden="true">
-          <Compass size={26} strokeWidth={1.2} />
+          <Compass aria-hidden="true" size={26} strokeWidth={1.2} />
           <span>SAIGON<br />HERITAGE / {edition}</span>
         </span>
       </div>

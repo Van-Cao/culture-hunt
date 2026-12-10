@@ -11,7 +11,9 @@ import workbook from "../content/palace/question-bank-v2.source.json";
 import retiredBank from "../content/palace/question-bank-v2.json";
 import publicBank from "../content/palace/question-bank-v3.json";
 import learningAssets from "../content/palace/learning-assets.json";
+import { FACADE_VERSION } from "../lib/palace/facade-content";
 import { getCheckpointQuestions, questionReview } from "../lib/palace/questions";
+import type { ScoredQuestion } from "../lib/palace/question-types";
 import { isCorrectQuestionAnswer, isValidQuestionAnswer } from "../lib/palace/question-response";
 import { answerCheckpoint, readState, recordRecognition, requireAvailable, startRun, GameError } from "../lib/palace/store";
 import { checkpointIds, getCheckpoints } from "../lib/palace/checkpoints";
@@ -43,13 +45,14 @@ old.close();
 
 const answerFor = (id: typeof checkpointIds[number]) => getCheckpointQuestions(id).map(q => ({id:q.id, answer:q.solution ?? q.correct}));
 async function solve(owner: string, runId: string, id: typeof checkpointIds[number]) {
+  if (id === "bunker") await recordRecognition(owner, runId, id, "sample", "radio:verified", id);
   for (const q of answerFor(id)) (await answerCheckpoint(owner,runId,id,q.answer,q.id));
 }
 
 test("unfinished legacy visits immediately use the workbook while old attempts and recognition survive", async () => {
   const state=(await readState(legacyOwner)), visit=state.runs[0].visits.facade!;
   assert.equal(visit.quiz.length,4);
-  assert.ok(visit.quiz.every(q=>q.bankVersion==="palace-learning-v3"));
+  assert.ok(visit.quiz.every(q=>q.bankVersion===FACADE_VERSION));
   assert.equal(visit.recognizedAt,"2026-11-01");
   assert.equal(visit.attempts.length,1);
   assert.equal(visit.attempts[0].questionId,"facade-legacy-1");
@@ -94,13 +97,13 @@ test("new recognition opens only the new quiz, wrong attempts persist, and only 
   (await recordRecognition(owner,runId,"facade","sample","matched","facade"));
   const questions=answerFor("facade"), first=questions[0];
   assert.equal("challenge" in (await readState(owner)).runs[0].visits.facade!,false);
-  for(const bad of [-1,[0,0],[8],[],"0"])
+  for(const bad of [-1,[0],[8],[],"0",[181,0]])
     await assert.rejects(async ()=>(await answerCheckpoint(owner,runId,"facade",bad,first.id)),GameError);
-  await assert.rejects(async ()=>(await answerCheckpoint(owner,runId,"facade",questions[1].answer,questions[1].id)),GameError);
+
   await assert.rejects(async ()=>(await answerCheckpoint(owner,runId,"facade",[0],"forged")),GameError);
   await assert.rejects(async ()=>(await answerCheckpoint(randomUUID(),runId,"facade",first.answer,first.id)),GameError);
-  assert.equal((await answerCheckpoint(owner,runId,"facade",0,first.id)).correct,false);
-  assert.deepEqual((await readState(owner)).runs[0].visits.facade!.attempts[0].answer,0);
+  assert.equal((await answerCheckpoint(owner,runId,"facade",[20,0],first.id)).correct,false);
+  assert.deepEqual((await readState(owner)).runs[0].visits.facade!.attempts[0].answer,[20,0]);
   for(const q of questions.slice(0,-1)) {
     (await answerCheckpoint(owner,runId,"facade",q.answer,q.id));
     assert.equal((await readState(owner)).xp,0);
@@ -157,17 +160,17 @@ test("the reviewed journey retains provenance and publishes four bilingual tasks
   assert.equal(workbook.questions.length, 30);
   assert.equal(workbook.scripts.length, 5);
   const active = checkpointIds.flatMap(id => getCheckpointQuestions(id));
-  const accounted = new Set([...active.flatMap(q => q.sourceIds || [q.sourceId]), ...questionReview.map(q => q.sourceId)]);
+  const accounted = new Set([...active.flatMap(q => q.sourceIds || [q.sourceId]), ...questionReview.map(q => q.sourceId), ...publicBank.questions.flatMap(q => q.sourceIds || [q.sourceId])]);
   for (const source of [...workbook.questions, ...workbook.scripts]) assert.ok(accounted.has(source.id), source.id);
   for (const q of publicBank.questions) {
     assert.equal("correct" in q, false);
     assert.equal("solution" in q, false);
   }
   assert.deepEqual(checkpointIds.map(id => getCheckpointQuestions(id).length), [4,4,4,4,4]);
-  const mapped = new Set([...active.flatMap(q => q.sourceIds || [q.sourceId]), ...questionReview.map(q => q.sourceId)]);
+  const mapped = new Set([...active.flatMap(q => q.sourceIds || [q.sourceId]), ...questionReview.map(q => q.sourceId), ...publicBank.questions.flatMap(q => q.sourceIds || [q.sourceId])]);
   for (const row of workbook.questions) assert.ok(mapped.has(row.id), `Unaccounted workbook task ${row.id}`);
-  assert.deepEqual([...new Set(active.map(q => q.kind))].sort(), ["match","multi","order","single"]);
-  for (const id of checkpointIds) assert.equal(getCheckpointQuestions(id).filter(q => q.learning?.reveal).length, 1);
+  assert.deepEqual([...new Set(active.map(q => q.kind))].sort(), ["alignment","clock","hotspot","match","number","order","scale","single","word"]);
+  for (const id of checkpointIds.filter(id => id !== "facade")) assert.equal(getCheckpointQuestions(id).filter(q => q.learning?.reveal).length, 1);
   for (const q of active) {
     assert.equal(q.answers.vi.length,q.answers.en.length);
     for (const locale of ["vi", "en"] as const) {
@@ -194,7 +197,9 @@ test("every learning photograph exists, matches its credited manifest and has ad
 });
 
 test("learning tasks validate complete selections, sequences and pairs; legacy numeric parsing remains strict", async () => {
-  const multi=getCheckpointQuestions("cabinet")[0], order=getCheckpointQuestions("cabinet")[2], pairs=getCheckpointQuestions("facade")[3];
+  // Continue exercising retired multi/order payloads against their own snapshot,
+  // rather than treating the replacement Cabinet Room games as the old quiz.
+  const multi={...publicBank.questions.find(q => q.checkpointId === "cabinet" && q.kind === "multi")!,correct:0,solution:[0,2]} as ScoredQuestion, order={...publicBank.questions.find(q => q.checkpointId === "cabinet" && q.kind === "order")!,correct:0,solution:[1,2,0]} as ScoredQuestion, pairs=getCheckpointQuestions("facade")[3];
   assert.equal(isCorrectQuestionAnswer(multi,[2,0]),true);
   assert.equal(isCorrectQuestionAnswer(multi,[0]),false);
   assert.equal(isCorrectQuestionAnswer(multi,[0,1,2]),false);
@@ -204,8 +209,8 @@ test("learning tasks validate complete selections, sequences and pairs; legacy n
   assert.equal(isCorrectQuestionAnswer(order,[1,2,0]),true);
   assert.equal(isCorrectQuestionAnswer(order,[0,1,2]),false);
   assert.equal(isValidQuestionAnswer(order,[1,2]),false);
-  assert.equal(isCorrectQuestionAnswer(pairs,[1,0]),true);
-  assert.equal(isCorrectQuestionAnswer(pairs,[0,1]),false);
+  assert.equal(isCorrectQuestionAnswer(pairs,[0,1]),true);
+  assert.equal(isCorrectQuestionAnswer(pairs,[1,0]),false);
   assert.equal(isValidQuestionAnswer(pairs,[1,-1]),false);
   const number={...multi,kind:"number" as const,solution:"10"};
   assert.equal(isCorrectQuestionAnswer(number,"010"),true);

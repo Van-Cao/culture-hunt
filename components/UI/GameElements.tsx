@@ -14,14 +14,14 @@ import { useLanguage } from "./LanguageProvider";
 
 export function GameBrand({ onClick }: { onClick: () => void }) {
   return (
-    <button className="game-brand" onClick={onClick} aria-label="Culture Hunt">
-      <span className="brand-symbol">
+    <button className="game-brand" onClick={onClick}>
+      <span className="brand-symbol" aria-hidden="true">
         <Compass size={25} strokeWidth={1.7} />
       </span>
       <span>
-        culture
+        culture{" "}
         <span>
-          hunt<span className="brand-dot">.</span>
+          hunt<span className="brand-dot" aria-hidden="true">.</span>
         </span>
       </span>
     </button>
@@ -43,7 +43,7 @@ export function LanguageSwitch({
       aria-label={t("Ngôn ngữ", "Language")}
     >
       {preservePlay && <input type="hidden" name="play" value="1" />}
-      <Globe2 size={15} />
+      <Globe2 aria-hidden="true" size={15} />
       {(["vi", "en"] as const).map((language) => (
         <button
           key={language}
@@ -55,7 +55,7 @@ export function LanguageSwitch({
             setLocale(language);
           }}
           aria-pressed={locale === language}
-          aria-label={language === "vi" ? "Tiếng Việt" : "English"}
+          aria-label={language === "vi" ? t("VI · Tiếng Việt", "VI · Vietnamese") : t("EN · Tiếng Anh", "EN · English")}
           className={locale === language ? "language-active" : ""}
         >
           {language.toUpperCase()}

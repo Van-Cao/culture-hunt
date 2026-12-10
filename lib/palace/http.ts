@@ -51,8 +51,16 @@ export function gameResponse(value: unknown, status = 200) {
   });
 }
 export function gameError(error: unknown) {
-  if (error instanceof GameError)
-    return gameResponse({ error: error.message }, error.status);
+  if (error instanceof GameError) {
+    const response = gameResponse({
+      error: error.message,
+      reason_code: error.code,
+      retryAfterSeconds: error.retryAfterSeconds,
+    }, error.status);
+    if (error.retryAfterSeconds !== undefined)
+      response.headers.set("Retry-After", String(error.retryAfterSeconds));
+    return response;
+  }
   if (error instanceof SyntaxError)
     return gameResponse(
       { error: "Dữ liệu không hợp lệ. / Invalid request." },
