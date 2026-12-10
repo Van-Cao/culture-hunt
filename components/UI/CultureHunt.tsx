@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { AccountProvider, useAccount } from "./AccountProvider";
 import {
@@ -36,16 +37,19 @@ import {
 } from "./GameElements";
 import { SpotlightProvider, useSpotlight, useSpotlightStep } from "./SpotlightGuide";
 import LandingPage from "./LandingPage";
-import ArtifactScanner from "./ArtifactScanner";
 import GameDialog from "./GameDialog";
-import StoryCard from "./StoryCard";
-import QuizCard from "./QuizCard";
 import AccountPanel from "./AccountPanel";
-import ExplorerProfile from "./ExplorerProfile";
-import CampusExperience from "./CampusExperience";
-import PalaceExperience from "@/components/palace/PalaceExperience";
 import { usePalaceJourney } from "@/components/palace/usePalaceJourney";
-import PalacePassport from "@/components/passport/PalacePassport";
+
+// Each destination, the passport and the profile load only when a player opens them, so the
+// landing page downloads just what it shows.
+const ArtifactScanner = dynamic(() => import("./ArtifactScanner"));
+const StoryCard = dynamic(() => import("./StoryCard"));
+const QuizCard = dynamic(() => import("./QuizCard"));
+const ExplorerProfile = dynamic(() => import("./ExplorerProfile"));
+const CampusExperience = dynamic(() => import("./CampusExperience"));
+const PalaceExperience = dynamic(() => import("@/components/palace/PalaceExperience"));
+const PalacePassport = dynamic(() => import("@/components/passport/PalacePassport"));
 import { useExplorerProgress } from "./useExplorerProgress";
 import "./game.css";
 import "./refinements.css";
