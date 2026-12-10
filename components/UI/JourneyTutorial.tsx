@@ -26,7 +26,7 @@ export default function JourneyTutorial({ onDone }: { onDone?: () => void }) {
     {
       title: t("Chọn trạm đầu tiên", "Pick your first stop"),
       instructions: [
-        t("Mở Khám phá và chọn Dinh Độc Lập hoặc ĐH Khoa học Tự nhiên.", "Open Explore and choose Independence Palace or the University of Science."),
+        t("Mở Khám phá và chọn Dinh Độc Lập hoặc Đại học Khoa học Tự nhiên.", "Open Explore and choose Independence Palace or the University of Science."),
         t("Tại Dinh, chọn “Mặt tiền Dinh” trên sơ đồ rồi bấm “Khám phá điểm này” trong thẻ trạm.", "At the Palace, select “The Palace façade” on the map, then “Explore this checkpoint” in its card."),
         t("Hoàn thành trạm hiện tại để mở trạm có ổ khóa kế tiếp.", "Finish your current stop to unlock the next one."),
       ],

@@ -11,17 +11,17 @@ export const facadeAssets = {
   gate: "/images/palace/learning/gate-1975.webp",
 };
 export const hanzi = [
-  { glyph: "口", name: "Khẩu", meaning: { vi: "Khung lầu thượng tạo chữ Khẩu, gợi ý nghĩa giáo dục và tự do ngôn luận.", en: "The rooftop pavilion outlines Khẩu (mouth), associated with education and freedom of expression." } },
+  { glyph: "口", name: "Khẩu", meaning: { vi: "Khung lầu thượng tạo chữ Khẩu, gợi ý nghĩa giáo dục và tự do ngôn luận.", en: "The rooftop pavilion outlines Khau (mouth), associated with education and freedom of expression." } },
   { glyph: "中", name: "Trung", meaning: { vi: "Cột cờ xuyên qua khung lầu thượng tạo chữ Trung, gợi sự ngay thẳng, trung chính.", en: "The flagpole through the pavilion forms Trung (centre), expressing uprightness and integrity." } },
   { glyph: "三", name: "Tam", meaning: { vi: "Ba nét ngang gợi chữ Tam: Nhân, Minh, Võ — những phẩm chất gửi gắm vào công trình.", en: "Three horizontal lines form Tam (three), evoking humanity, wisdom and courage." } },
-  { glyph: "王", name: "Vương", meaning: { vi: "Nét sổ nối ba nét ngang thành chữ Vương, gợi quyền lực và trách nhiệm lãnh đạo.", en: "A vertical joins three horizontals into Vương (king), evoking authority and leadership." } },
-  { glyph: "主", name: "Chủ", meaning: { vi: "Kỳ đài phía trên bổ sung nét chấm thành chữ Chủ, tượng trưng cho chủ quyền đất nước.", en: "The flag terrace adds a dot to form Chủ (master), symbolising national sovereignty." } },
-  { glyph: "興", name: "Hưng", meaning: { vi: "Ban công, mái hiên và hai cột hợp thành chữ Hưng, gửi gắm mong ước đất nước hưng thịnh.", en: "Balconies, the entrance canopy and two columns compose Hưng (prosperity), a wish for a flourishing country." } },
+  { glyph: "王", name: "Vương", meaning: { vi: "Nét sổ nối ba nét ngang thành chữ Vương, gợi quyền lực và trách nhiệm lãnh đạo.", en: "A vertical joins three horizontals into Vuong (king), evoking authority and leadership." } },
+  { glyph: "主", name: "Chủ", meaning: { vi: "Kỳ đài phía trên bổ sung nét chấm thành chữ Chủ, tượng trưng cho chủ quyền đất nước.", en: "The flag terrace adds a dot to form Chu (master), symbolising national sovereignty." } },
+  { glyph: "興", name: "Hưng", meaning: { vi: "Ban công, mái hiên và hai cột hợp thành chữ Hưng, gửi gắm mong ước đất nước hưng thịnh.", en: "Balconies, the entrance canopy and two columns compose Hung (prosperity), a wish for a flourishing country." } },
 ] as const;
 export const timeline: QuestionText[] = [
   { vi: "Khởi công Dinh Norodom", en: "Construction of Norodom Palace begins" },
   { vi: "Dinh cũ bị ném bom, hư hại nặng", en: "Bombing severely damages the old Palace" },
-  { vi: "Khánh thành Dinh mới của KTS Ngô Viết Thụ", en: "Ngô Viết Thụ’s new Palace is inaugurated" },
+  { vi: "Khánh thành Dinh mới của KTS Ngô Viết Thụ", en: "Ngo Viet Thu’s new Palace is inaugurated" },
   { vi: "Xe tăng tiến vào Dinh ngày 30/4", en: "Tanks enter the Palace on 30 April" },
 ];
 export const timelineYears = ["1868", "1962", "1966", "1975"];

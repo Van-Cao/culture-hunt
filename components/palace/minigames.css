@@ -33,15 +33,15 @@
 .culture-app .minigame-helper { display: flex; align-items: center; gap: 7px; min-height: 44px; font-size: var(--ch-text-12); color: #385537; padding: 8px 0; border-bottom: 1px solid #bec9ae; width: 100%; }.minigame-hint { font-size: var(--ch-text-12); line-height: 1.9; color: #4c6241; padding-top: 10px; }.minigame-reference { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 4px; }.minigame-story-locked { padding: 18px 0 10px; }.minigame-story-locked > svg { color: #8b7847; margin-bottom: 8px; }.minigame-story-locked > strong { display: block; font-size: var(--ch-text-12); font-weight: 500; line-height: 1.7; }.minigame-story-locked > p { font-size: var(--ch-text-16); line-height: 1.9; color: #5a694e; margin-top: 7px; }.minigame-saved { font-size: var(--ch-text-12); color: #5a704b; display: block; border-top: 1px solid #cdd5bd; margin-top: 8px; padding-top: 12px; }
 .palace-minigame button:focus-visible, .checkpoint-story :is(button,input,a):focus-visible { outline: 3px solid #9b7d35; outline-offset: 3px; }.minigame-puzzle button:focus-visible, .minigame-circuit button:focus-visible { outline-color: #f0d78b; outline-offset: 1px; }
 .checkpoint-story { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(0, 1.3fr); gap: 28px; padding: 27px 3px 5px; align-items: stretch; }.checkpoint-story-art { position: relative; min-height: 400px; border-radius: 7px; overflow: hidden; background: #224638; }.checkpoint-story-art > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }.checkpoint-story-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #102e2010 20%, #122d22d9 100%); }.checkpoint-story-art > span { position: absolute; top: 14px; left: 12px; z-index: 1; padding: 7px 9px; font-size: var(--ch-text-12); display: flex; align-items: center; gap: 5px; background: #f4edd9ee; border-radius: 3px; color: #345038; letter-spacing: .7px; }.checkpoint-story-art > div:not(.source-info) { position: absolute; z-index: 1; bottom: 24px; left: 21px; right: 18px; color: #fff1ce; }.checkpoint-story-art small { font-size: var(--ch-text-12); letter-spacing: 1px; }.culture-app .checkpoint-story-art h3 { font: 400 var(--ch-text-32)/1.4 var(--font-editorial), Georgia, serif; margin-top: 8px; }.checkpoint-story-art p { font-size: var(--ch-text-16); line-height: 1.9; color: #e1dec1; margin-top: 10px; }
-.culture-app .checkpoint-story-copy > h2 { font: 400 var(--ch-text-32)/1.35 var(--font-editorial), Georgia, serif; letter-spacing: -.6px; margin-top: 12px; }.checkpoint-audio { padding: 14px; background: #e6ebdb; border: 1px solid #c3ceb1; border-radius: 7px; margin-top: 19px; }.checkpoint-audio-heading { display: flex; align-items: center; gap: 8px; }.checkpoint-audio-heading > span { font-size: var(--ch-text-12); line-height: 1.7; }.checkpoint-audio-heading small { display: block; font-size: var(--ch-text-12); color: #52694a; }.checkpoint-audio-heading > button { margin-left: auto; min-height: 44px; min-width: 44px; font: var(--ch-text-12) var(--font-geist-mono), monospace; color: #36543a; }.checkpoint-audio-controls { display: flex; align-items: center; gap: var(--ch-space-8); margin-top: 9px; }.culture-app .checkpoint-audio-play { width: 44px; height: 44px; flex-shrink: 0; background: #254b3b; color: #fff0c6; border-radius: 50%; display: grid; place-items: center; }.checkpoint-audio-controls > div { min-width: 0; flex: 1; }.checkpoint-audio-controls input { display: block; width: 100%; height: 26px; accent-color: #506c3d; }.checkpoint-audio-controls small { display: flex; justify-content: space-between; font: var(--ch-text-12) var(--font-geist-mono), monospace; color: #49613f; }.checkpoint-audio-controls > button:last-child { width: 36px; min-height: 44px; display: grid; place-items: center; color: #47603e; flex-shrink: 0; }.checkpoint-audio > p { display: flex; gap: 5px; font-size: var(--ch-text-16); line-height: 1.8; margin-top: 9px; color: #4c6543; }.checkpoint-audio > p > svg { flex-shrink: 0; margin-top: 2px; }.checkpoint-story-transcript { font-size: var(--ch-text-16); line-height: 2; color: #435c48; margin-top: 20px; }.checkpoint-story-source { display: flex; gap: 5px; align-items: center; font-size: var(--ch-text-12); color: #4d6542; margin-top: 14px; text-decoration: underline; }.checkpoint-story-actions { margin-top: 22px; }.checkpoint-story-actions > .palace-button { width: 100%; }.checkpoint-story-actions > .palace-text-button { display: flex; align-items: center; justify-content: center; gap: var(--ch-space-8); width: 100%; min-height: 44px; margin-top: 7px; font-size: var(--ch-text-12); }.checkpoint-story-actions button:disabled { color: #5c704f; opacity: .8; cursor: default; }
+.culture-app .checkpoint-story-copy > h2 { font: 400 var(--ch-text-32)/1.35 var(--font-editorial), Georgia, serif; letter-spacing: -.6px; margin-top: 12px; }.checkpoint-story-transcript { font-size: var(--ch-text-16); line-height: 2; color: #435c48; margin-top: 20px; }.checkpoint-story-source { display: flex; gap: 5px; align-items: center; font-size: var(--ch-text-12); color: #4d6542; margin-top: 14px; text-decoration: underline; }.checkpoint-story-actions { margin-top: 22px; }.checkpoint-story-actions > .palace-button { width: 100%; }.checkpoint-story-actions > .palace-text-button { display: flex; align-items: center; justify-content: center; gap: var(--ch-space-8); width: 100%; min-height: 44px; margin-top: 7px; font-size: var(--ch-text-12); }.checkpoint-story-actions button:disabled { color: #5c704f; opacity: .8; cursor: default; }
 .checkpoint-story-locked { padding: 35px 15px; text-align: center; }.checkpoint-story-locked h2 { margin-top: 16px; }.checkpoint-story-locked p { margin: 15px 0 24px; font-size: var(--ch-text-16); line-height: 1.9; }
 .checkpoint-story-reward { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 11px; border: 1px solid #cebb7e; background: #f0e6c6; border-radius: 5px; margin-top: 15px; color: #5e532e; }.checkpoint-story-reward > span { font-size: var(--ch-text-12); flex: 1; min-width: 130px; }.checkpoint-story-reward strong { font: 500 var(--ch-text-12) var(--font-geist-mono), monospace; }
 .checkpoint-story { padding: 62px 24px 24px; }
 .game-dialog.palace-dialog-story { width: min(1240px, calc(100vw - 40px)); max-width: 1240px; background: #faf8ef; }
 .palace-dialog-story .checkpoint-story { grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); }
 .palace-dialog-story .checkpoint-story-transcript { font-size: var(--ch-text-16); line-height: 1.95; }
-.palace-dialog-story .checkpoint-audio-heading > span { font-size: var(--ch-text-14); }
-.palace-dialog-story .checkpoint-audio-heading small { font-size: var(--ch-text-12); }
+
+
 .palace-dialog-story .checkpoint-story-actions > .palace-button { font-size: var(--ch-text-14); min-height: 52px; }
 .checkpoint-story-next { font-size: var(--ch-text-14); line-height: 1.8; color: #617056; margin-bottom: 13px; }
 .learning-completion { padding: 20px; margin-top: 24px; border: 1px solid #cabc8e; border-radius: 6px; background: #eeead7; }
@@ -55,7 +55,7 @@
 .learning-completion small { display: block; font-size: var(--ch-text-12); line-height: 1.7; margin-top: 4px; color: #627253; }
 @media(max-width: 750px) { .palace-dialog-story .checkpoint-story { grid-template-columns: 1fr; } }
 @media(max-width: 750px) { .minigame-layout { grid-template-columns: 1fr; gap: 17px; }.minigame-notebook { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }.minigame-notebook > .minigame-kicker, .minigame-notebook > h3, .minigame-saved { grid-column: 1 / -1; }.minigame-notebook > h3 { font-size: var(--ch-text-24); }.minigame-progress { border-bottom: 0; }.minigame-story-locked { grid-column: 2; grid-row: 3 / span 3; padding-left: 14px; border-left: 1px solid #cdd5bf; }.minigame-target-list { grid-column: 1 / -1; }.checkpoint-story { grid-template-columns: 1fr; gap: 20px; }.checkpoint-story-art { min-height: 235px; }.checkpoint-story-art > img { object-position: center; }.culture-app .checkpoint-story-art h3 { font-size: var(--ch-text-24); }.checkpoint-story-art > div:not(.source-info) { bottom: 19px; }.checkpoint-story-art p { margin-top: 6px; } }
-@media(max-width: 450px) { .palace-minigame { padding-top: 23px; }.minigame-heading > p { font-size: var(--ch-text-16); }.minigame-layout { margin-top: 16px; }.minigame-clue { padding: 10px; gap: 9px; }.minigame-clue > span { font-size: var(--ch-text-12); }.minigame-clue strong { font-size: var(--ch-text-12); }.minigame-notebook { padding: 14px; gap: 0 12px; }.minigame-notebook > h3 { font-size: var(--ch-text-24); }.minigame-story-locked { padding-left: 10px; }.minigame-puzzle { gap: 3px; padding: 3px; }.minigame-puzzle > button { min-height: 62px; }.minigame-circuit-shell { padding: 15px; }.minigame-match-cards { gap: 5px; }.culture-app .minigame-match-cards > button { font-size: var(--ch-text-12); padding-inline: 8px; }.culture-app .minigame-match-pin { width: 40px; height: 40px; border-width: 1.5px; font-size: var(--ch-text-16); }.checkpoint-story { padding-top: 23px; }.checkpoint-story-transcript { font-size: var(--ch-text-16); }.checkpoint-audio { padding: 12px; }.checkpoint-audio-heading small { font-size: var(--ch-text-12); }.checkpoint-story-art { min-height: 210px; } }
+@media(max-width: 450px) { .palace-minigame { padding-top: 23px; }.minigame-heading > p { font-size: var(--ch-text-16); }.minigame-layout { margin-top: 16px; }.minigame-clue { padding: 10px; gap: 9px; }.minigame-clue > span { font-size: var(--ch-text-12); }.minigame-clue strong { font-size: var(--ch-text-12); }.minigame-notebook { padding: 14px; gap: 0 12px; }.minigame-notebook > h3 { font-size: var(--ch-text-24); }.minigame-story-locked { padding-left: 10px; }.minigame-puzzle { gap: 3px; padding: 3px; }.minigame-puzzle > button { min-height: 62px; }.minigame-circuit-shell { padding: 15px; }.minigame-match-cards { gap: 5px; }.culture-app .minigame-match-cards > button { font-size: var(--ch-text-12); padding-inline: 8px; }.culture-app .minigame-match-pin { width: 40px; height: 40px; border-width: 1.5px; font-size: var(--ch-text-16); }.checkpoint-story { padding-top: 23px; }.checkpoint-story-transcript { font-size: var(--ch-text-16); }.checkpoint-story-art { min-height: 210px; } }
 /* The play surface keeps its photograph/puzzle ratio; only its available space grows. */
 .palace-dialog-game .minigame-notebook { position: sticky; top: 20px; padding: 22px; }
 .palace-dialog-game .minigame-clue strong { font-size: var(--ch-text-14); }
@@ -82,11 +82,8 @@
 @media(max-width:450px) { .palace-minigame { padding: 23px 12px 15px; }.palace-modal:has(.palace-minigame) > .palace-recognition-success { margin: 20px 12px 0; }.checkpoint-story { padding-inline: 12px; }.minigame-kicker { font-size: var(--ch-text-12); letter-spacing: .8px; } }
 
 /* Narration follows the real media state; the transcript is always available. */
-.culture-app .checkpoint-story .checkpoint-audio { border-radius:12px;padding:20px;background:#f1f3e7;border:1px solid #cbd4bf; }
-.culture-app .checkpoint-story .checkpoint-audio-heading { gap:12px; }
-.culture-app .checkpoint-story .checkpoint-audio-heading > span:first-of-type { flex:1;min-width:0;font-size:var(--ch-text-16);line-height:1.5; }
-.culture-app .checkpoint-story .checkpoint-audio-heading small { font-size:var(--ch-text-14);color:#52654c;margin-top:3px; }
-.culture-app .checkpoint-story .checkpoint-audio-heading > button { min-width:44px;min-height:44px;font-size:var(--ch-text-14);border:1px solid #c8d1bb;border-radius:8px; }
+
+
 .culture-app .checkpoint-story .narration-wave { display:flex;flex:0 0 auto;align-items:center;gap:3px;height:24px; }
 .culture-app .narration-wave i { display:block;width:3px;height:17px;background:#65884f;border-radius:3px;transform:scaleY(.25); }
 .culture-app .narration-wave.is-playing i { animation:narration-wave 850ms ease-in-out infinite alternate; }
@@ -94,13 +91,98 @@
 .culture-app .narration-wave i:nth-child(3) { animation-delay:-560ms; }
 .culture-app .narration-wave i:nth-child(4) { animation-delay:-180ms; }
 .culture-app .narration-wave i:nth-child(5) { animation-delay:-440ms; }
-.culture-app .checkpoint-story .checkpoint-audio-controls { gap:var(--ch-space-16);margin-top:16px; }
-.culture-app .checkpoint-story .checkpoint-audio-play { width:52px;height:52px; }
-.culture-app .checkpoint-story .checkpoint-audio-controls input { min-height:32px;accent-color:#456a40; }
-.culture-app .checkpoint-story .checkpoint-audio-controls > button:last-child { min-width:44px;min-height:44px; }
-.culture-app .checkpoint-story .checkpoint-audio-controls small { font-size:var(--ch-text-14); }
+
+
 .culture-app .checkpoint-story .checkpoint-story-transcript { font-size:var(--ch-text-18);line-height:1.9; }
 .culture-app .narration-error { font-size:var(--ch-text-14);line-height:1.7;margin-top:12px;color:#6c503a; }
 .culture-app .narration-error > .palace-text-button { min-height:44px;font-size:var(--ch-text-14);display:flex;gap:var(--ch-space-8);align-items:center; }
 @keyframes narration-wave { from { transform:scaleY(.25); } to { transform:scaleY(1); } }
 @media(prefers-reduced-motion:reduce) { .culture-app .narration-wave.is-playing i { animation:none;transform:scaleY(.65); } }
+
+/* Narration player */
+.culture-app .narration-player {
+  min-width:0;
+  margin-top:16px;
+  padding:16px 18px;
+  border:1px solid #cbd4bf;
+  border-radius:12px;
+  background:#f1f3e7;
+  color:#173527;
+}
+.culture-app .narration-heading { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px; }
+.culture-app .narration-heading strong {
+  display:block;
+  font:600 17px/1.25 var(--font-editorial),Georgia,serif;
+}
+.culture-app .narration-heading small { display:block;margin-top:3px;color:#52654c;font-size:13px; }
+.culture-app .narration-player .narration-play {
+  display:grid;place-items:center;
+  width:56px;height:56px;padding:0;
+  border:0;border-radius:50%;
+  background:#254b3b;color:#fff0c6;
+  transition:transform 150ms;
+}
+.culture-app .narration-play:enabled:is(:hover,:active) { transform:scale(.96); }
+.culture-app .narration-play:disabled { opacity:.55; }
+.culture-app .narration-player.is-playing .narration-play { animation:narration-breathe 1.6s ease-in-out infinite alternate; }
+@keyframes narration-breathe { from { box-shadow:0 0 0 0 #456a4026; } to { box-shadow:0 0 0 6px #456a4026; } }
+.culture-app .narration-spinner {
+  width:22px;height:22px;
+  border:2px solid #fff0c655;border-top-color:currentColor;border-radius:50%;
+  animation:narration-spin .65s linear infinite;
+}
+@keyframes narration-spin { to { transform:rotate(360deg); } }
+.culture-app .narration-progress {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;
+  margin-top:5px;
+}
+.culture-app .narration-progress small {
+  color:#52654c;
+  font:12px/1 var(--font-field-mono),monospace;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;text-align:right;
+}
+.culture-app .narration-progress input {
+  width:100%;min-width:0;height:32px;margin:0;padding:0;
+  appearance:none;background:transparent;
+  touch-action:pan-y;cursor:pointer;
+  --track:linear-gradient(to right,#456a40 var(--p),#d6dccb var(--p));
+}
+.culture-app .narration-progress input:disabled { cursor:default; }
+.culture-app .narration-progress input::-webkit-slider-runnable-track { height:4px;border-radius:4px;background:var(--track); }
+.culture-app .narration-progress input::-moz-range-track { height:4px;border-radius:4px;background:var(--track); }
+.culture-app .narration-progress input::-webkit-slider-thumb {
+  appearance:none;width:14px;height:14px;margin-top:-5px;
+  border:2px solid white;border-radius:50%;background:#254b3b;
+}
+.culture-app .narration-progress input::-moz-range-thumb {
+  box-sizing:border-box;width:14px;height:14px;border:2px solid white;border-radius:50%;background:#254b3b;
+}
+.culture-app .narration-player.is-idle input::-webkit-slider-thumb { scale:0; }
+.culture-app .narration-player.is-idle input::-moz-range-thumb { scale:0; }
+.culture-app .narration-player.is-idle input:is(:hover,:focus-visible)::-webkit-slider-thumb { scale:1; }
+.culture-app .narration-player.is-idle input:is(:hover,:focus-visible)::-moz-range-thumb { scale:1; }
+.culture-app .narration-player > p { margin:6px 0 0;color:#52654c;font-size:13px;line-height:1.5; }
+.culture-app .checkpoint-story .checkpoint-story-transcript.is-seekable {
+  border-inline-start:2px solid transparent;padding-inline-start:12px;
+  color:#7a8b7b;transition:color .35s,border-color .35s;
+}
+.culture-app .checkpoint-story .checkpoint-story-transcript.is-current { border-color:#8aa27a;color:#173527; }
+.culture-app .checkpoint-story-transcript > button {
+  display:block;width:100%;background:none;border:0;padding:0;
+  color:inherit;font:inherit;text-align:start;cursor:pointer;
+}
+.culture-app :is(.narration-player,.checkpoint-story-transcript) :focus-visible {
+  outline:2px solid #587451;outline-offset:3px;
+}
+@media (max-width:450px) {
+  .culture-app .narration-player { padding:14px; }
+  .culture-app .narration-player .narration-play { width:52px;height:52px; }
+  .culture-app .narration-heading { gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .culture-app .narration-player.is-playing .narration-play,
+  .culture-app .narration-spinner { animation:none; }
+  .culture-app .narration-player .narration-play,
+  .culture-app .checkpoint-story .checkpoint-story-transcript.is-seekable { transition:none; }
+}

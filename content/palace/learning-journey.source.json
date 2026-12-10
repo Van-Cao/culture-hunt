@@ -35,7 +35,7 @@
       },
       "explanation": {
         "vi": "Biến cố năm 1962 dẫn đến việc xây lại. Công trình do Ngô Viết Thụ thiết kế khánh thành năm 1966.",
-        "en": "The 1962 bombing led to reconstruction. Ngô Viết Thụ's new Palace opened in 1966."
+        "en": "The 1962 bombing led to reconstruction. Ngo Viet Thu's new Palace opened in 1966."
       },
       "learning": {
         "title": {
@@ -88,7 +88,7 @@
             },
             "text": {
               "vi": "Khánh thành công trình mới theo thiết kế Ngô Viết Thụ.",
-              "en": "Opening of the new building designed by Ngô Viết Thụ."
+              "en": "Opening of the new building designed by Ngo Viet Thu."
             },
             "asset": "opening-1966"
           }
@@ -378,7 +378,7 @@
         },
         "context": {
           "vi": "Tư liệu: ngày 21/4/1975, Nguyễn Văn Thiệu đọc diễn văn từ chức tại Phòng Khánh tiết.",
-          "en": "Record: on 21 April 1975, Nguyễn Văn Thiệu delivered his resignation speech in the Reception Hall."
+          "en": "Record: on 21 April 1975, Nguyen Van Thieu delivered his resignation speech in the Reception Hall."
         },
         "asset": "reception",
         "caption": {
@@ -420,7 +420,7 @@
       },
       "explanation": {
         "vi": "Hùng Vương cầm bút viết hai chữ Văn Lang. Chú giải giúp bạn đọc chi tiết mà không cần biết chữ Hán.",
-        "en": "Hùng Vương holds a brush to write Văn Lang. The annotation explains the detail without requiring knowledge of Chinese characters."
+        "en": "Hung Vuong holds a brush to write Van Lang. The annotation explains the detail without requiring knowledge of Chinese characters."
       },
       "learning": {
         "title": {
@@ -429,7 +429,7 @@
         },
         "context": {
           "vi": "Bức Việt Nam Quốc Tổ của họa sĩ Trọng Nội. Phóng gần nhân vật trung tâm để xem chi tiết.",
-          "en": "Việt Nam Quốc Tổ by Trọng Nội. Look closely at the central figure."
+          "en": "Viet Nam Quoc To by Trong Noi. Look closely at the central figure."
         },
         "asset": "painting",
         "caption": {
@@ -451,7 +451,7 @@
           },
           "text": {
             "vi": "Theo cây bút đến hai chữ Văn Lang. Nhân vật trung tâm là Hùng Vương, giữa hai hàng bá quan.",
-            "en": "Follow the brush to Văn Lang. The central figure is Hùng Vương, between two rows of officials."
+            "en": "Follow the brush to Van Lang. The central figure is Hung Vuong, between two rows of officials."
           }
         }
       }
@@ -485,7 +485,7 @@
       "correct": 1,
       "hint": {
         "vi": "Xem lại quyết định của Trọng Nội trong thẻ tư liệu.",
-        "en": "Read Trọng Nội's decision in the record."
+        "en": "Read Trong Noi's decision in the record."
       },
       "explanation": {
         "vi": "Đằng sau tác phẩm là lựa chọn của người họa sĩ góp phần tạo nên không gian này.",
@@ -498,12 +498,12 @@
         },
         "context": {
           "vi": "Theo hồ sơ được Dinh giới thiệu: khi biết ngân sách tái thiết không đủ, Trọng Nội từ chối nhận thù lao và tự nguyện hiến tặng tác phẩm.",
-          "en": "According to records presented by the Palace, Trọng Nội declined payment and donated the work when he learned reconstruction funds were insufficient."
+          "en": "According to records presented by the Palace, Trong Noi declined payment and donated the work when he learned reconstruction funds were insufficient."
         },
         "asset": "painting",
         "caption": {
           "vi": "Việt Nam Quốc Tổ · Trọng Nội.",
-          "en": "Việt Nam Quốc Tổ · Trọng Nội."
+          "en": "Viet Nam Quoc To · Trong Noi."
         },
         "sourceUrl": "https://dinhdoclap.gov.vn/hanh-trinh-60-nam-cua-buc-tranh-thuy-mac-viet-nam-quoc-to/"
       }
@@ -658,9 +658,9 @@
           "Trần Văn Hương bàn giao chức vụ cho Dương Văn Minh."
         ],
         "en": [
-          "Dương Văn Minh broadcasts an appeal to lay down arms on 30 April.",
-          "Nguyễn Văn Thiệu resigns and transfers power to Trần Văn Hương.",
-          "Trần Văn Hương transfers the presidency to Dương Văn Minh."
+          "Duong Van Minh broadcasts an appeal to lay down arms on 30 April.",
+          "Nguyen Van Thieu resigns and transfers power to Tran Van Huong.",
+          "Tran Van Huong transfers the presidency to Duong Van Minh."
         ]
       },
       "correct": 0,
@@ -753,7 +753,7 @@
             },
             "text": {
               "vi": "Lời kêu gọi buông súng của Dương Văn Minh trên Đài Phát thanh Sài Gòn.",
-              "en": "Dương Văn Minh's appeal to lay down arms on Saigon Radio."
+              "en": "Duong Van Minh's appeal to lay down arms on Saigon Radio."
             }
           },
           {
@@ -763,7 +763,7 @@
             },
             "text": {
               "vi": "Giờ dự kiến trình diện nội các mới do Vũ Văn Mẫu đứng đầu.",
-              "en": "Planned presentation of the new cabinet headed by Vũ Văn Mẫu."
+              "en": "Planned presentation of the new cabinet headed by Vu Van Mau."
             }
           }
         ]
@@ -801,7 +801,7 @@
       },
       "explanation": {
         "vi": "Đây là UH-1, gắn với hoạt động di chuyển của Nguyễn Văn Thiệu.",
-        "en": "This is the UH-1, associated with Nguyễn Văn Thiệu's transport."
+        "en": "This is the UH-1, associated with Nguyen Van Thieu's transport."
       },
       "learning": {
         "title": {
@@ -857,7 +857,7 @@
       },
       "explanation": {
         "vi": "Hai vòng đỏ đánh dấu vị trí bom rơi. Sự kiện ngày 8/4/1975 gắn với Nguyễn Thành Trung và F-5E.",
-        "en": "Two red circles mark bomb impact locations. The event on 8 April 1975 involved Nguyễn Thành Trung and an F-5E."
+        "en": "Two red circles mark bomb impact locations. The event on 8 April 1975 involved Nguyen Thanh Trung and an F-5E."
       },
       "learning": {
         "title": {
@@ -909,7 +909,7 @@
         ],
         "en": [
           "Some bombs explode and damage the building.",
-          "Nguyễn Thành Trung pilots an F-5E in the raid.",
+          "Nguyen Thanh Trung pilots an F-5E in the raid.",
           "The pilot flies to the liberated area.",
           "Bombs are released over the Palace."
         ]
@@ -972,7 +972,7 @@
         "en": [
           "Aircraft type used in the raid.",
           "Markers of bomb impact locations.",
-          "Exhibit associated with Nguyễn Văn Thiệu's transport."
+          "Exhibit associated with Nguyen Van Thieu's transport."
         ]
       },
       "correct": 0,

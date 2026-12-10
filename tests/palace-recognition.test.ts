@@ -2,6 +2,7 @@ import "next/dist/server/node-environment-baseline";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { mkdtempSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -15,7 +16,6 @@ import { startRun } from "../lib/palace/store";
 
 process.env.CULTURE_HUNT_STORAGE = "sqlite";
 process.env.CULTURE_HUNT_DATA_DIR = mkdtempSync(join(tmpdir(), "culture-hunt-recognition-"));
-delete process.env.OPENAI_API_KEY;
 
 const path = "/api/palace/recognize";
 
@@ -35,9 +35,10 @@ test("recognition routes return stable codes without unlocking on failed scans",
   const owner = randomUUID();
   const { activeRunId } = await startRun(owner);
   assert.ok(activeRunId);
-  const unrelated = await sharp({
+  const flat = await sharp({
     create: { width: 80, height: 80, channels: 3, background: "#f000e0" },
   }).png().toBuffer();
+  const unrelated = await readFile("public/images/stations/phong-khanh-tiet/m4-viet-nam-quoc-to.jpg");
 
   function form(photo: Uint8Array | "facade" | "reception") {
     const data = new FormData();
@@ -67,27 +68,14 @@ test("recognition routes return stable codes without unlocking on failed scans",
     assert.equal(state.runs[0].visits.facade, undefined);
   });
 
-  for (const code of ["ambiguous", "ai_unavailable"] as const) {
-    await t.test(code, async (mockTest) => {
-      process.env.OPENAI_API_KEY = "test-only-key";
-      const provider = mockTest.mock.method(globalThis, "fetch", async () => code === "ambiguous"
-        ? Response.json({ output: [{ content: [{ type: "output_text",
-          text: JSON.stringify({ status: "ambiguous", checkpointId: null, reason: "Test" }),
-        }] }] })
-        : new Response(null, { status: 503 }));
-      try {
-        const response = await scan(owner, form(unrelated));
-        assert.equal(response.status, 200);
-        const { recognition, state } = await response.json();
-        assert.equal(recognition.reason_code, code);
-        assert.equal(recognition.status, code === "ambiguous" ? "ambiguous" : "unknown");
-        assert.equal(state.runs[0].visits.facade, undefined);
-        assert.equal(provider.mock.callCount(), 1);
-      } finally {
-        delete process.env.OPENAI_API_KEY;
-      }
-    });
-  }
+  await t.test("poor_photo", async () => {
+    const response = await scan(owner, form(flat));
+    assert.equal(response.status, 200);
+    const { recognition, state } = await response.json();
+    assert.equal(recognition.reason_code, "poor_photo");
+    assert.equal(recognition.mode, "yolo");
+    assert.equal(state.runs[0].visits.facade, undefined);
+  });
 
   await t.test("too_large", async () => {
     for (const size of [5 * 1024 * 1024 + 1, 6 * 1024 * 1024 + 1]) {

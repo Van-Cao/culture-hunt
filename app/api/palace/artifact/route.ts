@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     if (!state.runs.find(run => run.id === runId)?.visits.bunker) throw new GameError("Nhận diện tầng hầm trước. / Identify the bunker first.", 409);
     const sample = form.get("demo") === "radio";
     let verified = sample;
-    let mode: "sample" | "reference" | "openai" = "sample";
+    let mode: "sample" | "reference" = "sample";
     if (!sample) {
       const photo = form.get("photo");
       if (!(photo instanceof File) || !photo.size || photo.size > 5 * 1024 * 1024) throw new GameError("Chọn ảnh tối đa 5 MB. / Choose a photo up to 5 MB.");

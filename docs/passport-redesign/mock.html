@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture Hunt · Dấu ấn: Hộ chiếu Dinh Độc Lập (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#173527; --moss:#204739; --moss2:#2f5a45; --muted:#53664d; --soft:#7a8b7b;
+  --paper:#f8f4e7; --paper2:#f1ead5; --line:#dcd4bc; --line2:#cbd4bf;
+  --gold:#b69859; --gold2:#d9c287; --leather:#1b3a2f; --leather2:#14302a;
+  --serif:'Lora',Georgia,serif; --sans:'Be Vietnam Pro',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e3ddcc}
+body{font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #456a40;outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+
+/* ---------- Demo toolbar (not part of the design) ---------- */
+.demo-bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 18px;background:#2b2a24;color:#efe8d2;font-size:12px}
+.demo-bar b{font-weight:600;letter-spacing:.06em;color:#d9c287;margin-right:4px}
+.demo-bar .grp{display:flex;gap:4px;align-items:center}
+.demo-bar .grp span{opacity:.7;margin-right:4px}
+.demo-bar button{padding:5px 10px;border-radius:6px;border:1px solid #514e43;color:#efe8d2;font-size:12px}
+.demo-bar button[aria-pressed=true]{background:#d9c287;color:#2b2a24;border-color:#d9c287}
+.demo-bar .notes-btn{margin-left:auto}
+
+.stage{padding:28px 16px 80px;display:flex;justify-content:center}
+.frame{width:100%;max-width:1240px;background:#f4f0e3;border-radius:22px;box-shadow:0 30px 60px -30px #3b341f66;overflow:hidden;container-type:inline-size;transition:max-width .35s ease}
+.frame.is-mobile{max-width:390px;border-radius:34px;border:10px solid #1f1f1c}
+
+/* ---------- App chrome (simplified) ---------- */
+.app-top{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid #e2dccb;background:#f8f5ea}
+.brand{display:flex;align-items:center;gap:9px;font:600 15px var(--sans);letter-spacing:.02em}
+.brand i{width:28px;height:28px;border-radius:50%;background:var(--moss);display:grid;place-items:center;color:#fff0c6;font-style:normal;font-size:14px}
+.app-nav{display:flex;gap:4px;margin-left:auto}
+.app-nav a{padding:8px 14px;border-radius:8px;font-size:13px;color:var(--muted);text-decoration:none}
+.app-nav a.on{background:#e6e8d8;color:var(--ink);font-weight:600}
+.mob-nav{display:none}
+
+/* ---------- Page heading ---------- */
+.page{padding:30px 36px 44px;min-width:0}
+.page>*{min-width:0}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.16em;color:#5d7052;text-transform:uppercase}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.head h1{font:400 clamp(30px,4cqi,44px)/1.15 var(--serif);letter-spacing:-.02em;margin-top:8px}
+.head h1 em{color:#6d7e52}
+.head p{color:var(--muted);margin-top:10px;max-width:520px}
+.head-stats{display:flex;gap:22px;align-items:center;flex-shrink:0}
+.ring{--p:.6;width:74px;height:74px;border-radius:50%;background:conic-gradient(#456a40 calc(var(--p)*1turn),#dfe2d1 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#f4f0e3}
+.ring b{position:relative;font:500 20px var(--serif)}
+.ring b small{font-size:12px;color:var(--muted)}
+.stat{display:flex;flex-direction:column}
+.stat strong{font:500 22px var(--serif)}
+.stat span{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--moss);color:#fff3d6}
+.btn-primary:hover{background:#2f5d47}
+.btn-ghost{border:1px solid var(--line2);background:#f8f6ec;color:#35583c}
+.btn-ghost:hover{background:#eef0e2}
+
+/* ---------- Stamp index (mục lục con dấu) ---------- */
+.index{display:flex;gap:8px;margin:26px 0 22px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
+.index::-webkit-scrollbar{display:none}
+.idx{flex:1 0 108px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 10px;border-radius:12px;border:1px solid transparent;color:var(--muted);transition:background .2s,border-color .2s}
+.idx:hover{background:#ece9da}
+.idx[aria-current=true]{background:#fbf8ee;border-color:var(--line2);color:var(--ink);box-shadow:0 6px 14px -10px #2d4a3a55}
+.idx .mini{width:46px;height:46px;display:grid;place-items:center}
+.idx .mini svg{width:46px;height:46px}
+.idx small{font:500 11px var(--mono);letter-spacing:.04em}
+.idx span{font-size:12px;line-height:1.3;text-align:center}
+.idx .cover-mini{width:34px;height:44px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,#14302a,#24473a);box-shadow:inset 3px 0 0 #0e2520;display:grid;place-items:center;color:var(--gold2);font-size:13px}
+.idx .end-mini{width:44px;height:44px;border-radius:50%;border:1.5px dashed #a9b39a;display:grid;place-items:center;font-size:15px;color:#7f8f6a}
+.idx.done .end-mini{border:1.5px solid var(--gold);background:#f4e9c8;color:#7a5f2a}
+
+/* ---------- Book ---------- */
+.book-wrap{position:relative}
+.book{position:relative;background:linear-gradient(180deg,var(--leather),var(--leather2));border-radius:18px;padding:12px;box-shadow:0 28px 50px -28px #14302acc, inset 0 0 0 1px #ffffff10}
+.book::after{content:"";position:absolute;inset:5px;border:1px dashed #b6985955;border-radius:14px;pointer-events:none}
+.spread{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:8px;overflow:hidden;min-height:640px;background:var(--paper);perspective:1800px}
+.leaf{position:relative;min-width:0;padding:30px 34px 58px;background:
+  radial-gradient(120% 80% at 50% 0%,#fffdf5 0%,transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  var(--paper)}
+.leaf.left{box-shadow:inset -26px 0 30px -26px #6b5b3355}
+.leaf.right{box-shadow:inset 26px 0 30px -26px #6b5b3355}
+.leaf .guilloche{position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-radial-gradient(circle at 110% -10%,transparent 0 14px,#e7dfc6 14px 15px);mask:linear-gradient(200deg,#000 0,transparent 35%)}
+.folio{position:absolute;left:34px;right:34px;bottom:18px;display:flex;justify-content:space-between;font:11px var(--mono);color:#968b6c;letter-spacing:.08em}
+.spread.turn-next .leaf{animation:turnNext .45s cubic-bezier(.2,.7,.2,1)}
+.spread.turn-prev .leaf{animation:turnPrev .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes turnNext{from{opacity:0;transform:translateX(26px) rotateY(-6deg)}to{opacity:1;transform:none}}
+@keyframes turnPrev{from{opacity:0;transform:translateX(-26px) rotateY(6deg)}to{opacity:1;transform:none}}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.pager button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:8px;font-size:13px;color:#35583c}
+.pager button:hover:not(:disabled){background:#ebe8d9}
+.pager button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#cfd3c0}
+.dots i.on{background:var(--moss);width:20px;border-radius:4px}
+.dots i.st{background:#b69859}
+
+/* ---------- Cover ---------- */
+.cover{background:radial-gradient(120% 90% at 30% 10%,#2a5244 0%,#1b3a2f 55%,#122b24 100%)!important;color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 30px!important;box-shadow:inset -26px 0 30px -20px #000a!important}
+.cover .emblem{width:150px;height:150px;margin:26px 0 22px;filter:drop-shadow(0 1px 0 #00000055)}
+.cover .c-top{font:600 11px var(--sans);letter-spacing:.32em;opacity:.85}
+.cover h2{font:500 30px/1.25 var(--serif);letter-spacing:.06em;color:#ecd9a0}
+.cover h3{font:400 15px var(--serif);font-style:italic;margin-top:8px;color:#cdb77d}
+.cover .c-bot{margin-top:34px;font:500 11px var(--mono);letter-spacing:.2em;opacity:.8}
+.cover .foil{background:linear-gradient(100deg,#c9ad69 20%,#f3e2ad 45%,#c9ad69 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.data-page h4{font:400 22px var(--serif);margin:8px 0 18px}
+.data-grid{display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;align-items:start}
+.portrait{width:116px;height:146px;border-radius:6px;overflow:hidden;border:1px solid var(--line);position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.9)}
+.portrait::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,#f8f4e722 6px 7px)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.fields div{min-width:0}
+.fields dt{font:500 10.5px var(--sans);letter-spacing:.12em;color:#8a826a;text-transform:uppercase}
+.fields dd{font:500 14px var(--sans);margin-top:2px;overflow-wrap:anywhere}
+.fields dd.mono{font:500 13px var(--mono)}
+.data-prog{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fbf8ee}
+.data-prog .bar{height:6px;border-radius:4px;background:#e4e2d2;overflow:hidden;margin-top:10px}
+.data-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#456a40,#8aa27a);border-radius:4px}
+.data-prog p{font-size:13px;color:var(--muted);margin-top:8px}
+.mrz{margin-top:26px;padding-top:14px;border-top:1px dashed #cfc6aa;font:500 12px/1.7 var(--mono);letter-spacing:.18em;color:#7b745d;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.how{margin-top:22px;display:grid;gap:10px}
+.how div{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.how b{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#e8ead9;color:var(--ink);font:600 12px var(--mono);display:grid;place-items:center}
+
+/* ---------- Station page: left leaf ---------- */
+.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.st-head .where{font-size:13px;color:var(--muted);margin-top:4px}
+.st-head h2{font:400 32px/1.2 var(--serif);letter-spacing:-.01em;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font:500 12px var(--sans);background:#e9ecdc;color:#3e5c3c;white-space:nowrap}
+.chip.gold{background:#f3e7c4;color:#7a5f2a}
+.stamp-zone{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center;margin:22px 0 22px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fbf8ef}
+.stamp-zone .stamp{width:180px;height:180px;mix-blend-mode:multiply;transform:rotate(var(--r,-8deg))}
+.stamp-zone .stamp.anim{animation:stampIn .6s cubic-bezier(.2,1.4,.4,1) both .15s}
+@keyframes stampIn{0%{opacity:0;transform:rotate(var(--r)) scale(1.7)}55%{opacity:1;transform:rotate(var(--r)) scale(.94)}100%{transform:rotate(var(--r)) scale(1)}}
+.meta{display:grid;gap:10px}
+.meta div{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dotted #d6cfb6;padding-bottom:7px}
+.meta div:last-child{border:0;padding:0}
+.meta dt{color:var(--muted)}
+.meta dd{font-weight:500;text-align:right}
+.meta dd.mono{font:500 13px var(--mono)}
+.photo{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#d8dccb}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:11px;color:#f6f1df;background:linear-gradient(transparent,#0009)}
+.story{margin-top:24px}
+.story h3{font:400 24px/1.3 var(--serif);margin-top:6px}
+
+/* Narration player (per docs/codex-narration spec) */
+.narration-player{margin-top:14px;padding:16px 18px;border:1px solid #cbd4bf;border-radius:12px;background:#f1f3e7}
+.np-row{display:flex;align-items:center;gap:14px}
+.np-play{flex-shrink:0;width:56px;height:56px;border-radius:50%;background:#254b3b;color:#fff0c6;display:grid;place-items:center;transition:transform .15s}
+.np-play:hover,.np-play:active{transform:scale(.96)}
+.narration-player.is-playing .np-play{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(69,106,64,.15)}50%{box-shadow:0 0 0 6px rgba(69,106,64,.15)}}
+.np-label{flex:1;min-width:0}
+.np-label strong{display:block;font:400 17px var(--serif);color:#173527}
+.np-label span{font-size:13px;color:#52654c}
+.narration-wave{display:flex;gap:3px;align-items:flex-end;height:22px}
+.narration-wave i{width:3px;border-radius:2px;background:#8aa27a;height:30%}
+.narration-player.is-playing .narration-wave i{animation:wave 1s ease-in-out infinite}
+.narration-wave i:nth-child(2){animation-delay:-.2s!important;height:70%}.narration-wave i:nth-child(3){animation-delay:-.45s!important;height:45%}.narration-wave i:nth-child(4){animation-delay:-.7s!important;height:85%}.narration-wave i:nth-child(5){animation-delay:-.3s!important}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.narration-wave i{transform-origin:bottom}
+.np-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
+.np-range{--p:0%;flex:1;height:32px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.np-range::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(90deg,#456a40 var(--p),#d6dccb var(--p))}
+.np-range::-moz-range-track{height:4px;border-radius:3px;background:linear-gradient(90deg,#456a40 var(--p),#d6dccb var(--p))}
+.np-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#254b3b;border:2px solid #fff;transform:scale(0);transition:transform .15s}
+.np-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#254b3b;border:2px solid #fff;transform:scale(0)}
+.narration-player.started .np-range::-webkit-slider-thumb,.np-range:hover::-webkit-slider-thumb,.np-range:focus-visible::-webkit-slider-thumb{transform:scale(1)}
+.narration-player.started .np-range::-moz-range-thumb,.np-range:hover::-moz-range-thumb{transform:scale(1)}
+.np-time{font:12px var(--mono);font-variant-numeric:tabular-nums;color:#52654c;white-space:nowrap}
+.transcript{margin-top:12px}
+.transcript summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:13px;font-weight:500;color:#35583c}
+.transcript summary::-webkit-details-marker{display:none}
+.transcript summary::before{content:"›";display:inline-block;font-size:18px;transition:transform .2s}
+.transcript[open] summary::before{transform:rotate(90deg)}
+.transcript p{font:400 15px/1.75 var(--serif);color:#2c4334;margin-top:10px;padding-left:12px;border-left:2px solid transparent;transition:color .35s,border-color .35s}
+.transcript.live p{color:#7a8b7b}
+.transcript.live p.is-current{color:#173527;border-color:#8aa27a}
+
+/* ---------- Station page: right leaf ---------- */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sec-h h3{font:400 24px/1.3 var(--serif);margin-top:6px}
+.sec-h small{font:12px var(--mono);color:#8a826a}
+.learned{display:grid;gap:10px;margin-top:16px}
+.piece{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbf8ef;text-align:left;width:100%;transition:border-color .2s,box-shadow .2s}
+.piece:hover{border-color:#c6cdb5;box-shadow:0 8px 18px -14px #2d4a3a66}
+.piece .thumb{width:76px;height:76px;border-radius:8px;overflow:hidden;background:#dfe3d1;position:relative}
+.piece .thumb img{width:100%;height:100%;object-fit:cover}
+.piece .thumb b{position:absolute;left:5px;top:5px;font:600 11px var(--mono);background:#f8f4e7e8;color:var(--ink);padding:1px 5px;border-radius:4px}
+.piece .lbl{font:600 11px var(--sans);letter-spacing:.12em;color:#6c7e5e;text-transform:uppercase}
+.piece .q{font-size:13.5px;color:#46594a;margin-top:3px;line-height:1.5}
+.piece .a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:6px;background:#e3ead6;color:#1f4430;font-weight:600;font-size:13.5px}
+.piece .a::before{content:"✓";font-size:12px;color:#456a40}
+.piece .note{display:none;font-size:13.5px;line-height:1.65;color:#3d5243;margin-top:10px;padding-top:10px;border-top:1px dashed #d8d0b6}
+.piece[aria-expanded=true] .note{display:block}
+.piece .more{font-size:12px;color:#6c7e5e;margin-top:6px}
+.piece[aria-expanded=true] .more{display:none}
+
+.deeper{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.draft{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;background:#fbefc9;border:1px solid #e3cd8a;font:500 11px var(--sans);color:#7a5f2a}
+.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat-card{padding:14px 12px;border-radius:10px;background:#eef0e3;border:1px solid #dbe0cc}
+.stat-card strong{display:block;font:500 26px/1.1 var(--serif);color:#204739}
+.stat-card span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.timeline{margin-top:18px;position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:#c9cfb8}
+.tl{position:relative;padding:0 0 14px}
+.tl::before{content:"";position:absolute;left:-20px;top:7px;width:9px;height:9px;border-radius:50%;background:#f8f4e7;border:2px solid #8aa27a}
+.tl.key::before{background:#b69859;border-color:#b69859}
+.tl b{font:500 13px var(--mono);color:#7a5f2a}
+.tl p{font-size:13.5px;color:#3d5243;line-height:1.55}
+.facts{display:grid;gap:10px;margin-top:16px}
+.fact{padding:14px 16px;border-radius:10px;background:#fbf8ef;border:1px solid var(--line);position:relative}
+.fact .k{font:600 11px var(--sans);letter-spacing:.12em;color:#9b7c3f;text-transform:uppercase}
+.fact p{font-size:14px;line-height:1.65;color:#2f4535;margin-top:4px}
+.fact.todo{background:repeating-linear-gradient(135deg,#fbf3da 0 10px,#f7ecca 10px 20px);border:1px dashed #d8bf78}
+.fact.todo p{color:#7a5f2a}
+.look{margin-top:16px;display:grid;gap:8px}
+.look label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#3d5243;cursor:pointer;line-height:1.55}
+.look input{margin-top:3px;width:17px;height:17px;accent-color:#456a40;flex-shrink:0}
+.sources{margin-top:18px;font-size:12px;color:#7a7460;line-height:1.7}
+.sources a{color:#4b6a46}
+.page-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.page-actions .btn{flex:1 1 auto}
+.sub{font:600 13px var(--sans);color:#2f4a38;margin-top:22px;display:flex;align-items:center;gap:8px}
+.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Locked station */
+.locked .stamp{opacity:.9}
+.locked .photo img{filter:grayscale(1) contrast(.9) brightness(1.05);opacity:.55}
+.teaser{font:400 italic 17px/1.6 var(--serif);color:#46594a;margin-top:18px}
+.lock-list{display:grid;gap:8px;margin-top:16px}
+.lock-list div{display:flex;align-items:center;gap:12px;padding:14px;border:1px dashed #cdc5aa;border-radius:10px;color:#7d7a66;font-size:14px}
+.lock-list div b{font:600 12px var(--mono);color:#a39c80}
+.lock-list div span:last-child{margin-left:auto;font-size:13px}
+.hint-box{margin-top:18px;padding:16px;border-radius:10px;background:#eef0e3;font-size:13.5px;color:#46594a;line-height:1.6}
+
+/* Final page */
+.collage{position:relative;height:420px;margin-top:10px}
+.collage .slot{position:absolute;width:150px;height:150px}
+.collage .slot svg{width:100%;height:100%;mix-blend-mode:multiply}
+.collage .slot:nth-child(1){left:4%;top:2%;transform:rotate(-12deg)}
+.collage .slot:nth-child(2){left:44%;top:0;transform:rotate(7deg)}
+.collage .slot:nth-child(3){left:22%;top:34%;transform:rotate(4deg)}
+.collage .slot:nth-child(4){left:60%;top:36%;transform:rotate(-9deg)}
+.collage .slot:nth-child(5){left:8%;top:66%;transform:rotate(-3deg)}
+.collage .sig{position:absolute;right:6%;bottom:4%;text-align:right;font:italic 400 15px var(--serif);color:#5d6a52}
+.collage .sig b{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:#968b6c;font-style:normal;margin-top:4px}
+.final h2{font:400 30px/1.25 var(--serif);margin-top:8px}
+.final blockquote{font:italic 400 17px/1.7 var(--serif);color:#3a5040;margin-top:16px;padding-left:16px;border-left:2px solid var(--gold)}
+.badge-big{display:flex;gap:16px;align-items:center;margin-top:24px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#fbf8ef}
+.medal{width:72px;height:72px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 35% 25%,#ecefdf,#c9d2b8);color:#758b5c;border:1px solid #aebd98;box-shadow:0 0 0 5px #f4f1e4,0 0 0 6px #d2d8c2}
+.medal.on{background:radial-gradient(circle at 30% 20%,#f5e6b5,#c5a363);color:#6a512c;border-color:#b18e4f;box-shadow:0 0 0 5px #f8f0d6,0 0 0 6px #d4bd85}
+.badge-big strong{font:400 19px var(--serif);display:block}
+.badge-big span{font-size:13px;color:var(--muted)}
+
+/* ---------- Below the book ---------- */
+.below{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;margin-top:40px}
+.panel{padding:22px;border:1px solid var(--line);border-radius:14px;background:#f8f5ea}
+.panel h3{font:400 22px var(--serif);margin-top:4px}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 8px;border-radius:12px;background:#efefe3;border:1px solid #dde0cf}
+.bdg .medal{width:56px;height:56px;font-size:22px}
+.bdg strong{font:500 14px/1.35 var(--serif)}
+.bdg span{font-size:12px;color:var(--muted);line-height:1.4}
+.bdg em{font:500 10.5px var(--sans);font-style:normal;letter-spacing:.08em;color:#9b7c3f;text-transform:uppercase}
+.runs{display:grid;gap:8px;margin-top:16px}
+.run{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#fbf8ef;border:1px solid var(--line)}
+.run b{font:500 12px var(--mono);color:#7a5f2a}
+.run div{flex:1;min-width:0}
+.run strong{display:block;font-size:14px;font-weight:500}
+.run span{font-size:12.5px;color:var(--muted)}
+.run .pips{display:flex;gap:3px}
+.run .pips i{width:8px;height:8px;border-radius:50%;background:#dcdccb}
+.run .pips i.on{background:#b69859}
+.footer-note{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+
+/* ---------- Empty state (0/5) ---------- */
+.empty-cta{display:flex;gap:14px;align-items:center;margin-top:24px;padding:16px;border-radius:12px;background:#204739;color:#f5ecd2}
+.empty-cta p{flex:1;font-size:14px;line-height:1.55}
+.empty-cta .btn{background:#f5ecd2;color:#204739}
+
+/* ---------- Notes drawer ---------- */
+.notes{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:60;background:#fffdf6;box-shadow:-20px 0 50px -20px #0005;padding:22px 24px 40px;overflow:auto;transform:translateX(105%);transition:transform .3s ease}
+.notes.open{transform:none}
+.notes h2{font:400 24px var(--serif)}
+.notes ol{margin-top:16px;padding-left:20px;display:grid;gap:12px;font-size:13.5px;line-height:1.6;color:#33473a}
+.notes li b{color:var(--ink)}
+.notes .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;font-size:20px}
+.notes .x:hover{background:#efece0}
+
+/* ---------- Responsive via container queries ---------- */
+@container (max-width: 900px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .leaf.left,.leaf.right{box-shadow:none}
+  .leaf.right{border-top:1px dashed #d8cfb3}
+  .below{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width: 560px){
+  .app-top{padding:12px 16px}
+  .app-nav{display:none}
+  .mob-nav{display:flex;justify-content:space-around;padding:8px 6px 10px;border-top:1px solid #e2dccb;background:#f8f5ea;position:sticky;bottom:0}
+  .mob-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);text-decoration:none;padding:4px 8px}
+  .mob-nav a i{font-style:normal;font-size:17px}
+  .mob-nav a.on{color:var(--ink);font-weight:600}
+  .page{padding:22px 14px 30px}
+  .head{flex-direction:column;align-items:flex-start;gap:18px}
+  .head-stats{width:100%;justify-content:space-between;gap:12px}
+  .head-stats .btn{padding:10px 12px}
+  .ring{width:62px;height:62px}
+  .idx{flex:0 0 84px;padding:8px 4px}
+  .idx span{font-size:11.5px}
+  .book{padding:7px;border-radius:14px}
+  .book::after{inset:3px}
+  .leaf{padding:22px 16px 52px}
+  .folio{left:16px;right:16px}
+  .st-head h2{font-size:27px}
+  .stamp-zone{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left;padding:16px 14px}
+  .stamp-zone .stamp{width:168px;height:168px}
+  .stamp-zone .meta{width:100%}
+  .narration-player{padding:14px}
+  .np-play{width:52px;height:52px}
+  .stats-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat-card{padding:10px 8px}
+  .stat-card strong{font-size:20px}
+  .stat-card span{font-size:11.5px}
+  .piece{grid-template-columns:60px 1fr;gap:12px;padding:10px}
+  .piece .thumb{width:60px;height:60px}
+  .data-grid{grid-template-columns:minmax(0,1fr)}
+  .portrait{width:96px;height:120px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collage{height:360px}
+  .collage .slot{width:118px;height:118px}
+  .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cover{min-height:520px}
+  .footer-note{flex-direction:column}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Ink texture shared by every stamp -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="11" result="blot"/>
+      <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.45" result="mask"/>
+      <feComposite in="rough" in2="mask" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="demo-bar" role="toolbar" aria-label="Điều khiển bản demo">
+  <b>DEMO · TRANG DẤU ẤN</b>
+  <div class="grp"><span>Khung</span><button data-vp="desk" aria-pressed="true">Desktop</button><button data-vp="mob" aria-pressed="false">Mobile 390</button></div>
+  <div class="grp"><span>Tiến độ</span><button data-prog="0" aria-pressed="false">Chưa có dấu</button><button data-prog="3" aria-pressed="true">Đang đi · 3/5</button><button data-prog="5" aria-pressed="false">Hoàn thành · 5/5</button></div>
+  <button class="notes-btn" id="notesBtn" aria-expanded="false">Ghi chú thiết kế ↗</button>
+</div>
+
+<div class="stage">
+  <div class="frame" id="frame">
+    <header class="app-top">
+      <div class="brand"><i>✦</i>Culture Hunt</div>
+      <nav class="app-nav" aria-label="Điều hướng chính"><a href="#">Khám phá</a><a href="#">Hành trình</a><a href="#" class="on" aria-current="page">Dấu ấn</a><a href="#">Cá nhân</a></nav>
+    </header>
+
+    <main class="page" id="app"></main>
+
+    <nav class="mob-nav" aria-label="Điều hướng chính"><a href="#"><i>⌂</i>Khám phá</a><a href="#"><i>⌖</i>Hành trình</a><a href="#" class="on"><i>✦</i>Dấu ấn</a><a href="#"><i>◯</i>Cá nhân</a></nav>
+  </div>
+</div>
+
+<aside class="notes" id="notes" aria-label="Ghi chú thiết kế">
+  <button class="x" id="notesClose" aria-label="Đóng">×</button>
+  <span class="eyebrow">Ghi chú để duyệt</span>
+  <h2>Trang Dấu ấn mới có gì</h2>
+  <ol>
+    <li><b>Trang Dấu ấn là cuốn hộ chiếu Dinh Độc Lập.</b> Cuốn gồm bìa, trang thông tin, 5 trang trạm và trang cuối. Bản đồ thành phố và phần ĐH KHTN không nằm ở trang này.</li>
+    <li><b>Mục lục con dấu ở trên cùng.</b> Người chơi nhìn là biết mình đã có mấy dấu và chạm để nhảy thẳng tới trạm. Lật trang bằng mũi tên, phím ← → hoặc vuốt.</li>
+    <li><b>Mỗi trạm có con dấu riêng:</b> hình và màu mực khác nhau, ghi số trạm và ngày đóng dấu. Khi mở trang, con dấu "đóng" xuống bằng một hiệu ứng ngắn. Hiệu ứng này tắt khi người dùng bật giảm chuyển động.</li>
+    <li><b>Câu chuyện:</b> dùng lại NarrationPlayer theo spec trong docs/codex-narration. Lời kể nằm trong mục thu gọn và highlight theo đoạn đang đọc.</li>
+    <li><b>Những gì bạn đã tìm hiểu:</b> đủ 4 mảnh ghép của trạm, mỗi mảnh có câu hỏi, đáp án và thẻ kiến thức (chạm để mở). Dữ liệu lấy từ station configs và facade-content.</li>
+    <li><b>Tìm hiểu thêm (nội dung mới):</b> con số đáng nhớ, dòng thời gian, "Bạn có biết?", danh sách "Khi quay lại, hãy tìm…" và nguồn. Nhãn vàng "Nháp" nghĩa là cần duyệt. Ô sọc vàng là chỗ còn trống, cần viết từ nguồn chính thức.</li>
+    <li><b>Trạm chưa có dấu:</b> không lộ đáp án. Trang chỉ hiện tên 4 mảnh ghép, một lời gợi và nút "Đến trạm này".</li>
+    <li><b>Trang cuối:</b> 5 con dấu ghép thành một trang, kèm huy hiệu "Nhà thám hiểm Dinh" và nút chia sẻ hộ chiếu.</li>
+    <li><b>Dưới cuốn hộ chiếu:</b> huy hiệu và các lượt chơi, gọn lại. Bỏ khối "dấu ấn nổi bật" và các eyebrow tiếng Anh cố định.</li>
+    <li>Cỡ chữ nhỏ nhất là 11–12px, thay cho 6–9px như bản cũ. Mọi vùng chạm từ 40–44px trở lên.</li>
+  </ol>
+</aside>
+
+<script>
+const IMG = "../../public/images/";
+const AUD = "../../public/audio/palace-learning/";
+
+const STATIONS = [
+  { id:"facade", no:"01", name:"Mặt tiền Dinh", where:"Sân trước · nhìn từ cổng chính", ink:"#a8352a", shape:"circle", r:-9,
+    photo:IMG+"palace/learning/facade.webp", credit:"Ảnh: Amore Mio · CC BY-SA 3.0", at:"09:14", mode:"Quét tại chỗ", dur:65.01,
+    story:{title:"Từ đổ nát đến hưng thịnh", paras:[
+      "Hãy ngẩng lên nhìn mặt tiền trước mặt bạn. Trông thật bình yên, phải không?",
+      "Nhưng trên chính mảnh đất này… từng có một tòa dinh khác. Dinh Norodom, được xây từ năm 1868.",
+      "Rồi tháng 2 năm 1962, hai chiếc máy bay chiến đấu bất ngờ ném bom xuống Dinh. Cánh trái sụp đổ. Tòa nhà cũ không thể giữ lại được nữa.",
+      "Từ đống đổ nát ấy, kiến trúc sư Ngô Viết Thụ đã vẽ nên một diện mạo hoàn toàn mới. Năm 1966, Dinh Độc Lập mà bạn đang thấy được khánh thành.",
+      "Hãy nhìn kỹ những tấm rèm như những đốt trúc chạy dọc mặt tiền. Trông thanh mảnh như tre… nhưng thật ra được đúc bằng bê tông. Mỗi cấu kiện nặng khoảng bốn trăm ký.",
+      "Và nếu lùi lại vài bước, bạn sẽ thấy cả mặt tiền như một bức thư pháp. Ban công, mái hiên và hai hàng cột ghép thành chữ Hưng, mong ước một đất nước hưng thịnh.",
+      "Từ đổ nát đến hưng thịnh. Đó là câu chuyện đầu tiên mà tòa Dinh muốn kể với bạn."]},
+    pieces:[
+      {lbl:"01 · Mật tự", q:"Những chữ Hán nào ẩn trong đường nét mặt tiền?", a:"Khẩu, Trung, Tam, Vương, Chủ, Hưng", note:"Sáu chữ Khẩu, Trung, Tam, Vương, Chủ, Hưng được gợi qua đường nét kiến trúc. Chữ Cát (吉) nằm ở mặt bằng tổng thể, không phải mặt đứng.", img:IMG+"palace/learning/facade.webp"},
+      {lbl:"02 · Rèm hoa đá", q:"Một cấu kiện rèm đốt trúc nặng khoảng bao nhiêu?", a:"Khoảng 400 kg", note:"Thanh thoát như trúc nhưng được đúc bằng bê tông. Theo mô tả của nhà điêu khắc Nguyễn Văn Thế được Vietnamarchi dẫn lại, một cấu kiện cao khoảng 2,30 m, rộng 0,85 m và nặng khoảng 400 kg.", img:IMG+"palace-exterior.webp"},
+      {lbl:"03 · Dòng thời gian", q:"Sắp xếp bốn mốc của tòa Dinh.", a:"1868 → 1962 → 1966 → 1975", note:"Cùng một địa điểm, hai công trình và hơn một thế kỷ biến đổi.", img:IMG+"palace/learning/norodom.webp"},
+      {lbl:"04 · Bản tin", q:"Xe tăng nào húc đổ cổng chính ngày 30/4/1975?", a:"Xe tăng 390", note:"Ngày 30/4/1975, xe tăng 390 húc đổ cổng chính Dinh Độc Lập. Cần phân biệt với xe 843, chiếc đã tiến đến cổng phụ trước đó.", img:IMG+"palace/learning/gate-1975.webp"}],
+    more:{
+      stats:[["1868","Đặt viên đá đầu tiên của Dinh Norodom"],["400 kg","Một cấu kiện rèm hoa đá"],["4 năm","Từ khởi công đến khánh thành Dinh mới"]],
+      timeline:[["23/2/1868","Đặt viên đá đầu tiên xây Dinh Norodom."],["27/2/1962","Dinh Norodom bị ném bom, cánh trái sụp đổ.",1],["1/7/1962","Khởi công công trình mới theo thiết kế của KTS Ngô Viết Thụ."],["31/10/1966","Khánh thành Dinh Độc Lập.",1],["30/4/1975","Xe tăng 390 húc đổ cổng chính."]],
+      facts:[["Người vẽ nên tòa Dinh","Ngô Viết Thụ là kiến trúc sư Việt Nam đầu tiên đoạt Giải Khôi nguyên La Mã (Grand Prix de Rome, 1955)."],["Một chữ không nằm trên mặt tiền","Nhìn từ trên cao, mặt bằng tổng thể gợi chữ Cát 吉, nghĩa là điều tốt lành. Chữ này không xuất hiện ở mặt đứng như sáu chữ kia."]],
+      todo:"Chỗ trống: Dinh Norodom từng được dùng vào việc gì từ 1868 đến 1954? Cần đối chiếu nguồn dinhdoclap.gov.vn.",
+      look:["Đứng giữa trục cổng chính, lùi xa để thấy cả mặt tiền thành chữ Hưng.","Đến gần một ô rèm hoa đá và thử hình dung 400 kg bê tông.","Tìm vị trí cổng chính, nơi xe tăng 390 đi vào."],
+      sources:[["Di tích Dinh Độc Lập · Lịch sử","https://dinhdoclap.gov.vn/lich-su-dinh-doc-lap/"],["Vietnamarchi · Rèm hoa đá","#"]]}
+  },
+  { id:"reception", no:"02", name:"Phòng Khánh tiết", where:"Tầng trệt · sau cầu thang giữa sảnh", ink:"#2d4a7a", shape:"oval", r:6,
+    photo:IMG+"stations/phong-khanh-tiet/panorama.jpg", credit:"Phòng Khánh tiết · ảnh toàn cảnh", at:"09:31", mode:"Quét tại chỗ", dur:62.68,
+    story:{title:"Một bức tranh, một tấm lòng", paras:[
+      "Chào mừng bạn đến Phòng Khánh Tiết, không gian đón tiếp trang trọng nhất của Dinh.",
+      "Căn phòng rộng khoảng ba trăm mét vuông, nằm ở tầng trệt. Đây là nơi từng tiếp đón các phái đoàn và diễn ra những buổi lễ quan trọng. Mọi đường nét ở đây đều cân đối, để dẫn ánh mắt bạn về phía trước.",
+      "Và ở đó… là bức tranh Việt Nam Quốc Tổ.",
+      "Nhìn từ xa, bạn có thể nghĩ đây là một tấm tranh liền. Thật ra, tác phẩm dài năm mét sáu, được ghép từ tám tấm.",
+      "Phía sau bức tranh là một câu chuyện đẹp. Khi biết kinh phí của Dinh còn eo hẹp, họa sĩ Trọng Nội đã quyết định… tặng tác phẩm, không nhận thù lao.",
+      "Hãy nhìn sang góc trái bức tranh. Ông ký tên bằng cả chữ Hán lẫn chữ Việt, với một dấu triện đỏ ở giữa. Một chữ ký nhỏ, nhưng là dấu vết của một tấm lòng.",
+      "Trong căn phòng của những nghi lễ lớn, đôi khi điều đáng nhớ nhất lại là một cử chỉ thầm lặng."]},
+    pieces:[
+      {lbl:"01 · Vị trí", q:"Từ sảnh chính, Phòng Khánh tiết nằm ở đâu?", a:"Sau cầu thang giữa sảnh", note:"Đi qua cầu thang giữa sảnh, bạn sẽ thấy Phòng Khánh tiết ở phía sau. Nhìn từ sảnh, phòng Nội các ở bên phải, còn phòng Đại yến ở bên trái.", img:IMG+"stations/phong-khanh-tiet/m1-sanh-chinh-answer.png"},
+      {lbl:"02 · Sức chứa", q:"Phòng Khánh tiết có thể đón khoảng bao nhiêu khách?", a:"Khoảng 500 khách", note:"Đây là sức chứa của căn phòng khi tổ chức những buổi lễ và cuộc họp đông người. Số ghế bạn thấy trong ảnh chỉ là một cách bố trí phòng.", img:IMG+"stations/phong-khanh-tiet/panorama.jpg"},
+      {lbl:"03 · Hiện vật", q:"Hai hình (đèn + chùm nho) gợi ý hiện vật nào?", a:"Đèn chùm", note:"Ngẩng lên, bạn sẽ thấy những cụm đèn pha lê phía trên căn phòng.", img:IMG+"stations/phong-khanh-tiet/m3-den-chum-pha-le.jpg"},
+      {lbl:"04 · Bức tranh", q:"Vua Hùng đang viết gì trong tranh?", a:"“Văn Lang”", note:"Họa sĩ Trọng Nội vẽ vua Hùng đang viết tên nước. Nhìn kỹ sang góc trái tranh, bạn còn thấy dấu triện đỏ của họa sĩ.", img:IMG+"stations/phong-khanh-tiet/m4-van-lang-zoom.jpg"}],
+    more:{
+      stats:[["5,6 m","Chiều dài bức Việt Nam Quốc Tổ"],["8 tấm","Ghép thành một bức tranh"],["~500","Khách trong những buổi lễ lớn"]],
+      timeline:null,
+      facts:[["Một bố cục dẫn ánh nhìn","Các dãy ghế, thảm và đèn đều xếp đối xứng qua một trục, để ánh mắt người bước vào dừng ở bức tranh cuối phòng."],["Hai chữ viết, một con dấu","Họa sĩ ký bằng cả chữ Hán và chữ Việt, ở giữa là triện đỏ. Đó là chi tiết nhỏ nhất nhưng kể nhiều nhất trong phòng."]],
+      todo:"Chỗ trống: tiểu sử ngắn của họa sĩ Trọng Nội và năm hoàn thành bức tranh. Cần nguồn chính thức trước khi viết.",
+      look:["Đứng ở cửa phòng, nhìn theo trục giữa đến bức tranh.","Tìm hai chữ “Văn Lang” trên cuộn giấy của vua Hùng.","Tìm triện đỏ ở góc trái bức tranh."],
+      sources:[["Di tích Dinh Độc Lập","https://dinhdoclap.gov.vn/"]]}
+  },
+  { id:"cabinet", no:"03", name:"Phòng Nội các", where:"Tầng trệt · bên phải cầu thang giữa sảnh", ink:"#6a4524", shape:"rect", r:-4,
+    photo:IMG+"stations/phong-noi-cac/panorama.jpg", credit:"Phòng Nội các · ảnh toàn cảnh", at:"09:52", mode:"Ảnh mẫu", dur:67.75,
+    story:{title:"Phiên họp cuối cùng", paras:[
+      "Bên phải cầu thang giữa sảnh, bạn đang đứng trong Phòng Nội Các.",
+      "Đây là nơi Tổng thống và các thành viên chính quyền Việt Nam Cộng hòa họp kín, bàn bạc và đưa ra những quyết định chính trị, quân sự quan trọng.",
+      "Ở giữa phòng là chiếc bàn bầu dục lớn với ba mươi sáu chiếc ghế. Mười chiếc micro cố định phục vụ các cuộc họp. Chỗ ngồi được xếp theo thứ bậc rõ ràng, nhưng vẫn để mọi người nhìn thấy nhau quanh một chiếc bàn chung.",
+      "Bây giờ, hãy tưởng tượng buổi sáng ngày 30 tháng 4 năm 1975.",
+      "Nội các mới của Thủ tướng Vũ Văn Mẫu chuẩn bị ra mắt Tổng thống. Giờ hẹn là mười giờ sáng.",
+      "Nhưng đúng lúc ấy… đài phát thanh phát đi lời kêu gọi đầu hàng của Tổng thống Dương Văn Minh.",
+      "Buổi ra mắt không bao giờ diễn ra. Phiên họp cuối cùng khép lại tại đây, trước khi chính quyền được bàn giao.",
+      "Những chiếc ghế hôm nay để trống. Nhưng căn phòng vẫn nhớ khoảnh khắc mà lịch sử rẽ sang một hướng khác."]},
+    pieces:[
+      {lbl:"01 · Quan sát", q:"Trên bàn họp có bao nhiêu micro cố định?", a:"10 micro", note:"Chiếc bàn bầu dục được trang bị 10 micro cố định, khá hiện đại vào thời đó, để phục vụ các cuộc họp nội các kéo dài hàng giờ.", img:IMG+"stations/phong-noi-cac/m1-ban-hop-10-micro-marked.jpg"},
+      {lbl:"02 · Quy ước", q:"Cách xếp chỗ ngồi quanh bàn phản ánh điều gì?", a:"Trật tự và vai trò điều phối", note:"Tổng thống ngồi ở vị trí chủ tọa, tiếp theo là Phó Tổng thống, Thủ tướng và các Bộ trưởng.", img:IMG+"stations/phong-noi-cac/m2-bo-cuc-phong.jpg"},
+      {lbl:"03 · Bố trí", q:"Bàn bầu dục có bao nhiêu ghế, và để làm gì?", a:"36 ghế · tạo sự kết nối", note:"36 chiếc ghế quanh một chiếc bàn bầu dục vừa đủ cho quy mô phiên họp, vừa giúp những người dự họp nhìn thấy nhau.", img:IMG+"stations/phong-noi-cac/m3-ban-bau-duc.jpg"},
+      {lbl:"04 · Thời khắc", q:"Nội các Vũ Văn Mẫu hẹn trình diện lúc mấy giờ sáng 30/4/1975?", a:"10 giờ sáng", note:"Đúng thời điểm đó, đài phát thanh phát đi lời kêu gọi đầu hàng của Tổng thống Dương Văn Minh.", img:IMG+"palace/learning/cabinet-archive.webp"}],
+    more:{
+      stats:[["36","Ghế quanh bàn bầu dục"],["10","Micro cố định"],["10:00","Giờ hẹn không bao giờ đến"]],
+      timeline:[["21/4/1975","Nguyễn Văn Thiệu từ chức, trao quyền cho Trần Văn Hương."],["28/4/1975","Trần Văn Hương bàn giao chức vụ cho Dương Văn Minh."],["30/4 · 9:30","Lời kêu gọi buông súng được phát đi.",1],["30/4 · 10:00","Giờ Nội các mới dự kiến trình diện."],["30/4 · trưa","Cờ giải phóng tung bay trên nóc Dinh.",1]],
+      facts:[["Lời kêu gọi khác với tuyên bố đầu hàng","Lời kêu gọi buông súng buổi sáng khác với tuyên bố đầu hàng được phát sau đó. Hai sự kiện này dễ bị nhầm với nhau."]],
+      todo:"Chỗ trống: ảnh tư liệu một phiên họp nội các trong phòng này (kèm nguồn và giấy phép).",
+      look:["Tìm vị trí ghế chủ tọa ở giữa cạnh dài của bàn.","Đếm lại micro trên bàn.","Đứng ở cửa và hình dung căn phòng lúc 10 giờ sáng 30/4/1975."],
+      sources:[["Di tích Dinh Độc Lập","https://dinhdoclap.gov.vn/"]]}
+  },
+  { id:"rooftop", no:"04", name:"Sân thượng", where:"Tầng thượng · bên cạnh trực thăng UH-1", ink:"#2f5d3a", shape:"octagon", r:9,
+    photo:IMG+"palace/rooftop.webp", credit:"Sân thượng Dinh Độc Lập", at:"10:20", mode:"Quét tại chỗ", dur:69.35,
+    teaser:"Bắt đầu từ chiếc trực thăng, rồi nhìn kỹ mặt sân xung quanh. Có hai dấu đỏ đang chờ bạn.",
+    story:{title:"Một sân thượng, hai câu chuyện", paras:[
+      "Bạn đang đứng trên sân thượng, nơi cao nhất của Dinh. Hãy nhìn xuống dưới chân mình… những vòng tròn đỏ trên mặt sàn.",
+      "Chúng đánh dấu một buổi sáng không thể quên: ngày 8 tháng 4 năm 1975.",
+      "Hôm đó, phi công Nguyễn Thành Trung điều khiển chiếc tiêm kích F-5E lao về phía Dinh. Theo kế hoạch, hai quả bom dành cho Dinh Độc Lập, hai quả còn lại nhắm vào Đại sứ quán Mỹ. Nhưng cuối cùng, anh đã ném cả bốn quả xuống Dinh.",
+      "Dấu tích ấy vẫn còn ở đây. Một mảnh bom được lưu giữ, mang chữ ký của chính người phi công năm xưa.",
+      "Và bên cạnh những vết đỏ là một hiện vật khác: chiếc trực thăng UH-1, hay còn gọi là Huey, do Mỹ chế tạo và ra đời từ năm 1959. Nó túc trực trên sân thượng này, gợi nhắc sự hiện diện của quân đội Mỹ và chính quyền Việt Nam Cộng hòa trong những ngày cuối cùng.",
+      "Một sân thượng, hai câu chuyện. Một bên là chiếc trực thăng chờ cất cánh. Một bên là những quả bom từ bầu trời rơi xuống."]},
+    pieces:[
+      {lbl:"01 · Nhân vật", q:"Ai thực hiện cuộc không kích sáng 8/4/1975?", a:"Trung úy phi công Nguyễn Thành Trung", note:"Ông điều khiển tiêm kích F-5E, để lại dấu tích ngay trên sân thượng.", img:IMG+"stations/san-thuong/m1-nguyen-thanh-trung.jpg"},
+      {lbl:"02 · Số bom", q:"Theo kế hoạch, bao nhiêu quả bom dành cho Dinh?", a:"2 quả, nhưng đã ném cả 4", note:"Theo kế hoạch, 2 quả dành cho Dinh và 2 quả nhắm vào Đại sứ quán Mỹ. Cuối cùng, cả 4 quả đều được ném xuống Dinh.", img:IMG+"stations/san-thuong/card-4-1975-bomb-mark.webp"},
+      {lbl:"03 · Dòng thời gian", q:"Khôi phục hành trình 6 mốc của chiếc UH-1.", a:"1959 → nay", note:"Từ khi ra đời năm 1959 đến những ngày tháng 4/1975, chiếc UH-1 nay là hiện vật quen thuộc với du khách.", img:IMG+"stations/san-thuong/card-1-1959-uh1.webp"},
+      {lbl:"04 · Nhận diện", q:"Hiện vật trên sân thượng là loại máy bay nào?", a:"Trực thăng UH-1 Huey", note:"UH-1 Huey (Iroquois) do Mỹ chế tạo.", img:IMG+"stations/san-thuong/card-6-present-uh1.webp"}],
+    more:{
+      stats:[["4","Quả bom được ném xuống Dinh"],["2","Vòng tròn đỏ đánh dấu vị trí bom rơi"],["1959","Năm UH-1 ra đời"]],
+      timeline:[["1959","Trực thăng UH-1 ra đời."],["8/4/1975","Cuộc không kích bằng F-5E.",1],["Sau đó","Phi công bay về vùng giải phóng."]],
+      facts:[["Một mảnh bom có chữ ký","Một mảnh bom được lưu giữ tại Dinh, mang chữ ký của chính người phi công."]],
+      todo:"Chỗ trống: chiếc UH-1 được đặt lên sân thượng từ khi nào và trong bối cảnh nào?",
+      look:["Tìm hai vòng tròn đỏ trên mặt sàn.","Nhìn kỹ cánh quạt và càng đáp của UH-1.","Tìm mảnh bom có chữ ký."],
+      sources:[["Di tích Dinh Độc Lập","https://dinhdoclap.gov.vn/"]]}
+  },
+  { id:"bunker", no:"05", name:"Tầng hầm", where:"Dưới lòng đất · khu chỉ huy và liên lạc", ink:"#4a3566", shape:"scallop", r:-6,
+    photo:IMG+"stations/tang-ham/panorama.webp", credit:"Tầng hầm Dinh Độc Lập", at:"10:47", mode:"Quét tại chỗ", dur:79.78,
+    teaser:"Từ sân thượng lộng gió xuống tận lòng đất. Một tín hiệu Morse sẽ chỉ đường cho bạn.",
+    story:{title:"Nhân chứng dưới lòng đất", paras:[
+      "Bạn đã đi từ sân thượng lộng gió… xuống tận lòng đất.",
+      "Đây là tầng hầm của Dinh Độc Lập, từng là trung tâm chỉ huy và liên lạc của chính quyền Việt Nam Cộng hòa.",
+      "Hầm do kỹ sư Phan Văn Điển thiết kế, gồm hai khu chức năng. Tường được bọc thép dày năm ly. Khu trú ẩn sâu nhất có thể chịu được một quả bom nặng hai tấn. Cả hệ thống đường hầm dài bảy mươi hai mét rưỡi.",
+      "Hãy đi chậm lại và nhìn quanh. Những tấm bản đồ tác chiến trên tường. Những bàn làm việc, những chiếc điện thoại. Và chiếc máy vô tuyến điện quân sự, đường dây liên lạc khẩn cấp từng truyền đi những bức điện trong những giờ phút căng thẳng nhất.",
+      "Hôm nay, tầng hầm đã im tiếng. Nhưng nơi đây vẫn là một nhân chứng thầm lặng của những ngày cuối cùng trước bước ngoặt 30 tháng 4 năm 1975.",
+      "Khi bước trở lại ánh sáng, hãy nhớ những gì bạn đã đi qua: một mặt tiền hồi sinh từ đổ nát, một bức tranh được tặng bằng cả tấm lòng, một phiên họp dang dở, những vết bom trên mái… và căn hầm lặng im này.",
+      "Năm không gian, một câu chuyện. Cảm ơn bạn đã cùng đi đến cuối hành trình."]},
+    pieces:[
+      {lbl:"01 · Cửa hầm", q:"Tìm ba con số trên bản vẽ để mở cửa hầm.", a:"2 – 5 – 2", note:"KS. Phan Văn Điển thiết kế hầm gồm 2 khu chức năng. Lớp thép bọc tường dày 5 mm, và khu trú ẩn sâu nhất chịu được bom 2 tấn.", img:IMG+"palace/learning/bunker.webp"},
+      {lbl:"02 · Đường hầm", q:"Hệ thống hầm ngầm dài bao nhiêu mét?", a:"72,5 m", note:"Đó là tổng chiều dài hệ thống hầm ngầm dưới Dinh Độc Lập.", img:IMG+"stations/tang-ham/panorama.webp"},
+      {lbl:"03 · Tín hiệu", q:"Giải mã tín hiệu Morse để tìm thiết bị.", a:"RADIO", note:"Máy vô tuyến điện giữ đường truyền liên lạc khẩn cấp dưới hầm.", img:IMG+"palace/learning/screens.webp"},
+      {lbl:"04 · Hiện vật", q:"Tìm và chụp chiếc máy vô tuyến điện quân sự.", a:"Máy vô tuyến điện quân sự", note:"Thiết bị này từng đảm nhiệm việc truyền và nhận thông tin liên lạc khẩn cấp dưới hầm.", img:IMG+"stations/tang-ham/m4-may-vo-tuyen-demo.jpg"}],
+    more:{
+      stats:[["72,5 m","Tổng chiều dài hệ thống hầm"],["5 mm","Lớp thép bọc tường"],["2 tấn","Sức chịu bom của khu sâu nhất"]],
+      timeline:null,
+      facts:[["Hai khu, hai nhiệm vụ","Hầm gồm hai khu chức năng: bảo vệ con người, và duy trì việc điều hành, liên lạc."]],
+      todo:"Chỗ trống: hầm được xây vào giai đoạn nào? Danh sách các phòng chính trong hầm.",
+      look:["Tìm tấm bản đồ tác chiến trên tường.","Tìm chiếc máy vô tuyến điện quân sự.","Để ý lớp thép bọc tường ở các cửa."],
+      sources:[["Di tích Dinh Độc Lập","https://dinhdoclap.gov.vn/"]]}
+  }
+];
+const DATE = "08·12·2026";
+
+/* ---------- Stamp SVG ---------- */
+const ICONS = {
+  facade:`<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M64 84h72"/><path d="M68 84v30h64V84"/><path d="M66 95h68M66 105h68"/><path d="M74 85v28M80 85v28M86 85v28M92 85v28M98 85v28M104 85v28M110 85v28M116 85v28M122 85v28M128 85v28" stroke-width="1.1"/><path d="M60 118h80"/><path d="M92 76h16"/></g>`,
+  reception:`<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M100 70v12"/><path d="M76 90q24 12 48 0"/><path d="M82 100q18 9 36 0"/><path d="M100 82v20"/><circle cx="76" cy="96" r="2.6" fill="currentColor"/><circle cx="124" cy="96" r="2.6" fill="currentColor"/><circle cx="84" cy="106" r="2.4" fill="currentColor"/><circle cx="116" cy="106" r="2.4" fill="currentColor"/><circle cx="100" cy="110" r="3" fill="currentColor"/><path d="M88 116l12 6 12-6"/></g>`,
+  cabinet:`<g fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="100" cy="98" rx="30" ry="14"/><g fill="currentColor" stroke="none"><circle cx="70" cy="80" r="3.2"/><circle cx="86" cy="76" r="3.2"/><circle cx="100" cy="75" r="3.2"/><circle cx="114" cy="76" r="3.2"/><circle cx="130" cy="80" r="3.2"/><circle cx="70" cy="116" r="3.2"/><circle cx="86" cy="120" r="3.2"/><circle cx="100" cy="121" r="3.2"/><circle cx="114" cy="120" r="3.2"/><circle cx="130" cy="116" r="3.2"/><circle cx="62" cy="98" r="3.2"/><circle cx="138" cy="98" r="3.2"/></g></g>`,
+  rooftop:`<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M68 82h60"/><path d="M98 82v6"/><path d="M80 100q0-12 18-12h6q12 0 12 12v2q0 8-12 8H92q-12 0-12-10z"/><path d="M116 98h24l4-6"/><path d="M84 118h30M90 110v8M108 110v8"/><path d="M86 98h10"/></g>`,
+  bunker:`<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="74" y="88" width="52" height="30" rx="3"/><circle cx="88" cy="103" r="6"/><circle cx="88" cy="103" r="1.6" fill="currentColor"/><path d="M102 96h16M102 103h16M102 110h10"/><path d="M118 88l10-20"/><circle cx="128" cy="67" r="2" fill="currentColor"/></g>`
+};
+const LABEL = {facade:"MẶT TIỀN", reception:"KHÁNH TIẾT", cabinet:"NỘI CÁC", rooftop:"SÂN THƯỢNG", bunker:"TẦNG HẦM"};
+
+function shapePath(shape){
+  if(shape==="circle")  return `<circle cx="100" cy="100" r="90" stroke-width="4"/><circle cx="100" cy="100" r="80" stroke-width="1.4"/><circle cx="100" cy="100" r="52" stroke-width="1.2"/>`;
+  if(shape==="oval")    return `<ellipse cx="100" cy="100" rx="94" ry="76" stroke-width="4"/><ellipse cx="100" cy="100" rx="86" ry="68" stroke-width="1.4"/>`;
+  if(shape==="rect")    return `<rect x="14" y="30" width="172" height="140" rx="10" stroke-width="4"/><rect x="22" y="38" width="156" height="124" rx="6" stroke-width="1.4"/>`;
+  if(shape==="octagon") return `<path d="M64 12h72l52 52v72l-52 52H64l-52-52V64z" stroke-width="4"/><path d="M68 22h64l46 46v64l-46 46H68l-46-46V68z" stroke-width="1.4"/><circle cx="100" cy="100" r="50" stroke-width="1.2"/>`;
+  let d=""; const n=28; for(let i=0;i<=n;i++){const a=i/n*Math.PI*2, rr=i%2?86:92; d+=(i?"L":"M")+(100+rr*Math.cos(a)).toFixed(1)+" "+(100+rr*Math.sin(a)).toFixed(1);}
+  return `<path d="${d}Z" stroke-width="3"/><circle cx="100" cy="100" r="76" stroke-width="1.4"/><circle cx="100" cy="100" r="50" stroke-width="1.2"/>`;
+}
+function stampSVG(st, {empty=false, uid="s"}={}){
+  const ring = st.shape==="circle"||st.shape==="octagon"||st.shape==="scallop";
+  const color = empty ? "#b4ad94" : st.ink;
+  const text = ring
+    ? `<path id="${uid}-arc" d="M100 100m-66 0a66 66 0 1 1 132 0a66 66 0 1 1 -132 0" fill="none"/>
+       <text font-family="Be Vietnam Pro" font-weight="700" font-size="12" letter-spacing="1" fill="currentColor"><textPath href="#${uid}-arc" startOffset="0" textLength="404" lengthAdjust="spacing">DINH ĐỘC LẬP ✦ ${LABEL[st.id]} ✦ CULTURE HUNT ✦</textPath></text>`
+    : `<text x="100" y="62" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="11" letter-spacing="1.6" fill="currentColor">DINH ĐỘC LẬP</text>
+       <text x="100" y="156" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="11" letter-spacing="1.4" fill="currentColor">${LABEL[st.id]}</text>`;
+  const center = empty
+    ? `<text x="100" y="98" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="600" font-size="12" letter-spacing="1.5" fill="currentColor">CHƯA CÓ DẤU</text><text x="100" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="currentColor">Nº ${st.no}</text>`
+    : `<g transform="translate(0 ${ring?0:3})">${ICONS[st.id]}</g>${ring?`<text x="100" y="70" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="10" fill="currentColor">Nº ${st.no}</text>`:""}<text x="100" y="${ring?137:139}" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="10" letter-spacing=".5" fill="currentColor">${DATE}</text>`;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${empty?"Chưa có dấu":"Con dấu "+st.name+", "+DATE}" style="color:${color}">
+    <g ${empty?'stroke-dasharray="5 6"':'filter="url(#ink)"'} fill="none" stroke="currentColor">${shapePath(st.shape)}${text}${center}</g></svg>`;
+}
+
+/* ---------- State ---------- */
+let progress = 3, page = 1, mobile = false;
+const pageCount = 7; // 0 cover, 1–5 stations, 6 final
+const app = document.getElementById("app");
+const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+const done = i => i < progress;
+
+function render(dir){
+  stopAudio();
+  const xp = progress*150;
+  app.innerHTML = `
+    <section class="head">
+      <div>
+        <span class="eyebrow">Dấu ấn của bạn</span>
+        <h1>Hộ chiếu <em>Dinh Độc Lập</em></h1>
+        <p>Mỗi trạm bạn đi qua để lại một con dấu. Mở từng trang để nghe lại câu chuyện, xem lại điều đã học và tìm hiểu sâu hơn.</p>
+      </div>
+      <div class="head-stats">
+        <div class="ring" style="--p:${progress/5}"><b>${progress}<small>/5</small></b></div>
+        <div class="stat"><strong>${xp}</strong><span>/ 750 XP</span></div>
+        <button class="btn btn-ghost" ${progress?"":"disabled"}>↗ Chia sẻ hộ chiếu</button>
+      </div>
+    </section>
+
+    <nav class="index" aria-label="Mục lục hộ chiếu">
+      <button class="idx" data-go="0" aria-current="${page===0}"><span class="cover-mini">✦</span><small>BÌA</small><span>Thông tin</span></button>
+      ${STATIONS.map((s,i)=>`<button class="idx" data-go="${i+1}" aria-current="${page===i+1}"><span class="mini">${stampSVG(s,{empty:!done(i),uid:"m"+i})}</span><small>${s.no}</small><span>${s.name}</span></button>`).join("")}
+      <button class="idx ${progress===5?"done":""}" data-go="6" aria-current="${page===6}"><span class="end-mini">${progress===5?"★":"☆"}</span><small>CUỐI</small><span>Hành trình</span></button>
+    </nav>
+
+    <div class="book-wrap">
+      <div class="book"><div class="spread ${dir?"turn-"+dir:""}" id="spread">${renderSpread()}</div></div>
+      <div class="pager">
+        <button data-nav="-1" ${page===0?"disabled":""}>← <span>${page>0?pageName(page-1):""}</span></button>
+        <div class="dots" aria-hidden="true">${Array.from({length:pageCount},(_,i)=>`<i class="${i===page?"on":(i>=1&&i<=5&&done(i-1))?"st":""}"></i>`).join("")}</div>
+        <button data-nav="1" ${page===pageCount-1?"disabled":""}><span>${page<pageCount-1?pageName(page+1):""}</span> →</button>
+      </div>
+    </div>
+
+    ${renderBelow()}
+    <div class="footer-note"><span>CULTURE HUNT · HỘ CHIẾU DI SẢN · DINH ĐỘC LẬP</span><span>Mỗi trạm chỉ nhận XP một lần · Con dấu được giữ qua các lượt chơi</span></div>`;
+  bindPlayer();
+  const cur = app.querySelector(".idx[aria-current=true]");
+  if(cur) cur.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"});
+}
+const pageName = p => p===0?"Bìa":p===6?"Trang cuối":STATIONS[p-1].name;
+
+function renderSpread(){
+  if(page===0) return renderCover();
+  if(page===6) return renderFinal();
+  const i = page-1, st = STATIONS[i];
+  return done(i) ? renderStation(st,i) : renderLocked(st,i);
+}
+
+function renderCover(){
+  const first = progress ? `08/12/2026` : "—";
+  return `
+  <div class="leaf left cover">
+    <span class="c-top">CULTURE HUNT · SÀI GÒN</span>
+    <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#d9c287">
+      <circle cx="100" cy="100" r="92" stroke-width="1.5"/><circle cx="100" cy="100" r="84" stroke-width=".8" stroke-dasharray="2 4"/>
+      <g transform="translate(0 6)">${ICONS.facade.replace(/currentColor/g,"#d9c287")}</g>
+      <path d="M100 40l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#d9c287" stroke="none"/>
+      <path d="M50 146q50 16 100 0" stroke-width="1.2"/>
+    </svg>
+    <h2 class="foil">HỘ CHIẾU DI SẢN</h2>
+    <h3>Dinh Độc Lập · 1868 — nay</h3>
+    <span class="c-bot">Nº CH-DDL-000128</span>
+  </div>
+  <div class="leaf right data-page">
+    <div class="guilloche"></div>
+    <span class="eyebrow">Trang thông tin</span>
+    <h4>Người giữ hộ chiếu</h4>
+    <div class="data-grid">
+      <div class="portrait"><img src="${IMG}palace/learning/facade.webp" alt=""></div>
+      <dl class="fields">
+        <div><dt>Họ tên</dt><dd>Nhà thám hiểm tự do</dd></div>
+        <div><dt>Số hộ chiếu</dt><dd class="mono">CH-DDL-000128</dd></div>
+        <div><dt>Ngày cấp</dt><dd class="mono">${first}</dd></div>
+        <div><dt>Nơi cấp</dt><dd>Dinh Độc Lập, TP.HCM</dd></div>
+        <div><dt>Con dấu</dt><dd class="mono">${progress} / 5</dd></div>
+        <div><dt>XP</dt><dd class="mono">${progress*150} / 750</dd></div>
+      </dl>
+    </div>
+    <div class="data-prog">
+      <strong style="font:400 18px var(--serif)">${progress===5?"Hành trình đã trọn vẹn":progress?"Hành trình đang tiếp diễn":"Trang đầu tiên đang chờ"}</strong>
+      <div class="bar"><i style="width:${progress/5*100}%"></i></div>
+      <p>${progress===5?"Bạn đã có đủ 5 con dấu. Lật đến trang cuối để xem cả hành trình.":progress?`Trạm kế tiếp: <b>${STATIONS[progress].name}</b>. Hãy đến đó để nhận con dấu thứ ${progress+1}.`:"Hoàn thành trạm Mặt tiền Dinh để nhận con dấu đầu tiên."}</p>
+    </div>
+    ${progress?"":`<div class="empty-cta"><p>Cuốn hộ chiếu của bạn còn trống. Bắt đầu hành trình từ cổng chính.</p><button class="btn">Bắt đầu →</button></div>`}
+    <div class="how">
+      <div><b>1</b><span>Giải 4 mảnh ghép tại mỗi trạm để nhận con dấu.</span></div>
+      <div><b>2</b><span>Mỗi trang lưu câu chuyện, điều bạn đã học và phần tìm hiểu thêm.</span></div>
+      <div><b>3</b><span>Đủ 5 dấu sẽ mở trang cuối và huy hiệu “Nhà thám hiểm Dinh”.</span></div>
+    </div>
+    <div class="mrz" aria-hidden="true">P&lt;VNMDINH&lt;DOC&lt;LAP&lt;&lt;NHA&lt;THAM&lt;HIEM&lt;&lt;&lt;&lt;&lt;&lt;<br>CHDDL000128&lt;0VNM2612086&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;0${progress}</div>
+    <div class="folio"><span>DINH ĐỘC LẬP</span><span>i</span></div>
+  </div>`;
+}
+
+function renderStation(st,i){
+  const m = st.more;
+  return `
+  <div class="leaf left">
+    <div class="st-head">
+      <div><span class="eyebrow">Trạm ${st.no} / 05</span><h2>${st.name}</h2><p class="where">${st.where}</p></div>
+      <span class="chip gold">+150 XP</span>
+    </div>
+    <div class="stamp-zone">
+      <div class="stamp anim" style="--r:${st.r}deg">${stampSVG(st,{uid:"p"+i})}</div>
+      <dl class="meta">
+        <div><dt>Ngày đóng dấu</dt><dd class="mono">08/12/2026</dd></div>
+        <div><dt>Thời gian</dt><dd class="mono">${st.at}</dd></div>
+        <div><dt>Cách xác nhận</dt><dd>${st.mode}</dd></div>
+        <div><dt>Mảnh ghép</dt><dd class="mono">4 / 4</dd></div>
+      </dl>
+    </div>
+    <figure class="photo"><img src="${st.photo}" alt="${st.name}"><figcaption>${st.credit}</figcaption></figure>
+
+    <section class="story">
+      <span class="eyebrow">Câu chuyện</span>
+      <h3>${st.story.title}</h3>
+      <div class="narration-player" data-src="${AUD}${st.id}-vi.mp3" data-dur="${st.dur}">
+        <div class="np-row">
+          <button class="np-play" aria-label="Nghe câu chuyện"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <div class="np-label"><strong>Nghe câu chuyện</strong><span>Thuyết minh · ${fmt(st.dur)}</span></div>
+          <div class="narration-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="np-bar"><input class="np-range" type="range" min="0" max="${st.dur}" step="0.1" value="0" aria-label="Vị trí phát" aria-valuetext="0:00 trên ${fmt(st.dur)}"><span class="np-time">0:00 / ${fmt(st.dur)}</span></div>
+      </div>
+      <details class="transcript" ${document.getElementById("frame").clientWidth>900?"open":""}><summary>Đọc lời kể</summary>${st.story.paras.map(p=>`<p>${p}</p>`).join("")}</details>
+    </section>
+    <div class="folio"><span>${st.no} · ${LABEL[st.id]}</span><span>${(i+1)*2}</span></div>
+  </div>
+
+  <div class="leaf right">
+    <div class="guilloche"></div>
+    <div class="sec-h"><div><span class="eyebrow">Những gì bạn đã tìm hiểu</span><h3>Bốn mảnh ghép</h3></div><small>chạm để mở</small></div>
+    <div class="learned">
+      ${st.pieces.map((p,k)=>`<button class="piece" aria-expanded="${k===0}">
+        <span class="thumb"><img src="${p.img}" alt="" loading="lazy"><b>${p.lbl.slice(0,2)}</b></span>
+        <span><span class="lbl">${p.lbl}</span><span class="q" style="display:block">${p.q}</span><span class="a">${p.a}</span>
+        <span class="note">${p.note}</span><span class="more" style="display:block">Xem giải thích ›</span></span>
+      </button>`).join("")}
+    </div>
+
+    <section class="deeper">
+      <div class="sec-h"><div><span class="eyebrow">Tìm hiểu thêm</span><h3>Phía sau ${st.name.toLowerCase().startsWith("phòng")?"căn phòng":st.id==="facade"?"mặt tiền":"không gian này"}</h3></div><span class="draft">✎ Nháp · chờ duyệt</span></div>
+      <div class="stats-row">${m.stats.map(([n,t])=>`<div class="stat-card"><strong>${n}</strong><span>${t}</span></div>`).join("")}</div>
+      ${m.timeline?`<p class="sub">Dòng thời gian</p><div class="timeline">${m.timeline.map(([d,t,k])=>`<div class="tl ${k?"key":""}"><b>${d}</b><p>${t}</p></div>`).join("")}</div>`:""}
+      <p class="sub">Bạn có biết?</p>
+      <div class="facts">${m.facts.map(([k,t])=>`<div class="fact"><span class="k">${k}</span><p>${t}</p></div>`).join("")}<div class="fact todo"><span class="k">Cần viết</span><p>${m.todo}</p></div></div>
+      <p class="sub">Khi quay lại, hãy tìm…</p>
+      <div class="look">${m.look.map(t=>`<label><input type="checkbox">${t}</label>`).join("")}</div>
+      <p class="sources">Nguồn: ${m.sources.map(([t,u])=>`<a href="${u}" target="_blank" rel="noreferrer">${t}</a>`).join(" · ")}</p>
+    </section>
+
+    <div class="page-actions">
+      <button class="btn btn-ghost">♡ Lưu trang</button>
+      <button class="btn btn-ghost">↗ Chia sẻ con dấu</button>
+      ${i<4?`<button class="btn btn-primary" data-nav="1">Trạm ${STATIONS[i+1].no} →</button>`:`<button class="btn btn-primary" data-nav="1">Trang cuối →</button>`}
+    </div>
+    <div class="folio"><span>DINH ĐỘC LẬP</span><span>${(i+1)*2+1}</span></div>
+  </div>`;
+}
+
+function renderLocked(st,i){
+  const next = i===progress;
+  const teaser = st.teaser || {facade:"Diện mạo này chưa phải điểm bắt đầu. Lần theo những dấu vết để biết tòa Dinh đã thay đổi như thế nào.",reception:"Nhìn từ thảm đỏ đến những hàng ghế. Cách bố trí đang dẫn ánh mắt bạn đến đâu?",cabinet:"Căn phòng hôm nay yên lặng. Tìm những chi tiết cho biết công việc từng diễn ra ở đây."}[st.id];
+  return `
+  <div class="leaf left locked">
+    <div class="st-head"><div><span class="eyebrow">Trạm ${st.no} / 05</span><h2>${st.name}</h2><p class="where">${st.where}</p></div><span class="chip">${next?"Trạm kế tiếp":"Chưa mở"}</span></div>
+    <div class="stamp-zone">
+      <div class="stamp" style="--r:0deg">${stampSVG(st,{empty:true,uid:"l"+i})}</div>
+      <div><p style="font:400 18px/1.45 var(--serif)">Ô dấu này còn trống.</p><p style="font-size:13.5px;color:var(--muted);margin-top:6px">Giải đủ 4 mảnh ghép tại ${st.name} để nhận con dấu Nº ${st.no} và mở trang này.</p></div>
+    </div>
+    <figure class="photo"><img src="${st.photo}" alt=""><figcaption>${st.credit}</figcaption></figure>
+    <p class="teaser">“${teaser}”</p>
+    <div class="folio"><span>${st.no} · ${LABEL[st.id]}</span><span>${(i+1)*2}</span></div>
+  </div>
+  <div class="leaf right locked">
+    <div class="guilloche"></div>
+    <div class="sec-h"><div><span class="eyebrow">Đang chờ bạn</span><h3>Bốn mảnh ghép</h3></div></div>
+    <div class="lock-list">${st.pieces.map(p=>`<div><b>${p.lbl.slice(0,2)}</b><span>${p.lbl.slice(5)}</span><span>🔒</span></div>`).join("")}</div>
+    <div class="hint-box">Trang này sẽ lưu câu chuyện thuyết minh (${fmt(st.dur)}), đáp án và giải thích của từng mảnh ghép, cùng phần “Tìm hiểu thêm” về ${st.name}. Đáp án được giữ kín cho đến khi bạn tự khám phá.</div>
+    <div class="page-actions"><button class="btn ${next?"btn-primary":"btn-ghost"}">${next?"Đến trạm này →":"Xem trên bản đồ Dinh"}</button></div>
+    <div class="folio"><span>DINH ĐỘC LẬP</span><span>${(i+1)*2+1}</span></div>
+  </div>`;
+}
+
+function renderFinal(){
+  const all = progress===5;
+  return `
+  <div class="leaf left">
+    <span class="eyebrow">Trang cuối · Năm con dấu</span>
+    <div class="collage">
+      ${STATIONS.map((s,i)=>`<div class="slot">${stampSVG(s,{empty:!done(i),uid:"f"+i})}</div>`).join("")}
+      <div class="sig">${all?"Hành trình trọn vẹn":"Còn "+(5-progress)+" ô dấu trống"}<b>${all?"08 · 12 · 2026":"ĐANG TIẾP DIỄN"}</b></div>
+    </div>
+    <div class="folio"><span>KẾT</span><span>12</span></div>
+  </div>
+  <div class="leaf right final">
+    <div class="guilloche"></div>
+    <span class="eyebrow">${all?"Hoàn thành":"Chưa hoàn thành"}</span>
+    <h2>${all?"Năm không gian, một câu chuyện.":"Trang này sẽ đầy khi bạn đi hết năm trạm."}</h2>
+    <blockquote>Một mặt tiền hồi sinh từ đổ nát, một bức tranh được tặng bằng cả tấm lòng, một phiên họp dang dở, những vết bom trên mái… và căn hầm lặng im.</blockquote>
+    <div class="badge-big"><span class="medal ${all?"on":""}">♜</span><div><strong>Nhà thám hiểm Dinh</strong><span>${all?"Đã nhận · 08/12/2026":`${progress}/5 con dấu · còn ${5-progress} trạm`}</span></div></div>
+    <div class="stats-row" style="margin-top:18px"><div class="stat-card"><strong>${progress}/5</strong><span>Con dấu</span></div><div class="stat-card"><strong>${progress*4}</strong><span>Mảnh ghép đã giải</span></div><div class="stat-card"><strong>${progress*150}</strong><span>XP</span></div></div>
+    <div class="page-actions">
+      <button class="btn btn-primary" ${all?"":"disabled style='opacity:.45'"}>↗ Chia sẻ hộ chiếu</button>
+      <button class="btn btn-ghost" data-go="1">Đọc lại từ trang đầu</button>
+    </div>
+    <div class="folio"><span>DINH ĐỘC LẬP</span><span>13</span></div>
+  </div>`;
+}
+
+function renderBelow(){
+  const B = [
+    ["✦","Bước chân đầu tiên","Nhận con dấu đầu tiên",progress>0,""],
+    ["♜","Nhà thám hiểm Dinh","Đủ 5 con dấu",progress===5,""],
+    ["♪","Người nghe chuyện","Nghe trọn 5 câu chuyện",false,"Đề xuất mới"],
+    ["◎","Mắt tinh","Đúng ngay lần đầu cả 4 mảnh ghép ở một trạm",progress>=2,"Đề xuất mới"]];
+  return `<section class="below">
+    <div class="panel"><span class="eyebrow">Huy hiệu</span><h3>Những điều đáng nhớ</h3>
+      <div class="badges">${B.map(([ic,t,d,on,tag])=>`<div class="bdg"><span class="medal ${on?"on":""}">${ic}</span><strong>${t}</strong><span>${d}</span>${tag?`<em>${tag}</em>`:""}</div>`).join("")}</div></div>
+    <div class="panel"><span class="eyebrow">Nhật ký</span><h3>Các lượt chơi</h3>
+      <div class="runs">
+        ${progress?`<div class="run"><b>#2</b><div><strong>${progress===5?"Hoàn thành":"Đang chơi"}</strong><span>Hôm nay · 09:02</span></div><span class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<progress?"on":""}"></i>`).join("")}</span></div>
+        <div class="run"><b>#1</b><div><strong>Lượt đã lưu</strong><span>02/12/2026 · 15:40</span></div><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>`
+        :`<p style="font-size:13.5px;color:var(--muted)">Chưa có lượt chơi nào. Lượt đầu tiên sẽ xuất hiện ở đây.</p>`}
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px">Con dấu được giữ lại kể cả khi bạn bắt đầu một lượt mới.</p></div>
+  </section>`;
+}
+
+/* ---------- Narration player ---------- */
+let audio = null;
+function stopAudio(){ if(audio){ audio.pause(); audio.removeAttribute("src"); audio.load(); audio=null; } }
+function bindPlayer(){
+  const box = app.querySelector(".narration-player"); if(!box) return;
+  const btn = box.querySelector(".np-play"), range = box.querySelector(".np-range"), time = box.querySelector(".np-time");
+  const tr = app.querySelector(".transcript"), paras = tr ? [...tr.querySelectorAll("p")] : [];
+  let dur = +box.dataset.dur;
+  const lens = paras.map(p=>p.textContent.length), total = lens.reduce((a,b)=>a+b,0);
+  const starts = lens.reduce((acc,l,i)=>{acc.push(i?acc[i-1]+lens[i-1]/total*dur:0);return acc;},[]);
+  const icon = s => btn.innerHTML = s==="play"
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>`
+    : s==="pause" ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>`
+    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>`;
+  const paint = t => {
+    range.value = t; range.style.setProperty("--p", (t/dur*100)+"%");
+    time.textContent = `${fmt(t)} / ${fmt(dur)}`; range.setAttribute("aria-valuetext", `${fmt(t)} trên ${fmt(dur)}`);
+    if(t>0 && tr){ tr.classList.add("live"); let k=0; starts.forEach((s,i)=>{ if(t>=s) k=i; }); paras.forEach((p,i)=>p.classList.toggle("is-current", i===k)); }
+  };
+  btn.onclick = () => {
+    if(!audio){
+      audio = new Audio(box.dataset.src); audio.preload="none";
+      audio.onloadedmetadata = () => { if(isFinite(audio.duration)) { dur = audio.duration; range.max = dur; } };
+      audio.ontimeupdate = () => paint(audio.currentTime);
+      audio.onplay = () => { box.classList.add("is-playing","started"); icon("pause"); btn.setAttribute("aria-label","Tạm dừng"); };
+      audio.onpause = () => { box.classList.remove("is-playing"); if(!audio?.ended){ icon("play"); btn.setAttribute("aria-label","Tiếp tục nghe"); } };
+      audio.onended = () => { box.classList.remove("is-playing"); icon("replay"); btn.setAttribute("aria-label","Nghe lại"); box.querySelector(".np-label strong").textContent="Nghe lại"; };
+      audio.onerror = () => { btn.disabled = true; btn.style.opacity=.5; const s=document.createElement("p"); s.setAttribute("role","status"); s.style.cssText="font-size:13px;color:#7a5f2a;margin-top:8px"; s.textContent="Chưa phát được bản thu. Bạn vẫn có thể đọc câu chuyện bên dưới."; box.append(s); };
+    }
+    if(audio.ended){ audio.currentTime = 0; box.querySelector(".np-label strong").textContent="Nghe câu chuyện"; }
+    audio.paused ? audio.play() : audio.pause();
+  };
+  range.oninput = () => { if(audio) audio.currentTime = +range.value; paint(+range.value); };
+  box.onkeydown = e => { if(!audio) return; if(e.key==="ArrowLeft"&&e.target!==range){audio.currentTime=Math.max(0,audio.currentTime-5);} if(e.key==="ArrowRight"&&e.target!==range){audio.currentTime=Math.min(dur,audio.currentTime+5);} };
+  paras.forEach((p,i)=>{ p.onclick = () => { if(audio && box.classList.contains("started")) audio.currentTime = starts[i]; }; });
+}
+
+/* ---------- Navigation & events ---------- */
+function go(p){ if(p<0||p>=pageCount||p===page) return; const dir = p>page?"next":"prev"; page=p; render(dir); document.getElementById("spread").scrollIntoView({block:"start",behavior:"smooth"}); }
+app.addEventListener("click", e => {
+  const t = e.target.closest("[data-go],[data-nav],.piece"); if(!t) return;
+  if(t.classList.contains("piece")) { t.setAttribute("aria-expanded", t.getAttribute("aria-expanded")!=="true"); return; }
+  if(t.dataset.go!==undefined) go(+t.dataset.go); else go(page + +t.dataset.nav);
+});
+document.addEventListener("keydown", e => {
+  if(e.target.closest("input,.narration-player,textarea")) return;
+  if(e.key==="ArrowRight") go(page+1); if(e.key==="ArrowLeft") go(page-1);
+});
+let sx=null, sy=null;
+app.addEventListener("pointerdown", e => { if(e.target.closest(".book") && !e.target.closest("input")) { sx=e.clientX; sy=e.clientY; } });
+app.addEventListener("pointerup", e => { if(sx===null) return; const dx=e.clientX-sx, dy=e.clientY-sy; sx=null; if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5) go(page + (dx<0?1:-1)); });
+
+document.querySelectorAll("[data-vp]").forEach(b => b.onclick = () => {
+  mobile = b.dataset.vp==="mob"; document.getElementById("frame").classList.toggle("is-mobile", mobile);
+  document.querySelectorAll("[data-vp]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+});
+document.querySelectorAll("[data-prog]").forEach(b => b.onclick = () => {
+  progress = +b.dataset.prog; page = progress===0 ? 0 : progress===5 ? 6 : 2;
+  document.querySelectorAll("[data-prog]").forEach(x=>x.setAttribute("aria-pressed", x===b)); render();
+});
+const notes = document.getElementById("notes"), nb = document.getElementById("notesBtn");
+nb.onclick = () => { const o = notes.classList.toggle("open"); nb.setAttribute("aria-expanded", o); };
+document.getElementById("notesClose").onclick = () => { notes.classList.remove("open"); nb.setAttribute("aria-expanded", false); };
+
+page = 2; // open on Phòng Khánh tiết so the stamped state is visible first
+render();
+// Deep links for review: #mobile, #p=0..6, #prog=0|3|5
+const h=new URLSearchParams(location.hash.slice(1));
+if(h.has("mobile")) document.querySelector("[data-vp=mob]").click();
+if(h.has("prog")) document.querySelector("[data-prog=\""+h.get("prog")+"\"]")?.click();
+if(h.has("p")){ page=+h.get("p"); render(); }
+</script>
+</body>
+</html>

@@ -54,7 +54,7 @@ async function loadState(owner: string): Promise<PalaceState> {
     runs.push({ id: String(row.id), startedAt: String(row.started_at), completedAt: row.completed_at ? String(row.completed_at) : null, status: row.status as JourneyRun["status"], visits });
   }
   const discovered = storedAwards.map(row => row.checkpoint_id as CheckpointId);
-  return { runs, activeRunId: runs.find(r => r.status === "active")?.id || null, discovered, xp: discovered.length * PALACE_XP, aiAvailable: Boolean(process.env.OPENAI_API_KEY) };
+  return { runs, activeRunId: runs.find(r => r.status === "active")?.id || null, discovered, xp: discovered.length * PALACE_XP, aiAvailable: true };
 }
 export async function readState(owner: string) { return transaction(owner, () => loadState(owner)); }
 export async function startRun(owner: string, replay = false) {

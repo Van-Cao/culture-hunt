@@ -38,7 +38,7 @@ export default function ImageHotspotGame({ config, solved, busy, onComplete }: S
       <div className="observation-source-frame" style={{ "--station-painting-ratio": `${paintingSize.width} / ${paintingSize.height}` } as CSSProperties}>
         <ZoomableImage
           src={painting}
-          alt={t("Tranh Việt Nam Quốc Tổ — Trọng Nội", "Vietnam’s founding ancestor — Trọng Nội")}
+          alt={t("Tranh Việt Nam Quốc Tổ — Trọng Nội", "Vietnam’s founding ancestor — Trong Noi")}
           {...paintingSize}
           large
           marker={point}

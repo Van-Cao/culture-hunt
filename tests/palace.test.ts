@@ -236,7 +236,7 @@ test("resized and re-encoded reference remains identifiable; unrelated or broken
   const jpeg = await sharp(source).resize(720).jpeg({ quality: 75 }).toBuffer();
   assert.equal((await identifyPhoto(jpeg)).checkpointId, "cabinet");
   const unrelated = await identifyPhoto(
-    await readFile("public/images/hcmus-campus.webp"),
+    await readFile("public/images/stations/phong-khanh-tiet/m4-viet-nam-quoc-to.jpg"),
   );
   assert.equal(unrelated.status, "unknown");
   assert.equal(unrelated.checkpointId, null);

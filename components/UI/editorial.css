@@ -122,9 +122,4 @@ body:has(.culture-spotlight[data-step="choose-destination"]) .culture-app .save-
   .culture-app .atlas-experience .atlas-tabs > button { flex-direction: column; justify-content: center; padding: 8px 3px; gap: var(--ch-space-4); font-size: var(--ch-text-14); }
   .culture-app .profile-page-title { margin-bottom: 20px; }
   .culture-app .profile-page-title h1 { font-size: var(--ch-text-32); }
-  .culture-app .explorer-passport { border-radius: 16px; }
-  .culture-app .passport-identity { padding: 20px; }
-  .culture-app .passport-person { margin-block: 18px; gap: 14px; }
-  .culture-app .passport-next { padding: 18px 20px; }
-  .culture-app .passport-next h3 { margin-block: 9px; font-size: var(--ch-text-24); }
 }

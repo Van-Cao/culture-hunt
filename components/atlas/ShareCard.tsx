@@ -5,6 +5,7 @@ import { Check, Copy, Download, LoaderCircle, Share2 } from "lucide-react";
 import GameDialog from "@/components/UI/GameDialog";
 import { useLanguage, type Locale } from "@/components/UI/LanguageProvider";
 import type { ShareTarget } from "@/lib/atlas/model";
+import { formatDate } from "@/lib/dates";
 
 function lines(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, maxWidth: number, lineHeight: number) {
   let line = "";
@@ -84,7 +85,7 @@ export default function ShareCard({ target, name, onClose }: { target: ShareTarg
     async function generate() {
       try {
         await document.fonts.ready;
-        const date = showDate ? new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB").format(new Date()) : undefined;
+        const date = showDate ? formatDate(new Date(), locale) : undefined;
         const canvas = drawCard(target, format, locale, showName ? name : undefined, date);
         const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error("Image unavailable")), "image/png"));
         if (cancelled) return;

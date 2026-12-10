@@ -61,6 +61,7 @@ test("all eight supplied answers grade correctly; malformed and near-miss answer
     assert.equal("solution" in publicQuestion(q), false);
   }
   for (const text of ["ĐÈN CHÙM", "DEN CHUM", "  đèn   chùm  ", "ĐÈN CHÙM"]) assert.ok(isCorrectQuestionAnswer(rebus,text));
+  assert.ok(isCorrectQuestionAnswer(rebus, "chandelier"), "the English rebus answer is accepted");
   assert.equal(normalizeStationWord("đèn chùm"),"DEN CHUM");
   assert.equal(isCorrectQuestionAnswer(rebus,"DEN NHO"),false);
   assert.equal(isValidQuestionAnswer(rebus,"<script>"),false);

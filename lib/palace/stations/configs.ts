@@ -104,6 +104,9 @@ const roomStations: Record<"reception" | "cabinet", StationConfig> = {
             3,
             4
           ],
+          "wordLengthsEn": [
+            10
+          ],
           "ignoreDiacritics": true,
           "caseInsensitive": true
         },
@@ -161,12 +164,6 @@ const roomStations: Record<"reception" | "cabinet", StationConfig> = {
     ],
     "completion": {
       "panoramaImage": "/images/stations/phong-khanh-tiet/panorama.jpg",
-      "audioSrc": "/audio/stations/phong-khanh-tiet-story.mp3",
-      "storyTitle": "Câu chuyện Phòng Khánh tiết",
-      "storyParagraphs": [
-        "Phòng khánh tiết Dinh Độc Lập là không gian tiếp đón chính thức được bố trí tại tầng trệt của công trình. Với diện tích rộng lớn lên đến 300m2, phòng được thiết kế theo phong cách kiến trúc tân cổ điển sang trọng. Căn phòng thuộc tòa Dinh hiện nay, do kiến trúc sư Ngô Viết Thụ thiết kế. Dinh được xây trên nền dinh cũ từ năm 1962 và khánh thành năm 1966.",
-        "Ở đầu phòng treo bức Việt Nam Quốc Tổ. Nhìn từ xa, bạn có thể tưởng đây là một tấm tranh liền. Thật ra, tác phẩm dài 5,6 mét và được ghép từ tám tấm. Khi biết kinh phí của Dinh eo hẹp, họa sĩ Trọng Nội đã quyết định tặng bức tranh. Hãy nhìn sang góc trái: ông ký tên bằng cả chữ Hán lẫn chữ Việt, với một dấu triện đỏ ở giữa."
-      ],
       "actions": {
         "listenStoryLabel": "Nghe câu chuyện",
         "continueLabel": "Tiếp tục"
@@ -350,13 +347,6 @@ const roomStations: Record<"reception" | "cabinet", StationConfig> = {
     ],
     "completion": {
       "panoramaImage": "/images/stations/phong-noi-cac/panorama.jpg",
-      "audioSrc": "/audio/stations/phong-noi-cac-story.mp3",
-      "storyTitle": "Câu chuyện Phòng Nội các",
-      "storyParagraphs": [
-        "Phòng Nội các nằm ở vị trí bên phải cầu thang giữa sảnh tầng trệt Dinh Độc Lập. Đây là không gian diễn ra các cuộc họp quan trọng của Tổng thống và các thành viên Chính quyền VNCH để thảo luận, đưa ra các quyết định chính trị và quân sự.",
-        "Điểm đặc biệt trong căn phòng là chiếc bàn bầu dục lớn ở chính giữa với 36 chiếc ghế đặt xung quanh cùng hệ thống 10 micro cố định phục vụ các cuộc họp kín. Cách bố trí ghế ngồi mang tính thứ bậc rõ rệt nhưng vẫn tạo sự kết nối, hiểu biết lẫn nhau giữa các thành viên dự họp.",
-        "Sáng ngày 30/4/1975, Phòng Nội các đã chứng kiến thời khắc lịch sử trọng đại: đúng 10h sáng, thời điểm Nội các mới của Thủ tướng Vũ Văn Mẫu dự định trình diện Tổng thống thì đài phát thanh phát đi lời kêu gọi đầu hàng của Tổng thống Dương Văn Minh, khép lại phiên họp cuối cùng trước khi bàn giao chính quyền."
-      ],
       "actions": {
         "listenStoryLabel": "Nghe câu chuyện",
         "continueLabel": "Tiếp tục"

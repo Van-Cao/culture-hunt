@@ -252,6 +252,11 @@ export default function PalaceCapture({
       message: t("Ảnh hơi giống nhiều nơi. Đứng xa hơn để thấy toàn cảnh.", "The photo looks like several locations. Step back to capture the whole scene."),
       actions: ["retake"],
     },
+    poor_photo: {
+      title: t("Ảnh quá tối hoặc quá mờ", "The photo is too dark or too plain"),
+      message: t("Chụp lại ở nơi đủ sáng và giữ máy thật vững để thấy rõ chi tiết.", "Retake it in good light and hold the phone steady so the details are clear."),
+      actions: ["retake", "viewSample", "sample"],
+    },
     too_large: {
       title: t("Ảnh hơi nặng", "This photo is too large"),
       message: fileHelp,

@@ -46,7 +46,7 @@ export function MicrophoneStudy() {
   return <div className="microphone-study">
     <div className="microphone-marks" aria-hidden="true">
       {microphonePoints.map(([x, y], i) => <span key={i}
-        style={{ left: `${x}%`, top: `${y}%`, "--mic-delay": `${i * microphoneBeat}ms` } as CSSProperties}>{i + 1}</span>)}
+        style={{ left: `${x}%`, top: `${y}%`, "--mic-delay": `${i * microphoneBeat}ms` } as CSSProperties}><b>{i + 1}</b></span>)}
     </div>
     <span className="microphone-count" aria-hidden="true">{visible} {t("micro", "mics")}</span>
     <span className="sr-only" aria-live="polite">{visible === total ? t("10 micro", "10 microphones") : ""}</span>

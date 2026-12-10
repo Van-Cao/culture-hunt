@@ -57,8 +57,8 @@ export function getPlaces(locale: Locale): Place[] {
       id: "hcmus",
       name: en
         ? "University of Science, VNU-HCM"
-        : "ĐH Khoa học Tự nhiên – ĐHQG-HCM",
-      shortName: en ? "University of Science" : "ĐH Khoa học Tự nhiên",
+        : "Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia TP.HCM",
+      shortName: en ? "University of Science" : "Đại học Khoa học Tự nhiên",
       tag: en ? "SCIENCE & HERITAGE" : "KHOA HỌC & DẤU ẤN",
       address: HCMUS_CAMPUS_ADDRESS,
       image: "/images/hcmus-campus.webp",
@@ -66,7 +66,7 @@ export function getPlaces(locale: Locale): Place[] {
       source: campusSource,
       sourceName: en
         ? "University of Science, VNU-HCM"
-        : "Trường ĐH KHTN, ĐHQG-HCM",
+        : "Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia TP.HCM",
       journey: en ? "Following the trail of knowledge" : "Theo dấu tri thức",
       badge: en ? "Knowledge seeker" : "Người theo dấu tri thức",
       missions: getHcmusCheckpoints(locale).map(checkpoint => checkpoint.mission),

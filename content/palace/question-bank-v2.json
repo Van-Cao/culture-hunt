@@ -24,13 +24,13 @@
           "An (安)"
         ],
         "en": [
-          "Khẩu (口)",
+          "Khau (口)",
           "Trung (中)",
           "Tam (三)",
-          "Vương (王)",
-          "Chủ (主)",
-          "Hưng (興)",
-          "Cát (吉)",
+          "Vuong (王)",
+          "Chu (主)",
+          "Hung (興)",
+          "Cat (吉)",
           "An (安)"
         ]
       },
@@ -41,7 +41,7 @@
       },
       "explanation": {
         "vi": "Chuẩn xác! Bạn đã rất khéo léo khi nhận ra 6 chữ Khẩu (口) – Trung (中) – Tam (三) – Vương (王) – Chủ (主) – Hưng (興). Ngoài ra, kiến trúc sư Ngô Viết Thụ cũng đã khéo léo lồng ghép chữ Cát (吉) vào mặt bằng tổng thể nhưng không nằm trong mặt tiền của Dinh.",
-        "en": "The façade incorporates Khẩu, Trung, Tam, Vương, Chủ and Hưng. Cát describes the overall plan rather than the façade."
+        "en": "The façade incorporates Khau, Trung, Tam, Vuong, Chu and Hung. Cat describes the overall plan rather than the façade."
       },
       "solution": [
         0,
@@ -345,7 +345,7 @@
       "kind": "single",
       "question": {
         "vi": "Theo ngân hàng câu hỏi, bức tranh “Việt Nam Quốc Tổ” tại Phòng Khánh tiết có kích thước bao nhiêu?",
-        "en": "According to the supplied bank, what are the dimensions of the painting “Việt Nam Quốc Tổ”?"
+        "en": "According to the supplied bank, what are the dimensions of the painting “Viet Nam Quoc To”?"
       },
       "answers": {
         "vi": [
@@ -540,7 +540,7 @@
       "kind": "single",
       "question": {
         "vi": "Theo ngân hàng câu hỏi, Nội các của Vũ Văn Mẫu dự định trình diện lúc mấy giờ sáng 30/4/1975, gắn với một lời kêu gọi được phát trên đài?",
-        "en": "According to the bank, when was Vũ Văn Mẫu’s cabinet due to meet the President on 30 April 1975, and what broadcast coincided with it?"
+        "en": "According to the bank, when was Vu Van Mau’s cabinet due to meet the President on 30 April 1975, and what broadcast coincided with it?"
       },
       "answers": {
         "vi": [
@@ -550,7 +550,7 @@
           "12 giờ trưa — kết thúc phiên họp đầu tiên"
         ],
         "en": [
-          "10 a.m. — a broadcast appeal by Dương Văn Minh",
+          "10 a.m. — a broadcast appeal by Duong Van Minh",
           "8 a.m. — a new defence plan",
           "10 a.m. — the building handover",
           "Noon — the first cabinet meeting ended"
@@ -618,10 +618,10 @@
           "Trần Văn Hương"
         ],
         "en": [
-          "Trần Thiện Khiêm",
-          "Vũ Văn Mẫu",
-          "Nguyễn Cao Kỳ",
-          "Trần Văn Hương"
+          "Tran Thien Khiem",
+          "Vu Van Mau",
+          "Nguyen Cao Ky",
+          "Tran Van Huong"
         ]
       },
       "correct": 1,
@@ -631,7 +631,7 @@
       },
       "explanation": {
         "vi": "Quá chuẩn! Vũ Văn Mẫu được bổ nhiệm làm Thủ tướng trong ngày 29/4/1975, khi tình hình tại Sài Gòn đang ở thời điểm đặc biệt căng thẳng.",
-        "en": "Vũ Văn Mẫu headed the final cabinet, formed in the closing days of April 1975."
+        "en": "Vu Van Mau headed the final cabinet, formed in the closing days of April 1975."
       }
     },
     {
@@ -652,10 +652,10 @@
           "Trần Thiện Khiêm"
         ],
         "en": [
-          "Nguyễn Văn Thiệu",
-          "Nguyễn Thành Trung",
-          "Dương Văn Minh",
-          "Trần Thiện Khiêm"
+          "Nguyen Van Thieu",
+          "Nguyen Thanh Trung",
+          "Duong Van Minh",
+          "Tran Thien Khiem"
         ]
       },
       "correct": 1,
@@ -665,7 +665,7 @@
       },
       "explanation": {
         "vi": "Bạn đã chính xác! Nguyễn Thành Trung là phi công hoạt động bí mật cho cách mạng trong lực lượng không quân Việt Nam Cộng hòa.",
-        "en": "Pilot Nguyễn Thành Trung carried out the raid in an F-5E. The displayed UH-1 is a different aircraft."
+        "en": "Pilot Nguyen Thanh Trung carried out the raid in an F-5E. The displayed UH-1 is a different aircraft."
       }
     },
     {
@@ -745,7 +745,7 @@
           "Nguyễn Thành Trung bay về vùng giải phóng"
         ],
         "en": [
-          "Nguyễn Thành Trung approaches in an F-5E",
+          "Nguyen Thanh Trung approaches in an F-5E",
           "Bombs are released over the Palace",
           "Explosions damage the building",
           "The pilot flies to the liberated area"

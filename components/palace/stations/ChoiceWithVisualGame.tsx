@@ -18,8 +18,8 @@ export function ReceptionHallVisual({ assets, solved = false, wrongAttempts = 0 
       alt={solved ? "" : t("Sảnh chính với cầu thang thảm đỏ và cửa hai bên", "Main hall with red-carpeted stairs and doors on both sides")}/>
     {solved && assets.successImage && <>
       <SafeStationImage className="station-hall-answer" src={assets.successImage} sizes={sizes}
-        alt={t("Mũi tên chỉ lối vào Phòng Khánh Tiết sau cầu thang", "Arrow pointing to the Reception Hall behind the stairs")}/>
-      <figcaption>{t("Phòng Khánh Tiết", "Reception Hall")} ↑</figcaption>
+        alt={t("Lối vào Phòng Khánh Tiết sau cầu thang", "The way into the Reception Hall, behind the stairs")}/>
+      <figcaption>{t("Phòng Khánh Tiết", "Reception Hall")}</figcaption>
     </>}
     {!solved && wrongAttempts > 0 && <span key={wrongAttempts} className="station-stair-highlight" aria-hidden="true"/>}
   </figure>;

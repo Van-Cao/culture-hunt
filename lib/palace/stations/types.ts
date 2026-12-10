@@ -20,7 +20,8 @@ export type RulerGame = BaseGame & {
 export type RebusGame = BaseGame & {
   type: "rebus_word_input";
   assets: { clueImages: { src: string; alt: string }[]; revealImage: string };
-  config: { wordLengths: number[]; ignoreDiacritics: boolean; caseInsensitive: boolean };
+  /** wordLengthsEn: letter boxes for the English answer, when the rebus only works in Vietnamese. */
+  config: { wordLengths: number[]; wordLengthsEn?: number[]; ignoreDiacritics: boolean; caseInsensitive: boolean };
 };
 export type HotspotGame = BaseGame & {
   type: "image_hotspot";
@@ -50,7 +51,7 @@ export type StationConfig = {
   entryFlow: { reuseFromStation: string; keepCameraAndSamplePhotoModal: boolean;
     disableOnboardingSpotlightIfAlreadySeen: boolean; hubLayout: "2x2_puzzle_cover"; coverImagePlaceholder: string };
   minigames: MinigameConfig[];
-  completion: { panoramaImage: string; audioSrc?: string; storyTitle: string; storyParagraphs: string[];
+  completion: { panoramaImage: string;
     actions: { listenStoryLabel?: string; readStoryLabel?: string; continueLabel: string } };
 };
 export type StationGameProps<T extends MinigameConfig> = {

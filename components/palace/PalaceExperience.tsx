@@ -25,6 +25,7 @@ import {
   type CheckpointId,
 } from "@/lib/palace/checkpoints";
 import type { JourneyRun } from "@/lib/palace/types";
+import { formatDate as formatDateText } from "@/lib/dates";
 import { useAccount } from "@/components/UI/AccountProvider";
 import { useLanguage } from "@/components/UI/LanguageProvider";
 import JourneyHeader from "@/components/UI/JourneyHeader";
@@ -56,6 +57,10 @@ type Stage =
   | "passport"
   | "restart"
   | null;
+function isAiMode(mode: string | undefined) {
+  return mode === "openai" || mode === "yolo";
+}
+
 function doneIds(run: JourneyRun | undefined) {
   return checkpointIds.filter((id) => run?.visits[id]?.completedAt);
 }
@@ -134,14 +139,7 @@ export default function PalaceExperience({
     const parts = message.split(" / ");
     return parts.length > 1 ? parts[locale === "vi" ? 0 : 1] : message;
   };
-  const formatDate = (date: string) =>
-    new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(new Date(date));
+  const formatDate = (date: string) => formatDateText(date, locale, true);
   function select(id: CheckpointId) {
     const position = checkpointIds.indexOf(id);
     if (
@@ -732,7 +730,7 @@ export default function PalaceExperience({
               onReview={selectedId === "facade" || isPuzzleStation(selectedId) ? () => setStage("quiz") : undefined}
               summary={selectedId === "bunker" && completed.length === 5 && mode !== "journal" ? {
                 tasks: checkpointIds.reduce((sum, id) => sum + (currentRun?.visits[id]?.quiz.length || 0), 0),
-                demo: checkpointIds.some(id => currentRun?.visits[id]?.mode !== "openai" || currentRun?.visits[id]?.attempts.some(attempt => attempt.correct && attempt.answer === "demo")),
+                demo: checkpointIds.some(id => !isAiMode(currentRun?.visits[id]?.mode) || currentRun?.visits[id]?.attempts.some(attempt => attempt.correct && attempt.answer === "demo")),
               } : undefined}
             />}
             {stage === "quiz" && selectedId === "facade" && currentRun && <PalaceFrontCheckpoint

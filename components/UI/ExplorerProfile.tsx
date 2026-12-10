@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, Award, BookOpen, ChevronRight, CloudCheck, Compass, Flag, Heart, History, Landmark, LoaderCircle, LogOut, MapPin, ShieldCheck, WifiOff, Zap } from "lucide-react";
+import { ArrowRight, Award, BookOpen, ChevronRight, CloudCheck, Compass, Flag, Heart, History, LoaderCircle, LogOut, MapPin, ShieldCheck, WifiOff, Zap } from "lucide-react";
 import type { PalaceGame } from "@/components/palace/usePalaceJourney";
 import { SourceDirectory } from "@/components/palace/SourceInfo";
 import { atlasBadges, atlasDestinations } from "@/lib/atlas/model";
+import { getCheckpoints } from "@/lib/palace/checkpoints";
+import { passportStamps } from "@/lib/passport/model";
+import Stamp, { StampInkFilter } from "@/components/passport/Stamp";
 import type { Place } from "./game-data";
 import { useAccount } from "./AccountProvider";
 import { useLanguage } from "./LanguageProvider";
@@ -36,6 +39,10 @@ export default function ExplorerProfile({ game, campusProgress, savedCount, book
   const failed = progressError || Boolean(game.error || accountError);
   const runs = game.state?.runs || [];
   const active = runs.find(run => run.id === game.state?.activeRunId);
+  const stamps = passportStamps(game.state);
+  const stampCount = stamps.filter(stamp => stamp.done).length;
+  const nextIndex = stamps.findIndex(stamp => !stamp.done);
+  const nextStop = nextIndex < 0 ? null : getCheckpoints(locale)[nextIndex];
   const badges = atlasBadges(atlasDestinations(locale, game.state, campusProgress), locale);
   const badgeCount = badges.filter(badge => badge.earned).length;
   async function logout() {
@@ -47,15 +54,33 @@ export default function ExplorerProfile({ game, campusProgress, savedCount, book
   }
   return <div className="explorer-profile">
     {game.error && <div className="progress-sync-error" role="alert"><p>{t("Chưa tải được nhật ký tại Dinh. Hãy kết nối lại để xem tiến độ.", "Could not load your Palace journal. Reconnect to see your progress.")}</p><button onClick={() => void game.reload()}>{t("Thử lại", "Retry")}</button></div>}
-    <div className="profile-page-title"><div><span className="profile-kicker">CULTURE HUNT / {t("CÁ NHÂN", "PROFILE")}</span><h1>{t("Hành trình mang tên bạn.", "A journey of your own.")}</h1><p>{t("Những nơi đã đến. Những điều còn nhớ.", "The places you discover. The stories you keep.")}</p></div><span className="profile-edition">EXPLORER<br />EDITION / 01</span></div>
+    <div className="profile-page-title"><div><span className="profile-kicker">CULTURE HUNT / {t("CÁ NHÂN", "PROFILE")}</span><h1>{t("Hành trình mang tên bạn.", "A journey of your own.")}</h1><p>{t("Những nơi đã đến. Những điều còn nhớ.", "The places you discover. The stories you keep.")}</p></div></div>
 
-    <section className="explorer-passport" aria-label={t("Thẻ nhà thám hiểm", "Explorer passport")}>
-      <div className="passport-identity">
-        <div className="passport-topline"><span><Compass aria-hidden="true" size={19} />EXPLORER PASSPORT</span><span className="passport-membership">{user ? t("THÀNH VIÊN", "MEMBER") : t("KHÁCH", "GUEST")}</span></div>
-        <div className="passport-person"><div className="passport-avatar" aria-hidden="true">{user ? user.name.trim().charAt(0).toLocaleUpperCase(locale) : <UserCompass />}</div><div><span className="passport-hello">{t("Xin chào nhà thám hiểm,", "Hello, explorer,")}</span><h2>{user?.name || t("Người bạn tò mò", "Curious traveler")}</h2><p className="passport-email">{user?.email || t("Một chuyến đi mới đang chờ bạn.", "A new adventure is waiting for you.")}</p></div></div>
-        <div className={`passport-sync ${failed ? "has-error" : ""}`} role="status">{failed ? <WifiOff aria-hidden="true" size={16} /> : user ? <CloudCheck aria-hidden="true" size={17} /> : <ShieldCheck aria-hidden="true" size={17} />}<span>{failed ? t("Chưa kết nối được tiến độ. Hãy thử lại.", "Progress connection unavailable. Please retry.") : !loaded ? t("Đang tải tiến độ…", "Loading progress…") : user ? t("Tiến độ được lưu vào tài khoản", "Progress saved to your account") : t("Đang lưu theo trình duyệt này", "Saved for this browser")}</span></div>
+    <section className="explorer-ticket" aria-label={t("Vé khám phá", "Explorer ticket")}>
+      <StampInkFilter />
+      <div className="ticket-main">
+        <div className="ticket-topline"><span><Compass aria-hidden="true" size={17} />{t("VÉ KHÁM PHÁ", "EXPLORER TICKET")} · CULTURE HUNT</span><span className="ticket-membership">{user ? t("THÀNH VIÊN", "MEMBER") : t("KHÁCH", "GUEST")}</span></div>
+        <div className="ticket-person">
+          <div className="ticket-avatar" aria-hidden="true">{user ? user.name.trim().charAt(0).toLocaleUpperCase(locale) : <UserCompass />}</div>
+          <div><span className="ticket-label">{t("Người khám phá", "Explorer")}</span><h2>{user?.name || t("Khách", "Guest")}</h2><p className="ticket-email">{user?.email || t("Đăng nhập để ghi tên bạn lên vé.", "Sign in to put your name on this ticket.")}</p></div>
+        </div>
+        <dl className="ticket-fields">
+          <div><dt>{t("Điểm đến", "Destination")}</dt><dd>{t("Dinh Độc Lập", "Independence Palace")}</dd></div>
+          <div><dt>{t("Con dấu", "Stamps")}</dt><dd>{loaded ? `${stampCount}/${stamps.length}` : "—"}</dd></div>
+          <div><dt>{t("Điểm kinh nghiệm", "Experience")}</dt><dd>{loaded ? `${xp} XP` : "—"}</dd></div>
+          <div><dt>{t("Trạm kế tiếp", "Next stop")}</dt><dd>{!loaded ? "—" : nextStop ? nextStop.name : t("Đã đi hết", "All done")}</dd></div>
+        </dl>
+        <div className={`ticket-sync ${failed ? "has-error" : ""}`} role="status">{failed ? <WifiOff aria-hidden="true" size={16} /> : user ? <CloudCheck aria-hidden="true" size={17} /> : <ShieldCheck aria-hidden="true" size={17} />}<span>{failed ? t("Chưa kết nối được tiến độ. Hãy thử lại.", "Progress connection unavailable. Please retry.") : !loaded ? t("Đang tải tiến độ…", "Loading progress…") : user ? t("Tiến độ được lưu vào tài khoản", "Progress saved to your account") : t("Đang lưu theo trình duyệt này", "Saved for this browser")}</span></div>
       </div>
-      <div className="passport-next"><span className="profile-kicker">{t("CÂU CHUYỆN TIẾP THEO", "YOUR NEXT STORY")}</span><div className="passport-mini-mark"><Landmark aria-hidden="true" size={40} strokeWidth={1} /></div><h3>{active ? t("Viết tiếp hành trình ở Dinh.", "Continue your Palace story.") : t("Thêm một nơi. Thêm một góc nhìn.", "Another place. A new perspective.")}</h3><button onClick={() => onExplore("palace")}>{active ? t("Tiếp tục khám phá", "Continue exploring") : t("Bắt đầu khám phá", "Start exploring")}<ArrowRight aria-hidden="true" size={17} /></button></div>
+      <div className="ticket-stub">
+        <span className="profile-kicker">{t("CÂU CHUYỆN TIẾP THEO", "YOUR NEXT STORY")}</span>
+        <h3>{stampCount === stamps.length ? t("Bạn đã đủ 5 con dấu ở Dinh.", "You have all 5 Palace stamps.") : active ? t("Viết tiếp hành trình ở Dinh.", "Continue your Palace story.") : t("Bắt đầu hành trình ở Dinh.", "Begin your Palace journey.")}</h3>
+        <div className="ticket-stamps" role="img" aria-label={t(`${stampCount} trên ${stamps.length} con dấu`, `${stampCount} of ${stamps.length} stamps`)}>
+          {stamps.map(stamp => <span key={stamp.id} className={stamp.done ? "is-done" : undefined}><Stamp id={stamp.id} locale={locale} empty={!stamp.done} label="" /></span>)}
+        </div>
+        <button onClick={() => onExplore("palace")}>{active ? t("Tiếp tục khám phá", "Continue exploring") : t("Bắt đầu khám phá", "Start exploring")}<ArrowRight aria-hidden="true" size={17} /></button>
+        <span className="ticket-barcode" aria-hidden="true" />
+      </div>
     </section>
 
     {!user && <div className="profile-guest-note"><div><ShieldCheck aria-hidden="true" size={23} /><div><strong>{t("Giữ dấu ấn, kể cả khi đổi thiết bị.", "Take your discoveries to another device.")}</strong><p>{t("Tạo tài khoản để mang theo tiến độ khách và các câu chuyện đã lưu.", "Create an account to keep your guest progress and saved stories together.")}</p></div></div><button onClick={onAccount}>{t("Đăng nhập / Đăng ký", "Sign in / Join")}<ArrowRight aria-hidden="true" size={16} /></button></div>}

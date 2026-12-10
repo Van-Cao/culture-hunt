@@ -43,7 +43,7 @@ export default function CampusExperience({
   });
 
   return (
-    <section className="palace-experience campus-experience" aria-label={t("Hành trình ĐH Khoa học Tự nhiên", "University of Science journey")}>
+    <section className="palace-experience campus-experience" aria-label={t("Hành trình Đại học Khoa học Tự nhiên", "University of Science journey")}>
       <JourneyHeader
         chapter="CHAPTER 02 / THE UNIVERSITY OF SCIENCE"
         edition="02"

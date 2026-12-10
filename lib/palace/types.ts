@@ -2,7 +2,8 @@ import type { CheckpointId } from "./checkpoints";
 import type { PalaceQuestion } from "./questions";
 import type { QuestionAnswer } from "./question-types";
 
-export type RecognitionMode = "sample" | "reference" | "openai";
+/** "openai" remains for visits recorded before the YOLO model replaced it. */
+export type RecognitionMode = "sample" | "reference" | "openai" | "yolo";
 export type Attempt = { at: string; answer: QuestionAnswer; correct: boolean; questionId: string };
 export type Visit = {
   checkpointId: CheckpointId;
@@ -31,6 +32,7 @@ export type RecognitionReasonCode =
   | "no_match"
   | "other_checkpoint"
   | "ambiguous"
+  | "poor_photo"
   | "ai_unavailable"
   | "too_large"
   | "bad_format"

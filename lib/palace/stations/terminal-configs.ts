@@ -179,11 +179,6 @@ export const terminalStations = {
     ],
     "completion": {
       "panoramaImage": "/images/stations/san-thuong/card-3-1966-rooftop-panorama.webp",
-      "storyTitle": "Hồ sơ Sân thượng Dinh Độc Lập",
-      "storyParagraphs": [
-        "Bạn đã khôi phục thành công hồ sơ cuộc không kích ngày 8/4/1975. Điều đặc biệt là dấu tích của sự kiện này vẫn được lưu giữ ngay trên sân thượng Dinh Độc Lập. Một mảnh bom còn mang chữ ký của chính phi công Nguyễn Thành Trung – người từng thực hiện cuộc không kích ấy.",
-        "Không chỉ có mảnh bom, trên sân thượng Dinh Độc Lập còn lưu giữ hình ảnh chiếc trực thăng UH-1 – một dấu tích gợi nhắc về sự hiện diện của quân đội Mỹ và chính quyền Việt Nam Cộng hòa trong những ngày cuối cùng trước khi Dinh được giải phóng."
-      ],
       "actions": {
         "readStoryLabel": "Đọc câu chuyện",
         "continueLabel": "Tiếp tục"
@@ -204,7 +199,7 @@ export const terminalStations = {
       "keepCameraAndSamplePhotoModal": true,
       "disableOnboardingSpotlightIfAlreadySeen": true,
       "hubLayout": "2x2_puzzle_cover",
-      "coverImagePlaceholder": "/images/stations/tang-ham/panorama.webp"
+      "coverImagePlaceholder": "/images/stations/tang-ham/war-room.webp"
     },
     "minigames": [
       {
@@ -412,12 +407,7 @@ export const terminalStations = {
       }
     ],
     "completion": {
-      "panoramaImage": "/images/stations/tang-ham/panorama.webp",
-      "storyTitle": "Câu chuyện Tầng hầm Dinh Độc Lập",
-      "storyParagraphs": [
-        "Bạn đã khám phá thành công tầng hầm Dinh Độc Lập – nơi từng là trung tâm chỉ huy và liên lạc của chính quyền Việt Nam Cộng hòa. Những căn phòng kiên cố, tấm bản đồ tác chiến và thiết bị truyền tin vẫn lưu giữ dấu tích của những giờ phút căng thẳng trong thời chiến.",
-        "Dù hôm nay tầng hầm đã im tiếng, nơi đây vẫn như một nhân chứng thầm lặng, kể lại câu chuyện về những ngày cuối cùng trước bước ngoặt lịch sử 30/4/1975."
-      ],
+      "panoramaImage": "/images/stations/tang-ham/war-room.webp",
       "actions": {
         "readStoryLabel": "Đọc câu chuyện",
         "continueLabel": "Tiếp tục"

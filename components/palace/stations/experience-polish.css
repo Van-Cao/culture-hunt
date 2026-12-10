@@ -381,19 +381,30 @@
 .culture-app .station-checkpoint.station-cabinet .station-clock-events { gap: 8px; }
 .culture-app .station-cabinet .station-hour-ticks { margin-top: 4px; }
 
+/* A hollow ring keeps each microphone visible; the number sits off to the side. */
 .culture-app .station-checkpoint .microphone-marks span {
   position: absolute;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
   border: 2px solid #f2d38a;
   border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1px #17352799;
+  animation: microphone-pop 260ms var(--mic-delay) both, microphone-ring 500ms var(--mic-delay) both, microphone-blink 700ms calc(var(--mic-delay) + 300ms) 3 ease-in-out;
+}
+.culture-app .station-checkpoint .microphone-marks b {
+  position: absolute;
+  top: -10px;
+  right: -11px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
   background: #173527;
   color: #f6e7b8;
-  font: 600 13px/1 var(--font-vietnamese-body), sans-serif;
-  animation: microphone-pop 260ms var(--mic-delay) both, microphone-ring 500ms var(--mic-delay) both;
+  font: 600 10px/15px var(--font-vietnamese-body), sans-serif;
+  text-align: center;
 }
 .microphone-count {
   position: absolute;
@@ -409,6 +420,9 @@
   from { opacity: 0; transform: scale(.4); }
   70% { opacity: 1; transform: scale(1.15); }
   to { opacity: 1; transform: scale(1); }
+}
+@keyframes microphone-blink {
+  50% { border-color: #f2d38a33; box-shadow: none; }
 }
 @keyframes microphone-ring {
   from { box-shadow: 0 0 0 0 #f2c94c99; }

@@ -217,6 +217,16 @@
     "height": 506,
     "sha256": "783c85eb7abe9c24f77dac7381004027b83353b6920138233245a39cfef2efba"
   },
+  "/images/stations/tang-ham/war-room.webp": {
+    "source": "https://commons.wikimedia.org/wiki/File:War_room,_Reunification_palace_(5679058723).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/25/War_room%2C_Reunification_palace_%285679058723%29.jpg",
+    "credit": "Andrea Schaffer · CC BY 2.0 · 2011",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 2000,
+    "height": 1333,
+    "sha256": "57dfe38fa28c99d3a4a4c3ec9dc17e766372a8fce6894f88516932dccfccac12",
+    "note": "Phòng tác chiến dưới tầng hầm, resized to 2000 px and converted to WebP"
+  },
   "/images/stations/tang-ham/panorama.webp": {
     "src": "/images/palace/learning/bunker.webp",
     "width": 2000,

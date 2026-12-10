@@ -2,7 +2,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useReducedMotion, motion } from "framer-motion";
-import { BookOpen, Crosshair, X } from "lucide-react";
+import { ArrowBigDown, BookOpen, X } from "lucide-react";
 import type { RulerGame, StationGameProps } from "@/lib/palace/stations/types";
 import type { SlidingGame, TimingGame, OrderedGame, AircraftGame, BlueprintGame, PhotoGame } from "@/lib/palace/stations/terminal-types";
 import { aircraftStart, slide, slidingStart, slidingGoal, slidingDemoMoves } from "@/lib/palace/stations/puzzles";
@@ -59,7 +59,7 @@ export function SlidingPuzzleGame({ config, solved, busy, onComplete }: StationG
 
   return <div className="terminal-play-space">
     <div className="pf-craft-layout is-play terminal-play-layout terminal-portrait">
-      <div className="terminal-sliding palace-image-frame" aria-label={t("Bảng ghép chân dung phi công Nguyễn Thành Trung", "Sliding portrait puzzle of pilot Nguyễn Thành Trung")}>
+      <div className="terminal-sliding palace-image-frame" aria-label={t("Bảng ghép chân dung phi công Nguyễn Thành Trung", "Sliding portrait puzzle of pilot Nguyen Thanh Trung")}>
         {(solved ? slidingGoal : board).map((tile, index) => tile ?
           <motion.button layout={!reduced} transition={{ duration: .18 }} key={tile} className="terminal-slide-tile"
             disabled={disabled || !slide(board, index)} aria-label={`${t("Trượt ô", "Slide tile")} ${tile}`} onClick={() => void move(index)}>
@@ -181,19 +181,24 @@ export function TimingPointerStopGame({ config, solved, busy, onComplete }: Stat
   });
 
   const stopped = status === "stamping" || status === "stopped";
-  const action = status === "running" || status === "stamping" ? t("Bắn", "Shoot") :
+  const action = status === "running" || status === "stamping" ? t("Thả bom", "Drop") :
     stopped ? t("Thử lại", "Retry") : t("Bắt đầu", "Start");
   return <div className="terminal-play-space" ref={game}>
     <div className="pf-craft-layout is-play terminal-play-layout terminal-timing-layout">
       <div className={`terminal-console ${stopped ? "is-stopped" : ""}`} role="group" aria-label={t("Bảng mục tiêu", "Target board")}
         onPointerDown={event => { if (event.isPrimary && event.button === 0) lock(); }}>
-        <div className="terminal-gallery-sign">{t("Quầy bắn vịt", "Duck gallery")}</div>
+        <div className="terminal-gallery-sign">{t("Quầy thả bom", "Bomb drop")}</div>
         <div className="terminal-timing">
           <div className="terminal-number-rail" ref={rail}>{values.map((n, i) =>
             <span key={n} data-cell={i} className={status !== "ready" && i === activeCell ? "is-current" : undefined}>
-              <i className="terminal-duck" aria-hidden="true"/><b>{n}</b>
+              <svg className="terminal-bomb" viewBox="0 0 40 60" aria-hidden="true">
+                <path className="terminal-bomb-fins" d="M12 3h16l-3 11H15z M19 12h2v5h-2z"/>
+                <ellipse className="terminal-bomb-body" cx="20" cy="36" rx="12.5" ry="20"/>
+                <rect className="terminal-bomb-band" x="8" y="23" width="24" height="3" rx="1"/>
+                <text x="20" y="44" textAnchor="middle">{n}</text>
+              </svg>
             </span>)}</div>
-          <i aria-hidden="true" className="terminal-pointer" ref={pointer} style={{ left: `${50 / values.length}%` }}><Crosshair/></i>
+          <i aria-hidden="true" className="terminal-pointer" ref={pointer} style={{ left: `${50 / values.length}%` }}><ArrowBigDown/></i>
         </div>
       </div>
       <div className="terminal-timing-controls">
@@ -207,7 +212,7 @@ export function TimingPointerStopGame({ config, solved, busy, onComplete }: Stat
             if (event.detail && stopPress.current) return;
             if (status !== "running" && status !== "stamping") start();
           }}>{action}</button>
-        <p className="terminal-play-hint">{t("Chạm quầy hoặc nhấn Space để bắn.", "Tap the gallery or press Space to shoot.")}</p>
+        <p className="terminal-play-hint">{t("Chạm vào quầy hoặc nhấn Space để thả bom.", "Tap the board or press Space to drop.")}</p>
         <p className="terminal-readout" aria-live="polite">{stopped ? `${t("Đã dừng ở", "Stopped at")} ${picked}` :
           status === "running" ? t("Đang chạy…", "Running…") : t("Sẵn sàng", "Ready")}</p>
       </div>

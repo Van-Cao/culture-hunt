@@ -1,0 +1,16 @@
+{
+  "version": 5,
+  "model": "palace-v5-s320",
+  "weights": "models/palace-v5.onnx",
+  "model_sha256": "0c30c39ede6efd451b5b2cbc28d69dfdc1ec1ffa8fa6309645d05ed224bd3aa4",
+  "source_weights_sha256": "89bea7774003475f349f58cfb9070232bc175a83c1b05260019aca93313ce396",
+  "classes": ["bunker", "cabinet", "facade", "other", "reception", "rooftop"],
+  "image_size": 320,
+  "preprocessing": "EXIF-rotate; RGB; resize entire image to 320x320 (bilinear); float [0,1]; NCHW",
+  "min_probability": 0.85,
+  "min_margin": 0.5,
+  "enabled_checkpoints": ["bunker", "cabinet", "facade", "reception", "rooftop"],
+  "dataset_fingerprint": "f7ffdefe004b",
+  "intended_use": "Palace v5 recognition with conservative abstention. Confidence is not a calibrated probability.",
+  "notes": "ONNX export of palace-v5.pt (Ultralytics 8.4.215, opset 17). PyTorch and ONNX probabilities matched exactly on 8 sample photos."
+}

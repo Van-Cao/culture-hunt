@@ -21,9 +21,12 @@ import "./landing-hero.css";
 
 function StartAction({
   onStart,
+  onProfile,
   signIn = false,
 }: {
   onStart: () => void;
+  /** Signed-in explorers go straight to their profile from the header button. */
+  onProfile?: () => void;
   signIn?: boolean;
 }) {
   const { locale, t } = useLanguage();
@@ -35,7 +38,8 @@ function StartAction({
       className="intro-entry"
       onSubmit={(event) => {
         event.preventDefault();
-        onStart();
+        if (signIn && session?.user && onProfile) onProfile();
+        else onStart();
       }}
     >
       <input type="hidden" name="start" value="1" />
@@ -56,8 +60,10 @@ function StartAction({
 
 export default function LandingPage({
   onStart,
+  onProfile,
 }: {
   onStart: (destination?: "palace" | "hcmus") => void;
+  onProfile: () => void;
 }) {
   const { locale, t } = useLanguage();
   const places = getPlaces(locale);
@@ -167,7 +173,7 @@ export default function LandingPage({
         </nav>
         <div className="intro-header-actions">
           <LanguageSwitch />
-          <StartAction onStart={onStart} signIn />
+          <StartAction onStart={onStart} onProfile={onProfile} signIn />
         </div>
       </header>
 

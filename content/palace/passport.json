@@ -1,0 +1,130 @@
+{
+  "version": "palace-passport-v1",
+  "note": "Extra 'Learn more' content for the Palace passport. Facts outside the station configs and narration still need a final check against dinhdoclap.gov.vn before release.",
+  "stations": {
+    "facade": {
+      "thumbs": [
+        "/images/palace/learning/facade.webp",
+        "/images/palace-exterior.webp",
+        "/images/palace/learning/norodom.webp",
+        "/images/palace/learning/gate-1975.webp"
+      ],
+      "review": {
+        "vi": [
+          { "label": "01. Mật tự", "question": "Những chữ Hán nào ẩn trong đường nét mặt tiền?", "answer": "Khẩu, Trung, Tam, Vương, Chủ, Hưng", "note": "Sáu chữ được gợi qua ban công, mái hiên và hàng cột. Chữ Cát (吉) nằm ở mặt bằng tổng thể, không phải ở mặt tiền." },
+          { "label": "02. Rèm hoa đá", "question": "Một cấu kiện rèm đốt trúc nặng khoảng bao nhiêu?", "answer": "Khoảng 400 kg", "note": "Thanh thoát như trúc nhưng được đúc bằng bê tông. Mỗi cấu kiện cao khoảng 2,30 m và rộng 0,85 m." },
+          { "label": "03. Dòng thời gian", "question": "Sắp xếp các mốc của tòa Dinh.", "answer": "1868 → 1962 → 1966 → 1975", "note": "Cùng một địa điểm, hai công trình và hơn một thế kỷ biến đổi." },
+          { "label": "04. Bản tin", "question": "Xe tăng nào húc đổ cổng chính ngày 30/4/1975?", "answer": "Xe tăng 390", "note": "Xe tăng 390 húc đổ cổng chính. Xe 843 đã tiến đến cổng phụ trước đó." }
+        ],
+        "en": [
+          { "label": "01. Hidden characters", "question": "Which characters hide in the lines of the façade?", "answer": "Khau, Trung, Tam, Vuong, Chu, Hung", "note": "The six characters are suggested by the balconies, eaves and columns. Cat (吉), good fortune, belongs to the overall plan, not the façade." },
+          { "label": "02. Stone screens", "question": "About how much does one bamboo-style screen element weigh?", "answer": "About 400 kg", "note": "Delicate as bamboo, yet cast in concrete. Each element is about 2.30 m tall and 0.85 m wide." },
+          { "label": "03. Timeline", "question": "Put the Palace's milestones in order.", "answer": "1868 → 1962 → 1966 → 1975", "note": "One site, two buildings and over a century of change." },
+          { "label": "04. The bulletin", "question": "Which tank broke through the main gate on 30 April 1975?", "answer": "Tank 390", "note": "Tank 390 broke through the main gate. Tank 843 had reached the side gate earlier." }
+        ]
+      },
+      "more": {
+        "vi": {
+          "stats": [["1868", "Đặt viên đá đầu tiên của Dinh Norodom"], ["400 kg", "Một cấu kiện rèm hoa đá"], ["1966", "Năm khánh thành Dinh Độc Lập"]],
+          "timeline": [["23/2/1868", "Đặt viên đá đầu tiên xây Dinh Norodom.", false], ["27/2/1962", "Dinh Norodom bị ném bom, cánh trái sụp đổ.", true], ["1/7/1962", "Khởi công công trình mới theo thiết kế của kiến trúc sư Ngô Viết Thụ.", false], ["31/10/1966", "Khánh thành Dinh Độc Lập.", true], ["30/4/1975", "Xe tăng 390 húc đổ cổng chính.", false]],
+          "facts": [["Người vẽ nên tòa Dinh", "Ngô Viết Thụ là kiến trúc sư Việt Nam đầu tiên đoạt Giải Khôi nguyên La Mã (Grand Prix de Rome), năm 1955."], ["Một chữ không nằm trên mặt tiền", "Nhìn từ trên cao, mặt bằng tổng thể của Dinh gợi chữ Cát 吉, nghĩa là điều tốt lành."]],
+          "look": ["Đứng giữa trục cổng chính, lùi xa để thấy cả mặt tiền thành chữ Hưng.", "Đến gần một ô rèm hoa đá và hình dung 400 kg bê tông.", "Tìm cổng chính, nơi xe tăng 390 đi vào."]
+        },
+        "en": {
+          "stats": [["1868", "Foundation stone of Norodom Palace"], ["400 kg", "One stone screen element"], ["1966", "Independence Palace opens"]],
+          "timeline": [["23 Feb 1868", "The foundation stone of Norodom Palace is laid.", false], ["27 Feb 1962", "Norodom Palace is bombed and its left wing collapses.", true], ["1 Jul 1962", "Work begins on a new building designed by architect Ngo Viet Thu.", false], ["31 Oct 1966", "Independence Palace is inaugurated.", true], ["30 Apr 1975", "Tank 390 breaks through the main gate.", false]],
+          "facts": [["The architect", "Ngo Viet Thu was the first Vietnamese architect to win the Grand Prix de Rome, in 1955."], ["A character you can't see from the front", "Seen from above, the Palace's overall plan evokes Cat 吉, meaning good fortune."]],
+          "look": ["Stand on the axis of the main gate and step back until the façade reads as Hung.", "Walk up to a stone screen and imagine 400 kg of concrete.", "Find the main gate where tank 390 came through."]
+        }
+      }
+    },
+    "reception": {
+      "thumbs": [
+        "/images/stations/phong-khanh-tiet/m1-sanh-chinh-answer.png",
+        "/images/stations/phong-khanh-tiet/panorama.jpg",
+        "/images/stations/phong-khanh-tiet/m3-den-chum-pha-le.jpg",
+        "/images/stations/phong-khanh-tiet/m4-van-lang-zoom.jpg"
+      ],
+      "more": {
+        "vi": {
+          "stats": [["5,6 m", "Chiều dài bức Việt Nam Quốc Tổ"], ["8 tấm", "Ghép thành một bức tranh"], ["~500", "Khách trong những buổi lễ lớn"]],
+          "timeline": [],
+          "facts": [["Một bố cục dẫn ánh nhìn", "Ghế, thảm và đèn đều xếp đối xứng qua một trục, để ánh mắt người bước vào dừng ở bức tranh cuối phòng."], ["Hai chữ viết, một con dấu", "Họa sĩ Trọng Nội ký bằng cả chữ Hán và chữ Việt, ở giữa là triện đỏ. Ông tặng bức tranh, không nhận thù lao."]],
+          "look": ["Đứng ở cửa phòng, nhìn theo trục giữa đến bức tranh.", "Tìm hai chữ “Văn Lang” trên cuộn giấy của vua Hùng.", "Tìm triện đỏ ở góc trái bức tranh."]
+        },
+        "en": {
+          "stats": [["5.6 m", "Length of ‘Vietnam’s Founding Ancestor’"], ["8 panels", "Joined into one painting"], ["~500", "Guests at large ceremonies"]],
+          "timeline": [],
+          "facts": [["A layout that guides the eye", "Chairs, carpet and chandeliers are arranged symmetrically along one axis, so your eyes come to rest on the painting."], ["Two scripts and a seal", "Artist Trong Noi signed in both Chinese characters and Vietnamese, with a red seal between them. He gave the painting without payment."]],
+          "look": ["Stand at the doorway and follow the central axis to the painting.", "Find the words ‘Van Lang’ on King Hung's scroll.", "Find the red seal in the painting's left corner."]
+        }
+      }
+    },
+    "cabinet": {
+      "thumbs": [
+        "/images/stations/phong-noi-cac/m1-ban-hop-10-micro-marked.jpg",
+        "/images/stations/phong-noi-cac/m2-bo-cuc-phong.jpg",
+        "/images/stations/phong-noi-cac/m3-ban-bau-duc.jpg",
+        "/images/palace/learning/cabinet-archive.webp"
+      ],
+      "more": {
+        "vi": {
+          "stats": [["36", "Ghế quanh bàn bầu dục"], ["10", "Micro cố định"], ["10:00", "Giờ hẹn không bao giờ đến"]],
+          "timeline": [["21/4/1975", "Nguyễn Văn Thiệu từ chức, trao quyền cho Trần Văn Hương.", false], ["28/4/1975", "Trần Văn Hương bàn giao chức vụ cho Dương Văn Minh.", false], ["30/4 · 9:30", "Lời kêu gọi buông súng được phát đi.", true], ["30/4 · 10:00", "Giờ Nội các mới dự kiến trình diện.", false]],
+          "facts": [["Hai lời phát thanh khác nhau", "Lời kêu gọi buông súng buổi sáng khác với tuyên bố đầu hàng được phát sau đó. Hai sự kiện này rất dễ bị nhầm với nhau."]],
+          "look": ["Tìm vị trí ghế chủ tọa ở giữa cạnh dài của bàn.", "Đếm lại micro trên bàn.", "Đứng ở cửa và hình dung căn phòng lúc 10 giờ sáng 30/4/1975."]
+        },
+        "en": {
+          "stats": [["36", "Chairs around the oval table"], ["10", "Fixed microphones"], ["10:00", "A meeting that never happened"]],
+          "timeline": [["21 Apr 1975", "Nguyen Van Thieu resigns and hands power to Tran Van Huong.", false], ["28 Apr 1975", "Tran Van Huong hands office to Duong Van Minh.", false], ["30 Apr · 9:30", "The call to lay down arms is broadcast.", true], ["30 Apr · 10:00", "The new cabinet's planned presentation.", false]],
+          "facts": [["Two different broadcasts", "The morning call to lay down arms is not the same as the surrender statement broadcast later. The two are easily confused."]],
+          "look": ["Find the chair's seat at the middle of the table's long side.", "Count the microphones on the table again.", "Stand at the door and picture the room at 10 a.m. on 30 April 1975."]
+        }
+      }
+    },
+    "rooftop": {
+      "thumbs": [
+        "/images/stations/san-thuong/m1-nguyen-thanh-trung.jpg",
+        "/images/stations/san-thuong/card-4-1975-bomb-mark.webp",
+        "/images/stations/san-thuong/card-1-1959-uh1.webp",
+        "/images/stations/san-thuong/card-6-present-uh1.webp"
+      ],
+      "more": {
+        "vi": {
+          "stats": [["4", "Quả bom được ném xuống Dinh"], ["2", "Vòng tròn đỏ đánh dấu vị trí bom rơi"], ["1959", "Năm UH-1 ra đời"]],
+          "timeline": [["1959", "Trực thăng UH-1 ra đời.", false], ["8/4/1975", "Cuộc không kích bằng F-5E.", true], ["Sau đó", "Phi công bay về vùng giải phóng.", false]],
+          "facts": [["Một mảnh bom có chữ ký", "Một mảnh bom được lưu giữ tại Dinh, mang chữ ký của chính người phi công."]],
+          "look": ["Tìm hai vòng tròn đỏ trên mặt sàn.", "Nhìn kỹ cánh quạt và càng đáp của UH-1.", "Tìm mảnh bom có chữ ký."]
+        },
+        "en": {
+          "stats": [["4", "Bombs dropped on the Palace"], ["2", "Red circles marking where bombs fell"], ["1959", "The UH-1 enters service"]],
+          "timeline": [["1959", "The UH-1 helicopter enters service.", false], ["8 Apr 1975", "The F-5E air strike.", true], ["Afterwards", "The pilot flies to a liberated area.", false]],
+          "facts": [["A signed bomb fragment", "A bomb fragment kept at the Palace bears the pilot's own signature."]],
+          "look": ["Find the two red circles on the floor.", "Look closely at the UH-1's rotor and skids.", "Find the signed bomb fragment."]
+        }
+      }
+    },
+    "bunker": {
+      "thumbs": [
+        "/images/palace/learning/bunker.webp",
+        "/images/stations/tang-ham/panorama.webp",
+        "/images/palace/learning/screens.webp",
+        "/images/stations/tang-ham/m4-may-vo-tuyen-demo.jpg"
+      ],
+      "more": {
+        "vi": {
+          "stats": [["72,5 m", "Tổng chiều dài hệ thống hầm"], ["5 mm", "Lớp thép bọc tường"], ["2 tấn", "Sức chịu bom của khu sâu nhất"]],
+          "timeline": [],
+          "facts": [["Hai khu, hai nhiệm vụ", "Hầm do kỹ sư Phan Văn Điển thiết kế, gồm hai khu: một khu bảo vệ con người, một khu duy trì việc điều hành và liên lạc."]],
+          "look": ["Tìm tấm bản đồ tác chiến trên tường.", "Tìm chiếc máy vô tuyến điện quân sự.", "Để ý lớp thép bọc tường ở các cửa."]
+        },
+        "en": {
+          "stats": [["72.5 m", "Total length of the bunker"], ["5 mm", "Steel lining the walls"], ["2 tonnes", "Bomb the deepest shelter withstands"]],
+          "timeline": [],
+          "facts": [["Two zones, two jobs", "Engineer Phan Van Dien designed the bunker in two zones: one to protect people, one to keep command and communications running."]],
+          "look": ["Find the operations map on the wall.", "Find the military radio transceiver.", "Notice the steel lining at the doorways."]
+        }
+      }
+    }
+  }
+}

@@ -104,13 +104,9 @@ test("radio reference accepts recompression but rejects unrelated checkpoint pho
   await assert.rejects(() => identifyRadioPhoto(Buffer.from("not an image")));
 });
 
-test("terminal configs preserve full supplied stories and disable narration without mounting audio fallback", () => {
-  for (const [id, file] of [["rooftop", "01_questions_san_thuong_truc_thang.json"], ["bunker", "02_questions_tang_ham_thong_tin.json"]] as const) {
-    const source = JSON.parse(readFileSync(join("docs/codex-stations-4-5", file), "utf8"));
-    assert.equal(stations[id].audioEnabled, false);
-    assert.deepEqual(stations[id].completion.storyParagraphs, source.completion.storyParagraphs);
+test("terminal configs publish four tasks without grading keys", () => {
+  for (const id of ["rooftop", "bunker"] as const) {
     assert.equal(stations[id].minigames.length, 4);
-    assert.equal(stations[id].completion.audioSrc, undefined);
     const publicData = JSON.stringify(stations[id]);
     for (const privateKey of ["correctCode", "correctValue", "correctOptionId", "correctAnswerLabel"]) assert.equal(publicData.includes(`"${privateKey}"`), false);
   }

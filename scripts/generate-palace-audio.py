@@ -5,6 +5,8 @@ Azure subscription or a paid/free-tier Azure API. Only authored public story
 text is sent. The web app plays saved MP3s and never calls this service.
 Use --google-missing to fill unavailable tracks via Google Translate's demo
 TTS (community gTTS client, not Google Cloud Chirp). Track provenance is saved.
+Gemini recordings are created manually in AI Studio and left untouched unless
+--force is supplied.
 """
 import asyncio
 import hashlib
@@ -13,30 +15,37 @@ import sys
 import re
 from pathlib import Path
 
-import edge_tts
-from mutagen.mp3 import MP3
-
 ROOT = Path(__file__).resolve().parents[1]
 LEARNING = "--learning" in sys.argv
+FORCE = "--force" in sys.argv
 DATA = json.loads((ROOT / ("content/palace/stories-v3.json" if LEARNING else "content/palace/stories.json")).read_text(encoding="utf-8"))
 DEST = ROOT / ("public/audio/palace-learning" if LEARNING else "public/audio/palace")
 
 
 async def main():
     DEST.mkdir(parents=True, exist_ok=True)
-    manifest = {"version": DATA["version"], "provider": "Demo narration; see each track for provider", "tracks": {}}
     manifest_path = DEST / "manifest.json"
     previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"tracks": {}}
+    manifest = {**previous, "version": DATA["version"]}
     failed = []
     for checkpoint, languages in DATA["stories"].items():
-        manifest["tracks"][checkpoint] = {}
+        tracks = manifest["tracks"].setdefault(checkpoint, {})
         for locale, story in languages.items():
             path = DEST / f"{checkpoint}-{locale}.mp3"
             voice = DATA["voices"][locale]
-            text = story["text"]
+            cached = tracks.get(locale, {})
+            if cached.get("provider", "").startswith("Google Gemini") and not FORCE:
+                print(f"Skip {path.name}: protected Gemini recording", flush=True)
+                continue
+            import edge_tts
+            from mutagen.mp3 import MP3
+
+            if voice == "Gemini TTS":
+                voice = {"vi": "vi-VN-HoaiMyNeural", "en": "en-US-JennyNeural"}[locale]
+            paragraphs = story.get("paragraphs")
+            text = "\n\n".join(paragraphs) if paragraphs else story["text"]
             digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
-            cached = previous["tracks"].get(checkpoint, {}).get(locale, {})
-            reuse = path.exists() and path.stat().st_size > 10000 and (cached.get("textSha256") == digest or "--resume-existing" in sys.argv)
+            reuse = not FORCE and path.exists() and path.stat().st_size > 10000 and (cached.get("textSha256") == digest or "--resume-existing" in sys.argv)
             provider = cached.get("provider", "Microsoft Edge online TTS (demo)") if reuse else "Microsoft Edge online TTS (demo)"
             if reuse:
                 voice = cached.get("voice", voice)
@@ -86,12 +95,19 @@ async def main():
             duration = round(MP3(path).info.length, 2)
             if duration < 10 or path.stat().st_size < 10000:
                 raise RuntimeError(f"Invalid narration: {path.name}")
-            manifest["tracks"][checkpoint][locale] = {
+            track = {
                 "src": f"/audio/{DEST.name}/{path.name}", "voice": voice,
                 "provider": provider,
                 "duration": duration, "bytes": path.stat().st_size,
                 "textSha256": digest,
             }
+            if paragraphs:
+                offset = 0
+                track["paragraphStarts"] = []
+                for paragraph in paragraphs:
+                    track["paragraphStarts"].append(round(offset / len(text) * duration, 1))
+                    offset += len(paragraph) + 2
+            tracks[locale] = track
             print(f"{path.name}: {duration}s", flush=True)
             manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             temporary = path.with_suffix(".pending.mp3")

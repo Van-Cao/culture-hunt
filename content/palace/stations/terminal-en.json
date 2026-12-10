@@ -9,7 +9,7 @@
   "Trung úy phi công Nguyễn Thành Trung": "Pilot Lieutenant Nguyen Thanh Trung",
   "Người thực hiện cuộc không kích lịch sử vào Dinh Độc Lập sáng ngày 8/4/1975 bằng máy bay tiêm kích F-5E, để lại dấu tích ngay trên sân thượng.": "He carried out the historic air strike on Independence Palace on the morning of 8 April 1975 in an F-5E fighter, leaving traces on this very rooftop.",
   "Chưa đúng rồi. Hãy thử lại nhé!": "Not quite. Please try again!",
-  "Theo kế hoạch, phi công Nguyễn Thành Trung định ném bao nhiêu quả bom vào Dinh Độc Lập?": "According to his plan, how many bombs did pilot Nguyễn Thành Trung intend to drop on the Independence Palace?",
+  "Theo kế hoạch, phi công Nguyễn Thành Trung định ném bao nhiêu quả bom vào Dinh Độc Lập?": "According to his plan, how many bombs did pilot Nguyen Thanh Trung intend to drop on the Independence Palace?",
   "Dừng khi mũi tên chỉ đúng số ở giữa": "Stop the pointer on your chosen number",
   "Sai rồi! Hãy nhớ là con số này chỉ để vừa đủ để đánh thắng mà không tốn quá nhiều bom.": "Not quite. Think of the number planned for the Palace itself, rather than the total carried.",
   "Kế hoạch ném bom ngày 8/4/1975": "The bombing plan of 8 April 1975",
@@ -38,9 +38,6 @@
   "Hãy chọn lại nhé!": "Please choose again!",
   "Trực thăng UH-1 Huey": "The UH-1 Huey helicopter",
   "Chính xác! Chiếc máy bay trưng bày trên sân thượng Dinh Độc Lập là trực thăng UH-1 Huey (Iroquois) do Mỹ chế tạo.": "Correct! The aircraft displayed on the Palace rooftop is a US-built UH-1 Huey (Iroquois) helicopter.",
-  "Hồ sơ Sân thượng Dinh Độc Lập": "The Palace Rooftop Archive",
-  "Bạn đã khôi phục thành công hồ sơ cuộc không kích ngày 8/4/1975. Điều đặc biệt là dấu tích của sự kiện này vẫn được lưu giữ ngay trên sân thượng Dinh Độc Lập. Một mảnh bom còn mang chữ ký của chính phi công Nguyễn Thành Trung – người từng thực hiện cuộc không kích ấy.": "You have restored the record of the air strike on 8 April 1975. Traces of that event remain on the Palace rooftop. One bomb fragment even bears the signature of Nguyen Thanh Trung, the pilot who carried out the strike.",
-  "Không chỉ có mảnh bom, trên sân thượng Dinh Độc Lập còn lưu giữ hình ảnh chiếc trực thăng UH-1 – một dấu tích gợi nhắc về sự hiện diện của quân đội Mỹ và chính quyền Việt Nam Cộng hòa trong những ngày cuối cùng trước khi Dinh được giải phóng.": "Alongside the bomb fragment, the rooftop preserves a UH-1 helicopter, recalling the presence of the US military and the Republic of Vietnam government in the final days before the Palace's liberation.",
   "Đọc câu chuyện": "Read the story",
   "Thông Tin Dưới Hầm": "Information Underground",
   "Trung tâm chỉ huy & liên lạc kiên cố dưới lòng Dinh": "The fortified command and communications centre beneath the Palace",
@@ -69,8 +66,5 @@
   "Máy vô tuyến điện quân sự": "Military radio transceiver",
   "Dùng ảnh mẫu (Demo)": "Use sample photo (Demo)",
   "Chưa nhận diện được máy vô tuyến điện quân sự rồi. Bạn thử di chuyển lại gần khu vực trưng bày thiết bị liên lạc, lấy rõ toàn bộ cụm máy và chụp lại nhé!": "The military radio could not be identified. Move closer to the communications display, frame the equipment clearly and try another photo.",
-  "Xác thực thành công! Bạn đã tìm đúng chiếc máy vô tuyến điện quân sự – thiết bị từng đảm nhiệm việc truyền nhận thông tin liên lạc khẩn cấp dưới hầm.": "Verified! You found the military radio transceiver, which once handled emergency communications in the bunker.",
-  "Câu chuyện Tầng hầm Dinh Độc Lập": "The Story of the Palace Bunker",
-  "Bạn đã khám phá thành công tầng hầm Dinh Độc Lập – nơi từng là trung tâm chỉ huy và liên lạc của chính quyền Việt Nam Cộng hòa. Những căn phòng kiên cố, tấm bản đồ tác chiến và thiết bị truyền tin vẫn lưu giữ dấu tích của những giờ phút căng thẳng trong thời chiến.": "You have explored the Palace bunker, once the command and communications centre of the Republic of Vietnam government. Its fortified rooms, operations maps and communications equipment preserve traces of tense wartime hours.",
-  "Dù hôm nay tầng hầm đã im tiếng, nơi đây vẫn như một nhân chứng thầm lặng, kể lại câu chuyện về những ngày cuối cùng trước bước ngoặt lịch sử 30/4/1975.": "Though silent today, the bunker remains a quiet witness to the final days before the historic turning point of 30 April 1975."
+  "Xác thực thành công! Bạn đã tìm đúng chiếc máy vô tuyến điện quân sự – thiết bị từng đảm nhiệm việc truyền nhận thông tin liên lạc khẩn cấp dưới hầm.": "Verified! You found the military radio transceiver, which once handled emergency communications in the bunker."
 }

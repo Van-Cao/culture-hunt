@@ -45,7 +45,7 @@ import ExplorerProfile from "./ExplorerProfile";
 import CampusExperience from "./CampusExperience";
 import PalaceExperience from "@/components/palace/PalaceExperience";
 import { usePalaceJourney } from "@/components/palace/usePalaceJourney";
-import CollectionAtlas from "@/components/atlas/CollectionAtlas";
+import PalacePassport from "@/components/passport/PalacePassport";
 import { useExplorerProgress } from "./useExplorerProgress";
 import "./game.css";
 import "./refinements.css";
@@ -125,13 +125,13 @@ function Experience({
     window.addEventListener("popstate", readNavigation);
     return () => window.removeEventListener("popstate", readNavigation);
   }, []);
-  function enter(destination = entryDestination) {
+  function enter(destination = entryDestination, view?: "profile") {
     setEntryDialog(false);
     setEntered(true);
     window.history.pushState(
       null,
       "",
-      `/?play=1&lang=${locale}${destination ? `&place=${destination}&view=journeys` : ""}`,
+      `/?play=1&lang=${locale}${view ? `&view=${view}` : destination ? `&place=${destination}&view=journeys` : ""}`,
     );
     window.scrollTo(0, 0);
   }
@@ -151,6 +151,7 @@ function Experience({
         />
       ) : (
         <LandingPage
+          onProfile={() => enter(undefined, "profile")}
           onStart={(destination) => {
             setEntryDestination(destination);
             if (session?.user) enter(destination);
@@ -285,7 +286,7 @@ function HomeSpotlight({ enabled }: { enabled: boolean }) {
   useSpotlightStep(enabled ? {
     id: "choose-destination", target: '[data-spotlight="destination"]', number: 1,
     title: t("Chọn điểm đến đầu tiên", "Choose your first destination"),
-    description: t("Mỗi điểm đến có các trạm và câu chuyện riêng. Chọn Dinh Độc Lập hoặc ĐH Khoa học Tự nhiên để bắt đầu.", "Each destination has its own stops and stories. Choose the Palace or University of Science to begin."),
+    description: t("Mỗi điểm đến có các trạm và câu chuyện riêng. Chọn Dinh Độc Lập hoặc Đại học Khoa học Tự nhiên để bắt đầu.", "Each destination has its own stops and stories. Choose the Palace or University of Science to begin."),
     instruction: t("Chạm vào thẻ địa điểm đang sáng", "Choose a highlighted destination"),
   } : null);
   return null;
@@ -604,9 +605,9 @@ function GameContent({
               </button>
               <div>
                 <span className="eyebrow">
-                  {t("DẤU ẤN CỦA RIÊNG BẠN", "YOUR EXPLORER PASSPORT")}
+                  {t("DẤU ẤN CỦA BẠN", "YOUR DISCOVERIES")}
                 </span>
-                <h1>{t("Hộ chiếu khám phá", "Explorer passport")}</h1>
+                <h1>{t("Hộ chiếu Dinh Độc Lập", "Independence Palace passport")}</h1>
               </div>
               <button
                 className="icon-button sound-toggle"
@@ -695,13 +696,6 @@ function GameContent({
                     />
                   ))}
               </div>
-              <p className="swipe-hint">
-                {t(
-                  "Hai điểm xuất phát. Nhiều điều để tò mò.",
-                  "Two starting points. So much to be curious about.",
-                )}
-                <ArrowRight aria-hidden="true" size={13} />
-              </p>
             </section>
             <button
               className="adventure-banner"
@@ -828,16 +822,12 @@ function GameContent({
         )}
 
         {view === "collection" && (
-          <CollectionAtlas
+          <PalacePassport
             game={palaceGame}
-            campusProgress={progress.hcmus}
-            name={session?.user?.name || t("Nhà thám hiểm tự do", "The curious explorer")}
-            savedDestinations={saved}
-            savedStories={explorer.bookmarks}
-            onToggleStory={key => { void explorer.toggleBookmark(key); }}
-            onToggleSaved={toggleSaved}
-            onPlay={selectPlace}
-            sound={sound}
+            name={session?.user?.name || null}
+            bookmarks={explorer.bookmarks}
+            onToggleBookmark={key => { void explorer.toggleBookmark(key); }}
+            onPlay={() => selectPlace("palace")}
           />
         )}
         {view === "profile" && <ExplorerProfile
