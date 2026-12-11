@@ -2,7 +2,7 @@ import type { CheckpointId } from "./checkpoints";
 import type { PalaceQuestion } from "./questions";
 import type { ChallengeSession } from "./challenges";
 
-export type RecognitionMode = "sample" | "reference" | "openai";
+export type RecognitionMode = "sample" | "reference" | "openai" | "yolo";
 export type Attempt = { at: string; answer: number; correct: boolean; questionId: string };
 export type Visit = {
   checkpointId: CheckpointId;

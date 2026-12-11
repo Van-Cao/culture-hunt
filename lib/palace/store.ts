@@ -164,7 +164,7 @@ export function readState(owner: string): PalaceState {
     activeRunId: runs.find((r) => r.status === "active")?.id || null,
     discovered,
     xp: discovered.length * PALACE_XP,
-    aiAvailable: Boolean(process.env.OPENAI_API_KEY),
+    aiAvailable: Boolean(process.env.YOLO_SERVICE_URL || process.env.OPENAI_API_KEY),
   };
 }
 

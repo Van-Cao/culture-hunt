@@ -103,6 +103,21 @@ export async function identifyPhoto(
         "Ảnh khớp ảnh tham chiếu đã lưu. / Photo matches a saved reference image.",
     };
   }
+  if (process.env.YOLO_SERVICE_URL) {
+    try {
+      return await identifyWithYOLO(image);
+    } catch {
+      if (!process.env.OPENAI_API_KEY) {
+        return {
+          status: "unknown",
+          checkpointId: null,
+          mode: "yolo",
+          reason:
+            "AI YOLO tạm thời chưa kết nối được. Kiểm tra server AI hoặc thử lại sau. / YOLO AI is unavailable. Check the AI server or retry.",
+        };
+      }
+    }
+  }
   if (process.env.OPENAI_API_KEY) {
     try {
       return await identifyWithAI(image);
@@ -122,6 +137,70 @@ export async function identifyPhoto(
     mode: "reference",
     reason:
       "Chưa khớp ảnh tham chiếu. Thử ảnh mẫu hoặc cấu hình AI để nhận diện góc chụp mới. / No reference match. Try a sample or configure AI for new viewpoints.",
+  };
+}
+
+const YOLO_REASONS: Record<string, string> = {
+  matched: "AI YOLO đã nhận diện đúng địa điểm. / YOLO AI matched this checkpoint.",
+  outside_checkpoint_catalog:
+    "Ảnh không thuộc 5 điểm tham quan trong hành trình. / Photo is outside the 5 journey checkpoints.",
+  uncertain_prediction:
+    "AI chưa đủ chắc chắn với góc chụp này. Hãy chụp rõ và chính diện hơn. / AI is uncertain for this angle. Try a clearer photo.",
+  checkpoint_not_validated:
+    "Điểm này chưa được bật cho nhận diện tự động. / This checkpoint is not enabled for automatic recognition.",
+  image_too_small:
+    "Ảnh quá nhỏ để AI nhận diện. / Image is too small for recognition.",
+  image_has_too_little_detail:
+    "Ảnh quá mờ hoặc thiếu chi tiết. / Image lacks detail or is too blurry.",
+  image_exposure_unusable:
+    "Ảnh quá tối hoặc quá chói sáng. / Image is too dark or overexposed.",
+};
+
+export async function identifyWithYOLO(
+  image: Buffer,
+): Promise<RecognitionResult> {
+  const baseUrl = process.env.YOLO_SERVICE_URL?.trim().replace(/\/$/, "");
+  if (!baseUrl) throw new Error("YoloNotConfigured");
+  const form = new FormData();
+  form.append(
+    "file",
+    new Blob([new Uint8Array(image)], { type: "image/jpeg" }),
+    "photo.jpg",
+  );
+  const headers: Record<string, string> = {};
+  const apiKey = process.env.YOLO_API_KEY?.trim();
+  if (apiKey) headers["x-api-key"] = apiKey;
+  const response = await fetch(`${baseUrl}/predict/palace`, {
+    method: "POST",
+    signal: AbortSignal.timeout(15_000),
+    headers,
+    body: form,
+  });
+  if (!response.ok) throw new Error(`YoloHTTP${response.status}`);
+  const parsed = (await response.json()) as {
+    status?: unknown;
+    checkpointId?: unknown;
+    reason?: unknown;
+  };
+  if (
+    !parsed ||
+    (parsed.status !== "matched" && parsed.status !== "unknown") ||
+    (parsed.status === "matched" && !isCheckpointId(parsed.checkpointId))
+  ) {
+    throw new Error("InvalidYoloOutput");
+  }
+  const reasonCode = typeof parsed.reason === "string" ? parsed.reason : "";
+  const reason =
+    YOLO_REASONS[reasonCode] ||
+    (parsed.status === "matched"
+      ? YOLO_REASONS.matched
+      : YOLO_REASONS.uncertain_prediction);
+  return {
+    status: parsed.status,
+    checkpointId:
+      parsed.status === "matched" ? (parsed.checkpointId as CheckpointId) : null,
+    mode: "yolo",
+    reason,
   };
 }
 

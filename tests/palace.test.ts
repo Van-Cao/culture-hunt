@@ -56,6 +56,7 @@ process.env.CULTURE_HUNT_DATA_DIR = mkdtempSync(
 );
 // Unit tests are deterministic and never make paid model requests.
 delete process.env.OPENAI_API_KEY;
+delete process.env.YOLO_SERVICE_URL;
 
 // Start from the old database shape to exercise the additive migration.
 const legacyOwner = randomUUID(), legacyRun = randomUUID();
@@ -277,4 +278,58 @@ test("resized and re-encoded reference remains identifiable; unrelated or broken
     () => identifyPhoto(Buffer.from("not an image")),
     GameError,
   );
+});
+
+test("YOLO service integration forwards photo, API key, and maps matched/unknown responses", async () => {
+  const originalFetch = globalThis.fetch;
+  const sample = await readFile("public/images/hcmus-campus.webp");
+  let capturedUrl = "";
+  let capturedKey: string | null = null;
+  try {
+    process.env.YOLO_SERVICE_URL = "http://127.0.0.1:8000/";
+    process.env.YOLO_API_KEY = "test-secret";
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      capturedUrl = String(input);
+      capturedKey = new Headers(init?.headers).get("x-api-key");
+      return new Response(
+        JSON.stringify({
+          status: "matched",
+          checkpointId: "facade",
+          confidence: 0.99,
+          reason: "matched",
+          mode: "yolo",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }) as typeof fetch;
+
+    const matched = await identifyPhoto(sample);
+    assert.equal(capturedUrl, "http://127.0.0.1:8000/predict/palace");
+    assert.equal(capturedKey, "test-secret");
+    assert.equal(matched.status, "matched");
+    assert.equal(matched.checkpointId, "facade");
+    assert.equal(matched.mode, "yolo");
+
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({
+          status: "unknown",
+          checkpointId: null,
+          confidence: 0.95,
+          reason: "outside_checkpoint_catalog",
+          mode: "yolo",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      )) as typeof fetch;
+
+    const unknown = await identifyPhoto(sample);
+    assert.equal(unknown.status, "unknown");
+    assert.equal(unknown.checkpointId, null);
+    assert.equal(unknown.mode, "yolo");
+    assert.match(unknown.reason, /5 điểm tham quan/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    delete process.env.YOLO_SERVICE_URL;
+    delete process.env.YOLO_API_KEY;
+  }
 });

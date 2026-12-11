@@ -738,7 +738,7 @@ export default function PalaceExperience({
               </>
             )}
             {stage === "minigame" && visit?.challenge && <>
-              <p className="palace-recognition-success"><Check size={16} />{t("Đã nhận diện địa điểm", "Location identified")}<span>{visit.mode === "openai" ? "AI" : visit.mode === "sample" ? t("Ảnh mẫu", "Sample photo") : t("Ảnh tham chiếu", "Reference match")}</span></p>
+              <p className="palace-recognition-success"><Check size={16} />{t("Đã nhận diện địa điểm", "Location identified")}<span>{visit.mode === "openai" || visit.mode === "yolo" ? "AI" : visit.mode === "sample" ? t("Ảnh mẫu", "Sample photo") : t("Ảnh tham chiếu", "Reference match")}</span></p>
               <PalaceMiniGame key={`${currentRun?.id}-${selectedId}`} session={visit.challenge} busy={game.busy} onMove={moveChallenge} />
             </>}
             {stage === "story" && <CheckpointStory
@@ -947,7 +947,7 @@ export default function PalaceExperience({
                         </small>
                         <small>{new Set(entry.attempts.filter(a => a.correct).map(a => a.questionId)).size}/{entry.quiz.length} {entry.challenge ? t("câu mở rộng · tùy chọn", "bonus questions · optional") : t("câu đã giải", "questions solved")}</small>
                         <small>
-                          {entry.mode === "openai"
+                          {entry.mode === "openai" || entry.mode === "yolo"
                             ? t("Nhận diện bằng AI", "AI recognition")
                             : entry.mode === "sample"
                               ? t(
